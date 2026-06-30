@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env';
 import { authService } from '../modules/auth/auth.service';
+import { AppError } from '../utils/app-error';
 
 export async function authMiddleware(
   req: Request,
@@ -11,7 +12,7 @@ export async function authMiddleware(
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ message: 'Unauthorized: Token not provided' });
+    throw new AppError('Token not provided', 401);
   }
 
   const token = authHeader.split(' ')[1];
@@ -21,13 +22,13 @@ export async function authMiddleware(
     const user = await authService.getUserById(decoded.userId);
 
     if (!user) {
-      return res.status(401).json({ message: 'Unauthorized: Invalid user' });
+      throw new AppError('Invalid user', 401);
     }
 
     // Attach user to the request object
     (req as any).user = user;
     next();
   } catch (error) {
-    return res.status(401).json({ message: 'Unauthorized: Invalid token' });
+    throw new AppError('Invalid or expired token', 401);
   }
 }

@@ -3,13 +3,14 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { env } from '../../config/env';
+import { AppError } from '../../utils/app-error';
 
 const prisma = new PrismaClient();
 
 const RegisterSchema = z.object({
-  name: z.string().min(3),
-  email: z.string().email(),
-  password: z.string().min(6),
+  name: z.string().min(3, { message: "Name must be at least 3 characters long" }),
+  email: z.string().email({ message: "Invalid email format" }),
+  password: z.string().min(6, { message: "Password must be at least 6 characters long" }),
 });
 
 const LoginSchema = z.object({
@@ -20,6 +21,7 @@ const LoginSchema = z.object({
 export type RegisterDTO = z.infer<typeof RegisterSchema>;
 export type LoginDTO = z.infer<typeof LoginSchema>;
 
+// Omit passwordHash from user object
 const selectUser = {
   id: true,
   name: true,
@@ -29,11 +31,12 @@ const selectUser = {
 };
 
 async function register(data: RegisterDTO) {
+  // The validation is now implicitly handled by the error middleware
   const { name, email, password } = RegisterSchema.parse(data);
 
   const existingUser = await prisma.user.findUnique({ where: { email } });
   if (existingUser) {
-    throw new Error('User with this email already exists');
+    throw new AppError('User with this email already exists', 409); // 409 Conflict
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
@@ -49,25 +52,25 @@ async function register(data: RegisterDTO) {
 async function login(credentials: LoginDTO) {
   const { email, password } = LoginSchema.parse(credentials);
 
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) {
-    throw new Error('Invalid email or password');
+  const userWithPassword = await prisma.user.findUnique({ where: { email } });
+  if (!userWithPassword) {
+    throw new AppError('Invalid email or password', 401);
   }
 
-  const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
+  const isPasswordValid = await bcrypt.compare(password, userWithPassword.passwordHash);
   if (!isPasswordValid) {
-    throw new Error('Invalid email or password');
+    throw new AppError('Invalid email or password', 401);
   }
 
-  const token = jwt.sign({ userId: user.id }, env.JWT_SECRET, {
+  const token = jwt.sign({ userId: userWithPassword.id }, env.JWT_SECRET, {
     expiresIn: '7d',
   });
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { passwordHash, ...userWithoutPassword } = user;
+  const { passwordHash, ...user } = userWithPassword;
 
   return {
-    user: userWithoutPassword,
+    user,
     token,
   };
 }
