@@ -4,7 +4,7 @@ Este documento descreve os endpoints da API do projeto Clareza Financeira.
 
 URL Base: `/api`
 
----
+-----
 ## Autenticação
 ... (conteúdo existente) ...
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:clareza_financeira/features/main_navigation/presentation/pages/main_navigation_shell.dart';
-import 'package:clareza_financeira/features/auth/presentation/pages/login_page.dart'; // Will be created later
-import 'package:clareza_financeira/features/splash/presentation/pages/splash_page.dart'; // Will be created later
+// import 'package:clareza_financeira/features/auth/presentation/pages/login_page.dart'; // Will be created later
+// import 'package:clareza_financeira/features/splash/presentation/pages/splash_page.dart'; // Will be created later
 
 class AppRoutes {
   static const String splash = '/';
@@ -29,3 +29,4 @@ class AppRoutes {
     }
   }
 }
+
