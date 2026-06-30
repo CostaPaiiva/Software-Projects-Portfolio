@@ -1,4 +1,5 @@
 # Clareza Financeira
+Sistema de controle financeiro pessoal em construção.
 
 Este é o repositório oficial do projeto de portfólio "Clareza Financeira".
 
