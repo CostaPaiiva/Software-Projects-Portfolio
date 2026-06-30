@@ -1,5 +1,6 @@
 import 'package:clareza_financeira/core/utils/currency_formatter.dart';
 import 'package:clareza_financeira/features/auth/presentation/providers/auth_provider.dart';
+import 'package:clareza_financeira/features/dashboard/domain/entities/dashboard_summary.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/widgets/empty_state.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
 import 'package:flutter/material.dart';
