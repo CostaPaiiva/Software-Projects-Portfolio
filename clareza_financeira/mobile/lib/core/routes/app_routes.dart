@@ -1,3 +1,6 @@
+import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
+import 'package:clareza_financeira/features/categories/presentation/pages/categories_page.dart';
+import 'package:clareza_financeira/features/categories/presentation/pages/category_form_page.dart';
 import 'package:flutter/material.dart';
 import 'package:clareza_financeira/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:clareza_financeira/features/auth/presentation/pages/login_page.dart';
@@ -9,6 +12,8 @@ class AppRoutes {
   static const String register = '/register';
   static const String forgotPassword = '/forgot-password';
   static const String home = '/home';
+  static const String categories = '/categories';
+  static const String categoryForm = '/category-form';
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -20,6 +25,11 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ForgotPasswordPage());
       case home:
         return MaterialPageRoute(builder: (_) => const MainNavigationShell());
+      case categories:
+        return MaterialPageRoute(builder: (_) => const CategoriesPage());
+      case categoryForm:
+         final category = settings.arguments as Category?;
+         return MaterialPageRoute(builder: (_) => CategoryFormPage(category: category));
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(
