@@ -5,6 +5,7 @@ import { transactionRoutes } from '../modules/transactions/transaction.routes';
 import { dashboardRoutes } from '../modules/dashboard/dashboard.routes';
 import { goalRoutes } from '../modules/goals/goal.routes';
 import { budgetRoutes } from '../modules/budgets/budget.routes';
+import { insightRoutes } from '../modules/insights/insight.routes';
 import { authMiddleware } from '../middlewares/auth.middleware';
 
 const router = Router();
@@ -26,6 +27,7 @@ router.use('/transactions', authMiddleware, transactionRoutes);
 router.use('/dashboard', authMiddleware, dashboardRoutes);
 router.use('/goals', authMiddleware, goalRoutes);
 router.use('/budgets', authMiddleware, budgetRoutes);
+router.use('/insights', authMiddleware, insightRoutes);
 
 
 export { router as appRoutes };

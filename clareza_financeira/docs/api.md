@@ -26,156 +26,63 @@ URL Base: `/api`
 
 ---
 ## Orçamentos (Budgets)
+... (conteúdo existente) ...
 
-Endpoints para gerenciar os orçamentos mensais do usuário. **Requer autenticação.**
+---
+## Insights Financeiros
 
-### `POST /budgets`
+Endpoint que gera uma lista de insights e alertas com base nos dados do usuário. **Requer autenticação.**
 
-Cria um novo orçamento para um mês/ano. Pode ser geral ou por categoria.
+### `GET /insights`
 
-#### Headers
-*   `Authorization`: `Bearer SEU_TOKEN_JWT`
-
-#### Body (raw JSON)
-
-```json
-{
-  "year": 2026,
-  "month": 7,
-  "limitAmount": 1000,
-  "categoryId": "ID_DA_CATEGORIA_DE_ALIMENTACAO"
-}
-```
-
-#### Resposta de Sucesso (201 Created)
-Retorna o orçamento recém-criado com os detalhes de gastos atuais.
-```json
-{
-    "success": true,
-    "data": {
-        "id": "clx9opqrs000108l4d4f4e4e4",
-        "month": 7,
-        "year": 2026,
-        "limitAmount": 1000,
-        "userId": "clx6yqg7c000008l4h2g1g1h1",
-        "categoryId": "ID_DA_CATEGORIA_DE_ALIMENTACAO",
-        "createdAt": "2026-07-01T11:00:00.000Z",
-        "updatedAt": "2026-07-01T11:00:00.000Z",
-        "spentAmount": 0,
-        "remainingAmount": 1000,
-        "usedPercentage": 0,
-        "category": {
-            "id": "ID_DA_CATEGORIA_DE_ALIMENTACAO",
-            "name": "Alimentação",
-            "icon": "food",
-            "color": "#ef4444"
-        }
-    }
-}
-```
-#### Respostas de Erro
-* `409 Conflict`: Se já existir um orçamento para a mesma categoria (ou um geral) no mesmo mês/ano.
-
-### `GET /budgets`
-
-Lista os orçamentos do usuário para um mês/ano específico.
+Retorna uma lista de insights para um determinado período.
 
 #### Headers
 *   `Authorization`: `Bearer SEU_TOKEN_JWT`
 
-#### Query Parameters (obrigatórios)
-*   `month` (número, 1-12)
-*   `year` (número, ex: 2026)
+#### Query Parameters (opcionais)
+*   `month` (número, 1-12): Filtra a análise para um mês específico. Requer `year`. Se omitido, usa o mês atual.
+*   `year` (número, ex: 2026): Filtra a análise para um ano específico. Se omitido, usa o ano atual.
 
 #### Exemplo de Requisição
-`GET /api/budgets?year=2026&month=7`
+`GET /api/insights?year=2026&month=7`
 
 #### Resposta de Sucesso (200 OK)
-Retorna uma lista de orçamentos, cada um com seus detalhes de gastos.
+Retorna uma lista de objetos de insight. A lista pode estar vazia se nenhum insight for gerado.
 ```json
 {
     "success": true,
     "data": [
         {
-            "id": "clx9opqrs000108l4d4f4e4e4",
-            "month": 7,
-            "year": 2026,
-            "limitAmount": 1000,
-            // ...
-            "spentAmount": 250.50,
-            "remainingAmount": 749.50,
-            "usedPercentage": 25.05,
-            "category": {
-                "id": "ID_DA_CATEGORIA_DE_ALIMENTACAO",
-                "name": "Alimentação",
-                "icon": "food",
-                "color": "#ef4444"
-            }
+            "type": "info",
+            "title": "Principal Gasto do Mês",
+            "message": "Sua maior categoria de despesa este mês foi "Moradia", com um total de R$ 1950.70."
+        },
+        {
+            "type": "warning",
+            "title": "Aumento nas Despesas",
+            "message": "Atenção! Suas despesas aumentaram 15% em comparação com o mês anterior."
+        },
+        {
+            "type": "warning",
+            "title": "Despesas Elevadas",
+            "message": "Cuidado! Suas despesas representam 85% do total de suas receitas este mês."
+        },
+        {
+            "type": "success",
+            "title": "Redução de Despesas",
+            "message": "Parabéns! Você reduziu suas despesas em 20% este mês."
+        },
+        {
+            "type": "warning",
+            "title": "Orçamento Excedido",
+            "message": "Você ultrapassou o orçamento para a categoria "Lazer". Gasto: R$ 550.00 de R$ 400.00."
+        },
+        {
+            "type": "success",
+            "title": "Excelente Evolução",
+            "message": "Parabéns! Seu melhor mês nos últimos 6 meses foi Jul, com uma melhoria de saldo de R$ 1150.25 em relação ao mês anterior."
         }
     ]
-}
-```
-
-### `GET /budgets/:id`
-
-Busca um orçamento específico pelo ID.
-
-#### Headers
-*   `Authorization`: `Bearer SEU_TOKEN_JWT`
-
-#### Resposta de Sucesso (200 OK)
-```json
-{
-    "success": true,
-    "data": {
-        "id": "clx9opqrs000108l4d4f4e4e4",
-        // ... todos os campos, incluindo os calculados
-    }
-}
-```
-
-### `PUT /budgets/:id`
-
-Atualiza o valor limite (`limitAmount`) de um orçamento.
-
-#### Headers
-*   `Authorization`: `Bearer SEU_TOKEN_JWT`
-
-#### Body (raw JSON)
-```json
-{
-  "limitAmount": 1200
-}
-```
-
-#### Resposta de Sucesso (200 OK)
-Retorna o objeto do orçamento atualizado com os novos cálculos.
-```json
-{
-    "success": true,
-    "data": {
-        "id": "clx9opqrs000108l4d4f4e4e4",
-        "limitAmount": 1200,
-        // ...
-        "remainingAmount": 949.50,
-        "usedPercentage": 20.87
-    }
-}
-```
-
-### `DELETE /budgets/:id`
-
-Deleta um orçamento.
-
-#### Headers
-*   `Authorization`: `Bearer SEU_TOKEN_JWT`
-
-#### Resposta de Sucesso (200 OK)
-```json
-{
-    "success": true,
-    "data": {
-        "id": "clx9opqrs000108l4d4f4e4e4"
-    }
 }
 ```
