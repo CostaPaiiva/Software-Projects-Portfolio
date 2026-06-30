@@ -1,0 +1,130 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'package:clareza_financeira/features/budgets/domain/entities/budget.dart';
+import 'package:clareza_financeira/features/budgets/presentation/providers/budget_provider.dart';
+import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
+
+class BudgetFormPage extends StatefulWidget {
+  final Budget? budget;
+
+  const BudgetFormPage({super.key, this.budget});
+
+  @override
+  State<BudgetFormPage> createState() => _BudgetFormPageState();
+}
+
+class _BudgetFormPageState extends State<BudgetFormPage> {
+  final _formKey = GlobalKey<FormState>();
+  
+  String? _selectedCategoryId;
+  double? _limitAmount;
+
+  bool get _isEditing => widget.budget != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_isEditing) {
+      _selectedCategoryId = widget.budget!.categoryId;
+      _limitAmount = widget.budget!.limitAmount;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<BudgetProvider>(context, listen: false).fetchCategoriesForForm();
+    });
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    _formKey.currentState!.save();
+
+    final provider = Provider.of<BudgetProvider>(context, listen: false);
+    final now = DateTime.now();
+    
+    final budget = Budget(
+      id: widget.budget?.id ?? '', // Ignored on create
+      limitAmount: _limitAmount!,
+      categoryId: _selectedCategoryId!,
+      month: now.month,
+      year: now.year,
+      spentAmount: widget.budget?.spentAmount ?? 0,
+    );
+
+    final success = _isEditing
+        ? await provider.updateBudget(budget.id, budget)
+        : await provider.addBudget(budget);
+
+    if (success && mounted) {
+      Navigator.of(context).pop();
+       ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Orçamento salvo com sucesso!')),
+      );
+    } else if(mounted) {
+       ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(provider.errorMessage ?? 'Falha ao salvar orçamento.'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_isEditing ? 'Editar Orçamento' : 'Novo Orçamento'),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Consumer<BudgetProvider>(
+                builder: (context, provider, child) {
+                  return DropdownButtonFormField<String>(
+                    value: _selectedCategoryId,
+                    decoration: const InputDecoration(labelText: 'Categoria'),
+                    // Disable dropdown if editing
+                    onChanged: _isEditing ? null : (value) {
+                      setState(() {
+                        _selectedCategoryId = value;
+                      });
+                    },
+                    items: provider.expenseCategories.map((Category category) {
+                      return DropdownMenuItem<String>(
+                        value: category.id,
+                        child: Text(category.name),
+                      );
+                    }).toList(),
+                    validator: (value) => value == null ? 'Selecione uma categoria' : null,
+                  );
+                },
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                initialValue: _limitAmount?.toString(),
+                decoration: const InputDecoration(labelText: 'Valor Limite', prefixText: 'R\$ '),
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                validator: (value) {
+                  if (value == null || double.tryParse(value) == null || double.parse(value) <= 0) {
+                    return 'Insira um valor válido.';
+                  }
+                  return null;
+                },
+                onSaved: (value) => _limitAmount = double.parse(value!),
+              ),
+              const SizedBox(height: 32),
+              ElevatedButton(
+                onPressed: _submit,
+                child: const Text('Salvar'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

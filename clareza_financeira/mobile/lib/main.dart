@@ -1,3 +1,7 @@
+import 'package:clareza_financeira/features/budgets/data/services/budget_service.dart';
+import 'package:clareza_financeira/features/budgets/presentation/providers/budget_provider.dart';
+import 'package:clareza_financeira/features/goals/data/services/goal_service.dart';
+import 'package:clareza_financeira/features/goals/presentation/providers/goal_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:clareza_financeira/app.dart';
@@ -18,15 +22,6 @@ void main() {
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         Provider(create: (_) => AuthService()),
         
-        // Dashboard
-        ProxyProvider<AuthService, DashboardService>(
-          update: (_, authService, __) => DashboardService(authService),
-        ),
-        ChangeNotifierProxyProvider<DashboardService, DashboardProvider>(
-          create: (context) => DashboardProvider(context.read<DashboardService>()),
-          update: (_, dashboardService, previous) => DashboardProvider(dashboardService),
-        ),
-
         // Categories
         ProxyProvider<AuthService, CategoryService>(
           update: (_, authService, __) => CategoryService(authService),
@@ -34,6 +29,15 @@ void main() {
         ChangeNotifierProxyProvider<CategoryService, CategoryProvider>(
           create: (context) => CategoryProvider(context.read<CategoryService>()),
           update: (_, categoryService, previous) => CategoryProvider(categoryService),
+        ),
+
+        // Dashboard
+        ProxyProvider<AuthService, DashboardService>(
+          update: (_, authService, __) => DashboardService(authService),
+        ),
+        ChangeNotifierProxyProvider<DashboardService, DashboardProvider>(
+          create: (context) => DashboardProvider(context.read<DashboardService>()),
+          update: (_, dashboardService, previous) => DashboardProvider(dashboardService),
         ),
 
         // Transactions
@@ -46,6 +50,27 @@ void main() {
             context.read<CategoryService>(),
           ),
           update: (_, transactionService, categoryService, previous) => TransactionProvider(transactionService, categoryService),
+        ),
+
+        // Budgets
+        ProxyProvider<AuthService, BudgetService>(
+          update: (_, authService, __) => BudgetService(authService),
+        ),
+        ChangeNotifierProxyProvider2<BudgetService, CategoryService, BudgetProvider>(
+          create: (context) => BudgetProvider(
+            context.read<BudgetService>(),
+            context.read<CategoryService>(),
+          ),
+          update: (_, budgetService, categoryService, previous) => BudgetProvider(budgetService, categoryService),
+        ),
+
+        // Goals
+        ProxyProvider<AuthService, GoalService>(
+          update: (_, authService, __) => GoalService(authService),
+        ),
+        ChangeNotifierProxyProvider<GoalService, GoalProvider>(
+          create: (context) => GoalProvider(context.read<GoalService>()),
+          update: (_, goalService, previous) => GoalProvider(goalService),
         ),
       ],
       child: const MyApp(),

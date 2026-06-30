@@ -18,7 +18,14 @@ class MorePage extends StatelessWidget {
               Navigator.of(context).pushNamed(AppRoutes.categories);
             },
           ),
-          const ListTile(leading: Icon(Icons.pie_chart), title: Text('Orçamentos')),
+          ListTile(
+            leading: const Icon(Icons.pie_chart),
+            title: const Text('Orçamentos'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.of(context).pushNamed(AppRoutes.budgets);
+            },
+          ),
           const ListTile(leading: Icon(Icons.lightbulb), title: Text('Insights')),
           const Divider(),
           const ListTile(leading: Icon(Icons.payment), title: Text('Pagamentos')),

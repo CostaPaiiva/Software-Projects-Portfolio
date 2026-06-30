@@ -1,6 +1,11 @@
+import 'package:clareza_financeira/features/budgets/domain/entities/budget.dart';
+import 'package:clareza_financeira/features/budgets/presentation/pages/budget_form_page.dart';
+import 'package:clareza_financeira/features/budgets/presentation/pages/budgets_page.dart';
 import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
 import 'package:clareza_financeira/features/categories/presentation/pages/categories_page.dart';
 import 'package:clareza_financeira/features/categories/presentation/pages/category_form_page.dart';
+import 'package:clareza_financeira/features/goals/domain/entities/goal.dart';
+import 'package:clareza_financeira/features/goals/presentation/pages/goal_form_page.dart';
 import 'package:clareza_financeira/features/transactions/domain/entities/transaction.dart';
 import 'package:clareza_financeira/features/transactions/presentation/pages/transaction_form_page.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +22,9 @@ class AppRoutes {
   static const String categories = '/categories';
   static const String categoryForm = '/category-form';
   static const String transactionForm = '/transaction-form';
+  static const String budgets = '/budgets';
+  static const String budgetForm = '/budget-form';
+  static const String goalForm = '/goal-form';
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -36,6 +44,14 @@ class AppRoutes {
       case transactionForm:
         final transaction = settings.arguments as Transaction?;
         return MaterialPageRoute(builder: (_) => TransactionFormPage(transaction: transaction));
+      case budgets:
+        return MaterialPageRoute(builder: (_) => const BudgetsPage());
+      case budgetForm:
+        final budget = settings.arguments as Budget?;
+        return MaterialPageRoute(builder: (_) => BudgetFormPage(budget: budget));
+      case goalForm:
+        final goal = settings.arguments as Goal?;
+        return MaterialPageRoute(builder: (_) => GoalFormPage(goal: goal));
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(
