@@ -2,7 +2,7 @@
 
 Este documento descreve os endpoints da API do projeto Clareza Financeira.
 
-URL Base: `/`
+URL Base: `/api`
 
 ---
 
@@ -24,28 +24,18 @@ Registra um novo usuário no sistema.
 
 #### Resposta de Sucesso (201 Created)
 
-Retorna o objeto do usuário recém-criado, sem o hash da senha.
-
 ```json
 {
-  "id": "clx5wrbv7000008l4g1g1h1h1",
-  "name": "Nome do Usuário",
-  "email": "usuario@example.com",
-  "createdAt": "2026-06-30T19:48:42.235Z",
-  "updatedAt": "2026-06-30T19:48:42.235Z"
+    "success": true,
+    "data": {
+        "id": "clx6yqg7c000008l4h2g1g1h1",
+        "name": "Nome do Usuário",
+        "email": "usuario@example.com",
+        "createdAt": "2026-06-30T21:00:00.000Z",
+        "updatedAt": "2026-06-30T21:00:00.000Z"
+    }
 }
 ```
-
-#### Respostas de Erro
-
-*   **400 Bad Request**: Se os dados forem inválidos (e.g., email já existe, senha curta).
-    ```json
-    {
-      "message": "User with this email already exists"
-    }
-    ```
-
----
 
 ### `POST /auth/login`
 
@@ -62,31 +52,21 @@ Autentica um usuário e retorna um token JWT.
 
 #### Resposta de Sucesso (200 OK)
 
-Retorna o objeto do usuário e o token de acesso.
-
 ```json
 {
-  "user": {
-    "id": "clx5wrbv7000008l4g1g1h1h1",
-    "name": "Nome do Usuário",
-    "email": "usuario@example.com",
-    "createdAt": "2026-06-30T19:48:42.235Z",
-    "updatedAt": "2026-06-30T19:48:42.235Z"
-  },
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    "success": true,
+    "data": {
+        "user": {
+            "id": "clx6yqg7c000008l4h2g1g1h1",
+            "name": "Nome do Usuário",
+            "email": "usuario@example.com",
+            "createdAt": "2026-06-30T21:00:00.000Z",
+            "updatedAt": "2026-06-30T21:00:00.000Z"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    }
 }
 ```
-
-#### Respostas de Erro
-
-*   **401 Unauthorized**: Se as credenciais forem inválidas.
-    ```json
-    {
-      "message": "Invalid email or password"
-    }
-    ```
-
----
 
 ### `GET /auth/me`
 
@@ -98,28 +78,172 @@ Retorna os dados do usuário autenticado. Rota protegida.
 
 #### Resposta de Sucesso (200 OK)
 
-Retorna o objeto do usuário autenticado.
-
 ```json
 {
-  "id": "clx5wrbv7000008l4g1g1h1h1",
-  "name": "Nome do Usuário",
-  "email": "usuario@example.com",
-  "createdAt": "2026-06-30T19:48:42.235Z",
-  "updatedAt": "2026-06-30T19:48:42.235Z"
+    "success": true,
+    "data": {
+        "id": "clx6yqg7c000008l4h2g1g1h1",
+        "name": "Nome do Usuário",
+        "email": "usuario@example.com",
+        "createdAt": "2026-06-30T21:00:00.000Z",
+        "updatedAt": "2026-06-30T21:00:00.000Z"
+    }
 }
 ```
 
-#### Respostas de Erro
+---
+## Categorias
 
-*   **401 Unauthorized**: Se o token não for fornecido, for inválido ou expirado.
-    ```json
-    {
-      "message": "Unauthorized: Token not provided"
+Endpoints para gerenciar as categorias do usuário. **Requer autenticação.**
+
+### `POST /categories`
+
+Cria uma nova categoria.
+
+#### Headers
+*   `Authorization`: `Bearer SEU_TOKEN_JWT`
+
+#### Body (raw JSON)
+
+```json
+{
+  "name": "Salário",
+  "type": "INCOME",
+  "icon": "salary-icon",
+  "color": "#16a34a"
+}
+```
+
+#### Resposta de Sucesso (201 Created)
+```json
+{
+    "success": true,
+    "data": {
+        "id": "clx6z2abc000108l4d4f4e4e4",
+        "name": "Salário",
+        "type": "INCOME",
+        "icon": "salary-icon",
+        "color": "#16a34a",
+        "userId": "clx6yqg7c000008l4h2g1g1h1",
+        "createdAt": "2026-06-30T21:05:00.000Z",
+        "updatedAt": "2026-06-30T21:05:00.000Z"
     }
-    ```
-    ```json
-    {
-      "message": "Unauthorized: Invalid token"
+}
+```
+
+### `GET /categories`
+
+Lista todas as categorias do usuário autenticado.
+
+#### Headers
+*   `Authorization`: `Bearer SEU_TOKEN_JWT`
+
+#### Resposta de Sucesso (200 OK)
+
+```json
+{
+    "success": true,
+    "data": [
+        {
+            "id": "clx6z2abc000108l4d4f4e4e4",
+            "name": "Salário",
+            "type": "INCOME",
+            "icon": "salary-icon",
+            "color": "#16a34a",
+            "userId": "clx6yqg7c000008l4h2g1g1h1",
+            "createdAt": "2026-06-30T21:05:00.000Z",
+            "updatedAt": "2026-06-30T21:05:00.000Z"
+        },
+        {
+            "id": "clx6z3def000208l4f5g5h5h5",
+            "name": "Alimentação",
+            "type": "EXPENSE",
+            "icon": "food-icon",
+            "color": "#ef4444",
+            "userId": "clx6yqg7c000008l4h2g1g1h1",
+            "createdAt": "2026-06-30T21:06:00.000Z",
+            "updatedAt": "2026-06-30T21:06:00.000Z"
+        }
+    ]
+}
+```
+
+### `GET /categories/:id`
+
+Busca uma categoria específica pelo ID.
+
+#### Headers
+*   `Authorization`: `Bearer SEU_TOKEN_JWT`
+
+#### Resposta de Sucesso (200 OK)
+
+```json
+{
+    "success": true,
+    "data": {
+        "id": "clx6z2abc000108l4d4f4e4e4",
+        "name": "Salário",
+        "type": "INCOME",
+        "icon": "salary-icon",
+        "color": "#16a34a",
+        "userId": "clx6yqg7c000008l4h2g1g1h1",
+        "createdAt": "2026-06-30T21:05:00.000Z",
+        "updatedAt": "2026-06-30T21:05:00.000Z"
     }
-    ```
+}
+```
+#### Respostas de Erro
+* `404 Not Found`: Se a categoria não for encontrada.
+* `403 Forbidden`: Se a categoria pertencer a outro usuário.
+
+### `PUT /categories/:id`
+
+Atualiza uma categoria específica.
+
+#### Headers
+*   `Authorization`: `Bearer SEU_TOKEN_JWT`
+
+#### Body (raw JSON)
+*Apenas os campos a serem atualizados são necessários.*
+```json
+{
+  "name": "Salário Mensal",
+  "color": "#10b981"
+}
+```
+
+#### Resposta de Sucesso (200 OK)
+```json
+{
+    "success": true,
+    "data": {
+        "id": "clx6z2abc000108l4d4f4e4e4",
+        "name": "Salário Mensal",
+        "type": "INCOME",
+        "icon": "salary-icon",
+        "color": "#10b981",
+        "userId": "clx6yqg7c000008l4h2g1g1h1",
+        "createdAt": "2026-06-30T21:05:00.000Z",
+        "updatedAt": "2026-06-30T21:10:00.000Z"
+    }
+}
+```
+
+### `DELETE /categories/:id`
+
+Deleta uma categoria específica.
+
+#### Headers
+*   `Authorization`: `Bearer SEU_TOKEN_JWT`
+
+#### Resposta de Sucesso (200 OK)
+```json
+{
+    "success": true,
+    "data": {
+        "id": "clx6z2abc000108l4d4f4e4e4"
+    }
+}
+```
+#### Respostas de Erro
+* `409 Conflict`: Se a categoria estiver associada a transações ou orçamentos existentes.
