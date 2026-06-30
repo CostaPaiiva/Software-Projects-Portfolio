@@ -1,12 +1,170 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import 'package:collection/collection.dart';
 
-class TransactionsPage extends StatelessWidget {
+import 'package:clareza_financeira/core/routes/app_routes.dart';
+import 'package:clareza_financeira/core/utils/currency_formatter.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/providers/dashboard_provider.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
+import 'package:clareza_financeira/features/transactions/domain/entities/transaction.dart';
+import 'package:clareza_financeira/features/transactions/presentation/providers/transaction_provider.dart';
+
+class TransactionsPage extends StatefulWidget {
   const TransactionsPage({super.key});
 
   @override
+  State<TransactionsPage> createState() => _TransactionsPageState();
+}
+
+class _TransactionsPageState extends State<TransactionsPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<TransactionProvider>(context, listen: false).fetchTransactions();
+    });
+  }
+
+  Future<void> _showDeleteConfirmation(Transaction transaction) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Confirmar Exclusão'),
+        content: Text('Tem certeza que deseja excluir a transação "${transaction.description}"?'),
+        actions: [
+          TextButton(
+            child: const Text('Cancelar'),
+            onPressed: () => Navigator.of(ctx).pop(false),
+          ),
+          TextButton(
+            child: const Text('Excluir'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && mounted) {
+      final success = await Provider.of<TransactionProvider>(context, listen: false).deleteTransaction(transaction.id);
+      if (success && mounted) {
+        // Also refresh dashboard data
+        Provider.of<DashboardProvider>(context, listen: false).fetchDashboardData();
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Transactions Page')),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Transações')),
+      body: Consumer<TransactionProvider>(
+        builder: (context, provider, child) {
+          if (provider.state == TransactionState.loading && provider.transactions.isEmpty) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (provider.state == TransactionState.error) {
+            return ErrorDisplay(
+              message: provider.errorMessage ?? 'Falha ao carregar transações.',
+              onRetry: () => provider.fetchTransactions(),
+            );
+          }
+          if (provider.transactions.isEmpty) {
+            return const Center(child: Text('Nenhuma transação encontrada.'));
+          }
+
+          final groupedTransactions = groupBy<Transaction, DateTime>(
+            provider.transactions,
+            (t) => DateTime(t.date.year, t.date.month, t.date.day),
+          );
+
+          return RefreshIndicator(
+            onRefresh: () => provider.fetchTransactions(),
+            child: ListView.builder(
+              itemCount: groupedTransactions.length,
+              itemBuilder: (ctx, index) {
+                final date = groupedTransactions.keys.elementAt(index);
+                final transactionsOnDate = groupedTransactions[date]!;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(16.0).copyWith(bottom: 8),
+                      child: Text(
+                        DateFormat.yMMMMEEEEd('pt_BR').format(date),
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    ...transactionsOnDate.map((tx) => _TransactionListItem(
+                          transaction: tx,
+                          onDelete: () => _showDeleteConfirmation(tx),
+                          onEdit: () {
+                             Navigator.of(context).pushNamed(AppRoutes.transactionForm, arguments: tx);
+                          },
+                        )),
+                  ],
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _TransactionListItem extends StatelessWidget {
+  final Transaction transaction;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  const _TransactionListItem({
+    required this.transaction,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isIncome = transaction.type == TransactionType.income;
+    final amountColor = isIncome ? Colors.green : Colors.red;
+    final category = transaction.category;
+
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: category?.colorValue ?? Colors.grey,
+          child: Icon(category?.iconData ?? Icons.category, color: Colors.white, size: 20),
+        ),
+        title: Text(transaction.description),
+        subtitle: Text(category?.name ?? 'Sem categoria'),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              CurrencyFormatter.format(transaction.amount),
+              style: TextStyle(color: amountColor, fontWeight: FontWeight.bold),
+            ),
+            PopupMenuButton<String>(
+              onSelected: (value) {
+                if (value == 'edit') onEdit();
+                if (value == 'delete') onDelete();
+              },
+              itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                const PopupMenuItem<String>(
+                  value: 'edit',
+                  child: ListTile(leading: Icon(Icons.edit), title: Text('Editar')),
+                ),
+                const PopupMenuItem<String>(
+                  value: 'delete',
+                  child: ListTile(leading: Icon(Icons.delete), title: Text('Excluir')),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

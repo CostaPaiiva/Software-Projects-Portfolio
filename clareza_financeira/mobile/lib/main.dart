@@ -7,6 +7,8 @@ import 'package:clareza_financeira/features/categories/data/services/category_se
 import 'package:clareza_financeira/features/categories/presentation/providers/category_provider.dart';
 import 'package:clareza_financeira/features/dashboard/data/services/dashboard_service.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/providers/dashboard_provider.dart';
+import 'package:clareza_financeira/features/transactions/data/services/transaction_service.dart';
+import 'package:clareza_financeira/features/transactions/presentation/providers/transaction_provider.dart';
 
 void main() {
   runApp(
@@ -32,6 +34,18 @@ void main() {
         ChangeNotifierProxyProvider<CategoryService, CategoryProvider>(
           create: (context) => CategoryProvider(context.read<CategoryService>()),
           update: (_, categoryService, previous) => CategoryProvider(categoryService),
+        ),
+
+        // Transactions
+        ProxyProvider<AuthService, TransactionService>(
+          update: (_, authService, __) => TransactionService(authService),
+        ),
+        ChangeNotifierProxyProvider2<TransactionService, CategoryService, TransactionProvider>(
+          create: (context) => TransactionProvider(
+            context.read<TransactionService>(),
+            context.read<CategoryService>(),
+          ),
+          update: (_, transactionService, categoryService, previous) => TransactionProvider(transactionService, categoryService),
         ),
       ],
       child: const MyApp(),

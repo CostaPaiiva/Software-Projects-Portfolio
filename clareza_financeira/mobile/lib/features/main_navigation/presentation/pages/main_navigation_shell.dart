@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:clareza_financeira/core/routes/app_routes.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:clareza_financeira/features/transactions/presentation/pages/transactions_page.dart';
 import 'package:clareza_financeira/features/goals/presentation/pages/goals_page.dart';
@@ -29,8 +30,14 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
 
   @override
   Widget build(BuildContext context) {
+    // Show FAB only on Dashboard and Transactions pages
+    final showFab = _selectedIndex == 0 || _selectedIndex == 1;
+
     return Scaffold(
-      body: _pages.elementAt(_selectedIndex),
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _pages,
+      ),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
@@ -54,6 +61,13 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
           ),
         ],
       ),
+      floatingActionButton: showFab ? FloatingActionButton(
+        onPressed: () {
+          Navigator.of(context).pushNamed(AppRoutes.transactionForm);
+        },
+        child: const Icon(Icons.add),
+      ) : null,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }
 }
