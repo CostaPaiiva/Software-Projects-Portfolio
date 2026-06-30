@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { authRoutes } from '../modules/auth/auth.routes';
 import { categoryRoutes } from '../modules/categories/category.routes';
+import { transactionRoutes } from '../modules/transactions/transaction.routes';
 import { authMiddleware } from '../middlewares/auth.middleware';
 
 const router = Router();
@@ -16,8 +17,9 @@ router.get('/health', (req, res) => {
 // Auth routes
 router.use('/auth', authRoutes);
 
-// Category routes
+// Protected routes
 router.use('/categories', authMiddleware, categoryRoutes);
+router.use('/transactions', authMiddleware, transactionRoutes);
 
 
 export { router as appRoutes };
