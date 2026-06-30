@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:clareza_financeira/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:clareza_financeira/core/theme/app_theme.dart';
+import 'package:clareza_financeira/core/routes/app_routes.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -8,11 +9,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Clareza Financeira',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-      ),
-      home: const DashboardPage(),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system, // Or ThemeMode.light / ThemeMode.dark
+      debugShowCheckedModeBanner: false,
+      initialRoute: AppRoutes.splash,
+      onGenerateRoute: AppRoutes.generateRoute,
     );
   }
 }

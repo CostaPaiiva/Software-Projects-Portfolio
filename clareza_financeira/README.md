@@ -1,49 +1,51 @@
 # Clareza Financeira
-Sistema de controle financeiro pessoal em construção.
+Sistema de controle financeiro pessoal.
 
-Este é o repositório oficial do projeto de portfólio "Clareza Financeira".
+Este repositorio e o projeto de portfolio "Clareza Financeira".
 
-## Visão do Projeto
+## Status
 
-O Clareza Financeira é um aplicativo de finanças pessoais projetado para ajudar os usuários a obterem clareza sobre sua vida financeira. Ele oferece ferramentas para rastreamento de despesas, criação de orçamentos, definição de metas e visualização de insights.
+O projeto ainda esta em construcao. A estrutura inicial ja existe, mas o produto segue em evolucao e algumas funcionalidades ainda estao sendo implementadas.
+
+## Visao do Projeto
+
+O Clareza Financeira e um aplicativo de financas pessoais para ajudar os usuarios a organizar despesas, criar orcamentos, definir metas e acompanhar insights financeiros.
 
 ## Arquitetura
 
-O projeto é construído em uma arquitetura monorepo com as seguintes partes:
+O projeto segue uma arquitetura monorepo com as seguintes partes:
 
--   **/mobile**: O aplicativo móvel desenvolvido em Flutter.
--   **/api**: A API backend construída com Node.js, Express, TypeScript, Prisma e Neon PostgreSQL.
--   **/docs**: A documentação do projeto.
+- `mobile`: aplicativo Flutter.
+- `api`: backend em Node.js, Express, TypeScript, Prisma e Neon PostgreSQL.
+- `docs`: documentacao do projeto.
 
-**Regra de Ouro**: O aplicativo Flutter (`/mobile`) **NUNCA** se conectará diretamente ao banco de dados. Toda a comunicação deve passar pela API (`/api`).
+Regra principal: o app Flutter (`mobile`) nunca se conecta diretamente ao banco de dados. Toda comunicacao deve passar pela API (`api`).
 
-## Stack Tecnológico
+## Stack Tecnologico
 
--   **App Mobile**: Flutter
--   **Backend**: Node.js, Express, TypeScript
--   **Banco de Dados**: Neon PostgreSQL (plano Free)
--   **ORM**: Prisma
--   **Autenticação**: JWT (JSON Web Token) + bcrypt
+- App mobile: Flutter
+- Backend: Node.js, Express, TypeScript
+- Banco de dados: Neon PostgreSQL
+- ORM: Prisma
+- Autenticacao: JWT + bcrypt
 
 ## Funcionalidades
 
-### Funcionalidades Reais
+### Em desenvolvimento
 
-As seguintes funcionalidades serão completamente implementadas:
+- Login e cadastro de usuarios.
+- CRUD de categorias de despesas e receitas.
+- CRUD de receitas e despesas.
+- Dashboard financeiro com resumos e graficos.
+- Metas financeiras.
+- Orcamentos mensais.
+- Insights baseados nos dados do usuario.
 
--   Login e Cadastro de usuários.
--   CRUD (Criar, Ler, Atualizar, Deletar) de Categorias de despesas/receitas.
--   CRUD de Receitas e Despesas.
--   Dashboard financeiro com resumos e gráficos.
--   Definição e acompanhamento de Metas Financeiras.
--   Criação de Orçamentos Mensais.
--   Geração de Insights simples baseados nos dados do usuário.
+### Funcionalidades visuais
 
-### Funcionalidades Visuais (Demonstrativas)
+As funcionalidades abaixo tem telas e componentes visuais, mas algumas acoes podem estar desabilitadas ou exibir uma mensagem de "Funcionalidade em breve":
 
-As funcionalidades abaixo terão telas e componentes visuais, mas suas ações estarão desabilitadas ou exibirão uma mensagem de "Funcionalidade em breve", pois o foco é demonstrar a capacidade de construção de UI/UX.
-
--   Pagamentos e assinaturas.
--   Upload de comprovantes.
--   Integração bancária (Open Finance).
--   Notificações push.
+- Pagamentos e assinaturas.
+- Upload de comprovantes.
+- Integracao bancaria (Open Finance).
+- Notificacoes push.
