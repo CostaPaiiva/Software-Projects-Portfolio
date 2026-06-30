@@ -3,6 +3,7 @@ import { authRoutes } from '../modules/auth/auth.routes';
 import { categoryRoutes } from '../modules/categories/category.routes';
 import { transactionRoutes } from '../modules/transactions/transaction.routes';
 import { dashboardRoutes } from '../modules/dashboard/dashboard.routes';
+import { goalRoutes } from '../modules/goals/goal.routes';
 import { authMiddleware } from '../middlewares/auth.middleware';
 
 const router = Router();
@@ -22,6 +23,7 @@ router.use('/auth', authRoutes);
 router.use('/categories', authMiddleware, categoryRoutes);
 router.use('/transactions', authMiddleware, transactionRoutes);
 router.use('/dashboard', authMiddleware, dashboardRoutes);
+router.use('/goals', authMiddleware, goalRoutes);
 
 
 export { router as appRoutes };
