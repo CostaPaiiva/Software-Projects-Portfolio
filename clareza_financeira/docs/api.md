@@ -5,30 +5,33 @@ Este documento descreve os endpoints da API do projeto Clareza Financeira.
 URL Base: `/api`
 
 ---
-
 ## Autenticação
-... (conteúdo existente de autenticação) ...
+... (conteúdo existente) ...
 
 ---
 ## Categorias
-... (conteúdo existente de categorias) ...
+... (conteúdo existente) ...
 
 ---
 ## Transações
-... (conteúdo existente de transações) ...
+... (conteúdo existente) ...
 
 ---
 ## Dashboard
-... (conteúdo existente do dashboard) ...
+... (conteúdo existente) ...
 
 ---
 ## Metas Financeiras
+... (conteúdo existente) ...
 
-Endpoints para gerenciar as metas financeiras do usuário. **Requer autenticação.**
+---
+## Orçamentos (Budgets)
 
-### `POST /goals`
+Endpoints para gerenciar os orçamentos mensais do usuário. **Requer autenticação.**
 
-Cria uma nova meta financeira.
+### `POST /budgets`
+
+Cria um novo orçamento para um mês/ano. Pode ser geral ou por categoria.
 
 #### Headers
 *   `Authorization`: `Bearer SEU_TOKEN_JWT`
@@ -37,62 +40,85 @@ Cria uma nova meta financeira.
 
 ```json
 {
-  "title": "Viagem para a Europa",
-  "targetAmount": 25000,
-  "currentAmount": 1500,
-  "deadline": "2027-12-31T23:59:59.000Z"
+  "year": 2026,
+  "month": 7,
+  "limitAmount": 1000,
+  "categoryId": "ID_DA_CATEGORIA_DE_ALIMENTACAO"
 }
 ```
 
 #### Resposta de Sucesso (201 Created)
+Retorna o orçamento recém-criado com os detalhes de gastos atuais.
 ```json
 {
     "success": true,
     "data": {
-        "id": "clx8jklmn000108l4d4f4e4e4",
-        "title": "Viagem para a Europa",
-        "targetAmount": 25000,
-        "currentAmount": 1500,
-        "deadline": "2027-12-31T23:59:59.000Z",
-        "createdAt": "2026-07-01T10:00:00.000Z",
-        "updatedAt": "2026-07-01T10:00:00.000Z",
+        "id": "clx9opqrs000108l4d4f4e4e4",
+        "month": 7,
+        "year": 2026,
+        "limitAmount": 1000,
         "userId": "clx6yqg7c000008l4h2g1g1h1",
-        "progressPercentage": 6 
+        "categoryId": "ID_DA_CATEGORIA_DE_ALIMENTACAO",
+        "createdAt": "2026-07-01T11:00:00.000Z",
+        "updatedAt": "2026-07-01T11:00:00.000Z",
+        "spentAmount": 0,
+        "remainingAmount": 1000,
+        "usedPercentage": 0,
+        "category": {
+            "id": "ID_DA_CATEGORIA_DE_ALIMENTACAO",
+            "name": "Alimentação",
+            "icon": "food",
+            "color": "#ef4444"
+        }
     }
 }
 ```
+#### Respostas de Erro
+* `409 Conflict`: Se já existir um orçamento para a mesma categoria (ou um geral) no mesmo mês/ano.
 
-### `GET /goals`
+### `GET /budgets`
 
-Lista todas as metas financeiras do usuário autenticado.
+Lista os orçamentos do usuário para um mês/ano específico.
 
 #### Headers
 *   `Authorization`: `Bearer SEU_TOKEN_JWT`
 
-#### Resposta de Sucesso (200 OK)
+#### Query Parameters (obrigatórios)
+*   `month` (número, 1-12)
+*   `year` (número, ex: 2026)
 
+#### Exemplo de Requisição
+`GET /api/budgets?year=2026&month=7`
+
+#### Resposta de Sucesso (200 OK)
+Retorna uma lista de orçamentos, cada um com seus detalhes de gastos.
 ```json
 {
     "success": true,
     "data": [
         {
-            "id": "clx8jklmn000108l4d4f4e4e4",
-            "title": "Viagem para a Europa",
-            "targetAmount": 25000,
-            "currentAmount": 1500,
-            "deadline": "2027-12-31T23:59:59.000Z",
-            "createdAt": "2026-07-01T10:00:00.000Z",
-            "updatedAt": "2026-07-01T10:00:00.000Z",
-            "userId": "clx6yqg7c000008l4h2g1g1h1",
-            "progressPercentage": 6
+            "id": "clx9opqrs000108l4d4f4e4e4",
+            "month": 7,
+            "year": 2026,
+            "limitAmount": 1000,
+            // ...
+            "spentAmount": 250.50,
+            "remainingAmount": 749.50,
+            "usedPercentage": 25.05,
+            "category": {
+                "id": "ID_DA_CATEGORIA_DE_ALIMENTACAO",
+                "name": "Alimentação",
+                "icon": "food",
+                "color": "#ef4444"
+            }
         }
     ]
 }
 ```
 
-### `GET /goals/:id`
+### `GET /budgets/:id`
 
-Busca uma meta financeira específica pelo ID.
+Busca um orçamento específico pelo ID.
 
 #### Headers
 *   `Authorization`: `Bearer SEU_TOKEN_JWT`
@@ -102,49 +128,44 @@ Busca uma meta financeira específica pelo ID.
 {
     "success": true,
     "data": {
-        "id": "clx8jklmn000108l4d4f4e4e4",
-        "title": "Viagem para a Europa",
-        "targetAmount": 25000,
-        "currentAmount": 1500,
-        // ...
-        "progressPercentage": 6
+        "id": "clx9opqrs000108l4d4f4e4e4",
+        // ... todos os campos, incluindo os calculados
     }
 }
 ```
 
-### `PUT /goals/:id`
+### `PUT /budgets/:id`
 
-Atualiza uma meta financeira. Frequentemente usado para atualizar o `currentAmount`.
+Atualiza o valor limite (`limitAmount`) de um orçamento.
 
 #### Headers
 *   `Authorization`: `Bearer SEU_TOKEN_JWT`
 
 #### Body (raw JSON)
-*Apenas os campos a serem atualizados são necessários.*
 ```json
 {
-  "currentAmount": 2000
+  "limitAmount": 1200
 }
 ```
 
 #### Resposta de Sucesso (200 OK)
+Retorna o objeto do orçamento atualizado com os novos cálculos.
 ```json
 {
     "success": true,
     "data": {
-        "id": "clx8jklmn000108l4d4f4e4e4",
-        "title": "Viagem para a Europa",
-        "targetAmount": 25000,
-        "currentAmount": 2000,
+        "id": "clx9opqrs000108l4d4f4e4e4",
+        "limitAmount": 1200,
         // ...
-        "progressPercentage": 8
+        "remainingAmount": 949.50,
+        "usedPercentage": 20.87
     }
 }
 ```
 
-### `DELETE /goals/:id`
+### `DELETE /budgets/:id`
 
-Deleta uma meta financeira.
+Deleta um orçamento.
 
 #### Headers
 *   `Authorization`: `Bearer SEU_TOKEN_JWT`
@@ -154,7 +175,7 @@ Deleta uma meta financeira.
 {
     "success": true,
     "data": {
-        "id": "clx8jklmn000108l4d4f4e4e4"
+        "id": "clx9opqrs000108l4d4f4e4e4"
     }
 }
 ```
