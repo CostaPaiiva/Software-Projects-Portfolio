@@ -5,9 +5,6 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// 1. Obtenha a connection string do seu banco de dados Neon.
-// 2. Adicione `?sslmode=require` ao final da string para ambientes de produção.
-// 3. Coloque a string completa no arquivo .env
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
