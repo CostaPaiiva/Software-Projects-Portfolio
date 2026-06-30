@@ -26,12 +26,37 @@ class MorePage extends StatelessWidget {
               Navigator.of(context).pushNamed(AppRoutes.budgets);
             },
           ),
-          const ListTile(leading: Icon(Icons.lightbulb), title: Text('Insights')),
+          ListTile(
+            leading: const Icon(Icons.lightbulb), 
+            title: const Text('Insights'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          ),
           const Divider(),
-          const ListTile(leading: Icon(Icons.payment), title: Text('Pagamentos')),
-          const ListTile(leading: Icon(Icons.receipt), title: Text('Comprovantes')),
-          const ListTile(leading: Icon(Icons.account_balance), title: Text('Integração Bancária')),
-          const ListTile(leading: Icon(Icons.notifications), title: Text('Notificações')),
+          ListTile(
+            leading: const Icon(Icons.payment), 
+            title: const Text('Pagamentos'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          ),
+          ListTile(
+            leading: const Icon(Icons.receipt), 
+            title: const Text('Comprovantes'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          ),
+          ListTile(
+            leading: const Icon(Icons.account_balance), 
+            title: const Text('Integração Bancária'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          ),
+          ListTile(
+            leading: const Icon(Icons.notifications), 
+            title: const Text('Notificações'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          ),
         ],
       ),
     );

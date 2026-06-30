@@ -17,7 +17,7 @@ class TransactionFormPage extends StatefulWidget {
 
 class _TransactionFormPageState extends State<TransactionFormPage> {
   final _formKey = GlobalKey<FormState>();
-  
+
   late String _description;
   late double _amount;
   late DateTime _date;
@@ -29,7 +29,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
   @override
   void initState() {
     super.initState();
-    
+
     _description = widget.transaction?.description ?? '';
     _amount = widget.transaction?.amount ?? 0.0;
     _date = widget.transaction?.date ?? DateTime.now();
@@ -37,14 +37,17 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
     _categoryId = widget.transaction?.categoryId;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<TransactionProvider>(context, listen: false).fetchCategoriesForForm();
+      Provider.of<TransactionProvider>(
+        context,
+        listen: false,
+      ).fetchCategoriesForForm();
     });
   }
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     _formKey.currentState!.save();
-    
+
     final provider = Provider.of<TransactionProvider>(context, listen: false);
 
     final transaction = Transaction(
@@ -59,16 +62,19 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
     final success = _isEditing
         ? await provider.updateTransaction(transaction.id, transaction)
         : await provider.addTransaction(transaction);
-    
+
     if (success && mounted) {
       // Refresh dashboard data as well
-      Provider.of<DashboardProvider>(context, listen: false).fetchDashboardData();
+      Provider.of<DashboardProvider>(
+        context,
+        listen: false,
+      ).fetchDashboardData();
       Navigator.of(context).pop();
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Transação salva com sucesso!')));
+    } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Transação salva com sucesso!')),
-      );
-    } else if(mounted) {
-       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(provider.errorMessage ?? 'Falha ao salvar transação.'),
           backgroundColor: Theme.of(context).colorScheme.error,
@@ -105,13 +111,18 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
 
           // If editing, and the original category is of a different type, it might not be in the list
           // So we ensure it's there for the initial value to work.
-          if (_isEditing && _categoryId != null && !filteredCategories.any((c) => c.id == _categoryId)) {
-            final originalCategory = provider.formCategories.firstWhere((c) => c.id == _categoryId, orElse: () => null as Category);
-             if (originalCategory != null) {
+          if (_isEditing &&
+              _categoryId != null &&
+              !filteredCategories.any((c) => c.id == _categoryId)) {
+            final originalCategory = provider.formCategories.firstWhere(
+              (c) => c.id == _categoryId,
+              orElse: () => null as Category,
+            );
+            if (originalCategory != null) {
               // This is a temporary state, if user changes type, it will disappear.
-             }
+            }
           }
-          
+
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
             child: Form(
@@ -122,16 +133,25 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                   TextFormField(
                     initialValue: _description,
                     decoration: const InputDecoration(labelText: 'Descrição'),
-                    validator: (value) => (value == null || value.isEmpty) ? 'Descrição é obrigatória' : null,
+                    validator: (value) => (value == null || value.isEmpty)
+                        ? 'Descrição é obrigatória'
+                        : null,
                     onSaved: (value) => _description = value!,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     initialValue: _amount.toString(),
-                    decoration: const InputDecoration(labelText: 'Valor', prefixText: 'R\$ '),
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: const InputDecoration(
+                      labelText: 'Valor',
+                      prefixText: 'R\$ ',
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     validator: (value) {
-                      if (value == null || double.tryParse(value) == null || double.parse(value) <= 0) {
+                      if (value == null ||
+                          double.tryParse(value) == null ||
+                          double.parse(value) <= 0) {
                         return 'Insira um valor válido.';
                       }
                       return null;
@@ -146,10 +166,16 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                     onTap: _selectDate,
                   ),
                   const SizedBox(height: 16),
-                   SegmentedButton<TransactionType>(
+                  SegmentedButton<TransactionType>(
                     segments: const [
-                      ButtonSegment(value: TransactionType.expense, label: Text('Despesa')),
-                      ButtonSegment(value: TransactionType.income, label: Text('Receita')),
+                      ButtonSegment(
+                        value: TransactionType.expense,
+                        label: Text('Despesa'),
+                      ),
+                      ButtonSegment(
+                        value: TransactionType.income,
+                        label: Text('Receita'),
+                      ),
                     ],
                     selected: {_type},
                     onSelectionChanged: (newSelection) {
@@ -174,7 +200,8 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                         _categoryId = value;
                       });
                     },
-                    validator: (value) => value == null ? 'Selecione uma categoria' : null,
+                    validator: (value) =>
+                        value == null ? 'Selecione uma categoria' : null,
                   ),
                   const SizedBox(height: 32),
                   ElevatedButton(

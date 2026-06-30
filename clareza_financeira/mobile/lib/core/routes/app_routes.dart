@@ -1,3 +1,4 @@
+import 'package:clareza_financeira/features/coming_soon/presentation/pages/coming_soon_page.dart';
 import 'package:clareza_financeira/features/budgets/domain/entities/budget.dart';
 import 'package:clareza_financeira/features/budgets/presentation/pages/budget_form_page.dart';
 import 'package:clareza_financeira/features/budgets/presentation/pages/budgets_page.dart';
@@ -25,6 +26,7 @@ class AppRoutes {
   static const String budgets = '/budgets';
   static const String budgetForm = '/budget-form';
   static const String goalForm = '/goal-form';
+  static const String comingSoon = '/coming-soon';
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -52,6 +54,8 @@ class AppRoutes {
       case goalForm:
         final goal = settings.arguments as Goal?;
         return MaterialPageRoute(builder: (_) => GoalFormPage(goal: goal));
+      case comingSoon:
+        return MaterialPageRoute(builder: (_) => const ComingSoonPage());
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(
