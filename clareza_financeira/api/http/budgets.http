@@ -1,0 +1,47 @@
+@import "./auth.http"
+
+# Requires a categoryId from categories.http response
+# @name categoryId
+@categoryId = 
+
+###
+# @name createBudget
+POST {{host}}/budgets
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "year": 2026,
+    "month": 7,
+    "limitAmount": 400,
+    "categoryId": "{{categoryId}}"
+}
+
+###
+# @name listBudgets
+GET {{host}}/budgets?year=2026&month=7
+Authorization: Bearer {{token}}
+
+
+###
+# @name getBudgetById
+# @prompt budgetId
+GET {{host}}/budgets/{{budgetId}}
+Authorization: Bearer {{token}}
+
+###
+# @name updateBudget
+# @prompt budgetId
+PUT {{host}}/budgets/{{budgetId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "limitAmount": 450
+}
+
+###
+# @name deleteBudget
+# @prompt budgetId
+DELETE {{host}}/budgets/{{budgetId}}
+Authorization: Bearer {{token}}

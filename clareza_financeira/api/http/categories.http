@@ -1,0 +1,43 @@
+@import "./auth.http"
+
+# @name createCategory
+POST {{host}}/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Lazer",
+    "type": "EXPENSE",
+    "icon": "game-controller",
+    "color": "#ef4444"
+}
+
+###
+# @name listCategories
+GET {{host}}/categories
+Authorization: Bearer {{token}}
+
+###
+# @name getCategoryById
+# @prompt categoryId
+GET {{host}}/categories/{{categoryId}}
+Authorization: Bearer {{token}}
+
+###
+# @name updateCategory
+# @prompt categoryId
+PUT {{host}}/categories/{{categoryId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Lazer e Diversão",
+    "color": "#ec4899"
+}
+
+
+###
+# @name deleteCategory
+# @prompt categoryId
+DELETE {{host}}/categories/{{categoryId}}
+Authorization: Bearer {{token}}

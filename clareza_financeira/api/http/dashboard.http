@@ -1,0 +1,6 @@
+@import "./auth.http"
+
+###
+# @name getDashboard
+GET {{host}}/dashboard/summary?year=2026&month=7
+Authorization: Bearer {{token}}

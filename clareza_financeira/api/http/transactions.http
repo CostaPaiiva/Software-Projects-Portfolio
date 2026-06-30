@@ -1,0 +1,47 @@
+@import "./auth.http"
+
+# Requires a categoryId from categories.http response
+# @name categoryId
+@categoryId = 
+
+###
+# @name createTransaction
+POST {{host}}/transactions
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "Cinema",
+    "amount": 50,
+    "type": "EXPENSE",
+    "transactionDate": "2026-07-15T20:00:00.000Z",
+    "categoryId": "{{categoryId}}"
+}
+
+###
+# @name listTransactions
+GET {{host}}/transactions?year=2026&month=7
+Authorization: Bearer {{token}}
+
+###
+# @name getTransactionById
+# @prompt transactionId
+GET {{host}}/transactions/{{transactionId}}
+Authorization: Bearer {{token}}
+
+###
+# @name updateTransaction
+# @prompt transactionId
+PUT {{host}}/transactions/{{transactionId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "amount": 55.50
+}
+
+###
+# @name deleteTransaction
+# @prompt transactionId
+DELETE {{host}}/transactions/{{transactionId}}
+Authorization: Bearer {{token}}

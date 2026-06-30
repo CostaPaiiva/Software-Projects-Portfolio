@@ -1,0 +1,44 @@
+# http/auth.http
+# @name host
+@host = http://localhost:3000/api
+
+# @name token
+@token = 
+
+###
+# @name healthCheck
+GET {{host}}/health
+
+###
+# @name register
+# @prompt name
+# @prompt email
+# @prompt password
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+    "name": "{{name}}",
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+###
+# @name login
+# @prompt email
+# @prompt password
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+@token = {{login.response.body.data.token}}
+
+###
+# @name getMe
+GET {{host}}/auth/me
+Authorization: Bearer {{token}}
+

@@ -1,0 +1,41 @@
+@import "./auth.http"
+
+###
+# @name createGoal
+POST {{host}}/goals
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "Comprar um PC Novo",
+    "targetAmount": 8000,
+    "currentAmount": 1200
+}
+
+###
+# @name listGoals
+GET {{host}}/goals
+Authorization: Bearer {{token}}
+
+###
+# @name getGoalById
+# @prompt goalId
+GET {{host}}/goals/{{goalId}}
+Authorization: Bearer {{token}}
+
+###
+# @name updateGoal
+# @prompt goalId
+PUT {{host}}/goals/{{goalId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "currentAmount": 1500
+}
+
+###
+# @name deleteGoal
+# @prompt goalId
+DELETE {{host}}/goals/{{goalId}}
+Authorization: Bearer {{token}}
