@@ -69,7 +69,7 @@ class _TransactionTile extends StatelessWidget {
         child: Icon(icon, color: color, size: 20),
       ),
       title: Text(transaction.description),
-      subtitle: Text(transaction.category),
+      subtitle: Text(transaction.category?.name ?? 'Sem Categoria'),
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
