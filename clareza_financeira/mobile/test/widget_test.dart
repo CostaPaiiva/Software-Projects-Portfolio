@@ -7,7 +7,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:clareza_financeira/main.dart';
+import 'package:clareza_financeira/app.dart';
 
 void main() {
   testWidgets('App starts without crashing', (WidgetTester tester) async {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:clareza_financeira/core/theme/app_theme.dart';
 import 'package:clareza_financeira/core/routes/app_routes.dart';
+import 'package:clareza_financeira/features/auth/presentation/pages/auth_wrapper.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -11,9 +12,9 @@ class MyApp extends StatelessWidget {
       title: 'Clareza Financeira',
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system, // Or ThemeMode.light / ThemeMode.dark
+      themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.splash,
+      home: const AuthWrapper(),
       onGenerateRoute: AppRoutes.generateRoute,
     );
   }
