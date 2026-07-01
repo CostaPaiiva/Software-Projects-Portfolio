@@ -1,4 +1,5 @@
 import 'package:clareza_financeira/core/routes/app_routes.dart';
+import 'package:clareza_financeira/core/services/secure_storage_service.dart';
 import 'package:clareza_financeira/features/auth/presentation/providers/auth_provider.dart';
 import 'package:clareza_financeira/features/auth/presentation/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
@@ -12,15 +13,44 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  static const String _rememberEmailKey = 'remember_email';
+  static const String _rememberPasswordKey = 'remember_password';
+
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _storage = SecureStorageService();
+
+  bool _rememberCredentials = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRememberedCredentials();
+  }
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadRememberedCredentials() async {
+    final savedEmail = await _storage.read(_rememberEmailKey);
+    final savedPassword = await _storage.read(_rememberPasswordKey);
+
+    if (!mounted) {
+      return;
+    }
+
+    if (savedEmail != null && savedPassword != null) {
+      setState(() {
+        _emailController.text = savedEmail;
+        _passwordController.text = savedPassword;
+        _rememberCredentials = true;
+      });
+    }
   }
 
   Future<void> _submit() async {
@@ -33,6 +63,16 @@ class _LoginPageState extends State<LoginPage> {
       _emailController.text,
       _passwordController.text,
     );
+
+    if (success) {
+      if (_rememberCredentials) {
+        await _storage.write(_rememberEmailKey, _emailController.text);
+        await _storage.write(_rememberPasswordKey, _passwordController.text);
+      } else {
+        await _storage.delete(_rememberEmailKey);
+        await _storage.delete(_rememberPasswordKey);
+      }
+    }
 
     if (!success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -95,6 +135,18 @@ class _LoginPageState extends State<LoginPage> {
                       }
                       return null;
                     },
+                  ),
+                  const SizedBox(height: 8),
+                  CheckboxListTile(
+                    value: _rememberCredentials,
+                    onChanged: (value) {
+                      setState(() {
+                        _rememberCredentials = value ?? false;
+                      });
+                    },
+                    controlAffinity: ListTileControlAffinity.leading,
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Lembrar usuario e senha'),
                   ),
                   Align(
                     alignment: Alignment.centerRight,
