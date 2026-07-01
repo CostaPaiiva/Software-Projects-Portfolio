@@ -1,12 +1,12 @@
+import 'package:clareza_financeira/core/utils/currency_formatter.dart';
+import 'package:clareza_financeira/core/widgets/section_title.dart';
+import 'package:clareza_financeira/features/dashboard/domain/entities/monthly_evolution.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:clareza_financeira/core/utils/currency_formatter.dart';
-import 'package:clareza_financeira/features/dashboard/domain/entities/monthly_evolution.dart';
-import 'package:clareza_financeira/core/widgets/section_title.dart';
 
 class MonthlyEvolutionChart extends StatelessWidget {
   final List<MonthlyEvolution> evolution;
+
   const MonthlyEvolutionChart({super.key, required this.evolution});
 
   @override
@@ -18,7 +18,7 @@ class MonthlyEvolutionChart extends StatelessWidget {
         barRods: [
           BarChartRodData(
             toY: month.totalAmount,
-            color: Theme.of(context).colorScheme.primary, // Use primary color from theme
+            color: Theme.of(context).colorScheme.primary,
             width: 16,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(4),
@@ -46,11 +46,13 @@ class MonthlyEvolutionChart extends StatelessWidget {
             if (evolution.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 24.0),
-                child: Center(child: Text('Dados insuficientes para exibir a evolução.')),
+                child: Center(
+                  child: Text('Dados insuficientes para exibir a evolução.'),
+                ),
               )
             else
               AspectRatio(
-                aspectRatio: 1.6, // Adjust aspect ratio for better look
+                aspectRatio: 1.6,
                 child: BarChart(
                   BarChartData(
                     alignment: BarChartAlignment.spaceAround,
@@ -62,11 +64,11 @@ class MonthlyEvolutionChart extends StatelessWidget {
                           getTitlesWidget: (value, meta) {
                             final index = value.toInt();
                             if (index >= 0 && index < evolution.length) {
-                              // Use DateFormat to get abbreviated month names
+                              final month = evolution[index];
                               return Padding(
                                 padding: const EdgeInsets.only(top: 8.0),
                                 child: Text(
-                                  DateFormat('MMM', 'pt_BR').format(DateTime(evolution[index].year, evolution[index].month)),
+                                  _formatMonthLabel(month.month),
                                   style: const TextStyle(fontSize: 10),
                                 ),
                               );
@@ -86,8 +88,12 @@ class MonthlyEvolutionChart extends StatelessWidget {
                           ),
                         ),
                       ),
-                      topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                      rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      topTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false),
+                      ),
+                      rightTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false),
+                      ),
                     ),
                     borderData: FlBorderData(show: false),
                     gridData: FlGridData(
@@ -103,14 +109,17 @@ class MonthlyEvolutionChart extends StatelessWidget {
                     ),
                     barTouchData: BarTouchData(
                       touchTooltipData: BarTouchTooltipData(
+                        getTooltipColor: (group) =>
+                            Theme.of(context).colorScheme.primary.withOpacity(0.8),
                         getTooltipItem: (group, groupIndex, rod, rodIndex) {
                           return BarTooltipItem(
                             CurrencyFormatter.format(rod.toY),
-                            const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                            const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                           );
                         },
-                        tooltipBgColor: Theme.of(context).colorScheme.primary.withOpacity(0.8),
-                        tooltipRoundedRadius: 8,
                       ),
                     ),
                   ),
@@ -120,5 +129,18 @@ class MonthlyEvolutionChart extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _formatMonthLabel(String month) {
+    final normalized = month.trim();
+    if (normalized.isEmpty) {
+      return '';
+    }
+
+    if (normalized.length == 1) {
+      return normalized.toUpperCase();
+    }
+
+    return normalized[0].toUpperCase() + normalized.substring(1).toLowerCase();
   }
 }
