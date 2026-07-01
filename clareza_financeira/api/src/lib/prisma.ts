@@ -1,4 +1,8 @@
 import { PrismaClient } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { env } from '../config/env';
+
+const adapter = new PrismaPg(env.DATABASE_URL);
 
 // Garante que haverá apenas uma instância do PrismaClient em ambiente de desenvolvimento
 declare global {
@@ -9,6 +13,7 @@ declare global {
 export const prisma =
   global.prisma ||
   new PrismaClient({
+    adapter,
     log: ['query'],
   });
 

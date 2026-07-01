@@ -1,9 +1,8 @@
-import { Prisma, PrismaClient, TransactionType } from '@prisma/client';
+import { Prisma, TransactionType } from '@prisma/client';
 import { z } from 'zod';
+import { prisma } from '../../lib/prisma';
 import { AppError } from '../../utils/app-error';
 import { categoryService } from '../categories/category.service';
-
-const prisma = new PrismaClient();
 
 // Schemas
 const TransactionSchema = z.object({

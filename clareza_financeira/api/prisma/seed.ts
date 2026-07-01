@@ -1,7 +1,6 @@
-import { PrismaClient, TransactionType } from '@prisma/client';
+import { TransactionType } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-
-const prisma = new PrismaClient();
+import { prisma } from '../src/lib/prisma';
 
 async function main() {
   console.log('Start seeding ...');
@@ -20,14 +19,6 @@ async function main() {
     data: {
       email: 'teste@gmail.com',
       name: 'Usuario Demo',
-      passwordHash,
-    },
-  });
-
-  await prisma.user.create({
-    data: {
-      email: 'demo@example.com',
-      name: 'Usuario Demo 2',
       passwordHash,
     },
   });

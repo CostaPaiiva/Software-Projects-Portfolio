@@ -24,24 +24,25 @@ class Transaction {
   factory Transaction.fromJson(Map<String, dynamic> json) {
     return Transaction(
       id: json['id'],
-      description: json['description'],
+      description: (json['description'] ?? json['title'] ?? '') as String,
       amount: (json['amount'] as num).toDouble(),
-      date: DateTime.parse(json['date']),
+      date: DateTime.parse((json['date'] ?? json['transactionDate']) as String),
       type: (json['type'] as String).toLowerCase() == 'income'
           ? TransactionType.income
           : TransactionType.expense,
-      categoryId: json['categoryId'],
+      categoryId: (json['categoryId'] ?? '') as String,
       category: json['category'] != null ? Category.fromJson(json['category']) : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
+      'title': description,
       'description': description,
       'amount': amount,
-      'date': date.toIso8601String(),
-      'type': type.name,
-      'categoryId': categoryId,
+      'transactionDate': date.toIso8601String(),
+      'type': type == TransactionType.income ? 'INCOME' : 'EXPENSE',
+      'categoryId': categoryId.isEmpty ? null : categoryId,
     };
   }
 }

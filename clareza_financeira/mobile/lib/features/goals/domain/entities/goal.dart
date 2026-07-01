@@ -19,19 +19,23 @@ class Goal {
   factory Goal.fromJson(Map<String, dynamic> json) {
     return Goal(
       id: json['id'],
-      name: json['name'],
+      name: (json['name'] ?? json['title']) as String,
       targetAmount: (json['targetAmount'] as num).toDouble(),
       currentAmount: (json['currentAmount'] as num).toDouble(),
-      targetDate: json['targetDate'] != null ? DateTime.parse(json['targetDate']) : null,
+      targetDate: json['targetDate'] != null
+          ? DateTime.parse(json['targetDate'])
+          : json['deadline'] != null
+              ? DateTime.parse(json['deadline'])
+              : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'name': name,
+      'title': name,
       'targetAmount': targetAmount,
       'currentAmount': currentAmount,
-      'targetDate': targetDate?.toIso8601String(),
+      'deadline': targetDate?.toIso8601String(),
     };
   }
 }

@@ -87,6 +87,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final authProvider = Provider.of<AuthProvider>(context);
+    final hasServerError = authProvider.errorMessage != null && authProvider.errorMessage!.isNotEmpty;
 
     return Scaffold(
       body: SafeArea(
@@ -117,6 +118,9 @@ class _LoginPageState extends State<LoginPage> {
                     controller: _emailController,
                     decoration: const InputDecoration(labelText: 'E-mail'),
                     keyboardType: TextInputType.emailAddress,
+                    onChanged: (_) {
+                      context.read<AuthProvider>().clearError();
+                    },
                     validator: (value) {
                       if (value == null || !value.contains('@')) {
                         return 'Por favor, insira um e-mail valido.';
@@ -129,6 +133,9 @@ class _LoginPageState extends State<LoginPage> {
                     controller: _passwordController,
                     decoration: const InputDecoration(labelText: 'Senha'),
                     obscureText: true,
+                    onChanged: (_) {
+                      context.read<AuthProvider>().clearError();
+                    },
                     validator: (value) {
                       if (value == null || value.length < 6) {
                         return 'A senha deve ter pelo menos 6 caracteres.';
@@ -136,6 +143,23 @@ class _LoginPageState extends State<LoginPage> {
                       return null;
                     },
                   ),
+                  if (hasServerError) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.errorContainer,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        authProvider.errorMessage!,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.onErrorContainer,
+                            ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   CheckboxListTile(
                     value: _rememberCredentials,

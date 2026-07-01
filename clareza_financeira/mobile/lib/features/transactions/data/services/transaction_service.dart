@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:clareza_financeira/core/constants/api_constants.dart';
+import 'package:clareza_financeira/core/utils/api_response.dart';
 import 'package:clareza_financeira/features/auth/data/services/auth_service.dart';
 import 'package:clareza_financeira/features/transactions/domain/entities/transaction.dart';
 
@@ -19,7 +20,7 @@ class TransactionService {
     );
 
     if (response.statusCode == 200) {
-      final List<dynamic> data = jsonDecode(response.body);
+      final List<dynamic> data = unwrapApiResponse(jsonDecode(response.body)) as List<dynamic>;
       return data.map((json) => Transaction.fromJson(json)).toList();
     } else {
       throw Exception('Failed to load transactions');
@@ -38,7 +39,7 @@ class TransactionService {
     );
 
     if (response.statusCode == 201) {
-      return Transaction.fromJson(jsonDecode(response.body));
+      return Transaction.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
       throw Exception('Failed to create transaction');
     }
@@ -56,7 +57,7 @@ class TransactionService {
     );
 
     if (response.statusCode == 200) {
-      return Transaction.fromJson(jsonDecode(response.body));
+      return Transaction.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
       throw Exception('Failed to update transaction');
     }
@@ -69,7 +70,7 @@ class TransactionService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode != 204) {
+    if (response.statusCode != 200 && response.statusCode != 204) {
       throw Exception('Failed to delete transaction');
     }
   }

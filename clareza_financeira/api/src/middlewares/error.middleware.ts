@@ -26,5 +26,14 @@ export function errorMiddleware(
     return errorResponse(res, `Validation error: ${message}`, 400);
   }
 
+  const prismaError = err as Error & { code?: string };
+  if (prismaError.code === 'P1001') {
+    return errorResponse(
+      res,
+      'Nao foi possivel conectar ao banco de dados. Verifique DATABASE_URL no api/.env.',
+      503
+    );
+  }
+
   return errorResponse(res, 'Internal server error', 500);
 }

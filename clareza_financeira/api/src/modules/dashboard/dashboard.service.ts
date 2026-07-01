@@ -1,8 +1,7 @@
-import { Prisma, PrismaClient, TransactionType } from '@prisma/client';
+import { Prisma, TransactionType } from '@prisma/client';
 import { z } from 'zod';
 import { subMonths, startOfMonth, endOfMonth } from 'date-fns';
-
-const prisma = new PrismaClient();
+import { prisma } from '../../lib/prisma';
 
 const QuerySchema = z.object({
     month: z.coerce.number().int().min(1).max(12).optional(),

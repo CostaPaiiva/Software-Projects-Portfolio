@@ -1,10 +1,9 @@
-import { Budget, Prisma, PrismaClient } from '@prisma/client';
+import { Budget, Prisma } from '@prisma/client';
 import { z } from 'zod';
+import { prisma } from '../../lib/prisma';
 import { AppError } from '../../utils/app-error';
 import { categoryService } from '../categories/category.service';
 import { startOfMonth, endOfMonth } from 'date-fns';
-
-const prisma = new PrismaClient();
 
 // Schemas
 const BudgetSchema = z.object({

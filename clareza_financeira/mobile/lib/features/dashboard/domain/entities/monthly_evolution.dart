@@ -7,7 +7,7 @@ class MonthlyEvolution {
   factory MonthlyEvolution.fromJson(Map<String, dynamic> json) {
     return MonthlyEvolution(
       month: json['month'],
-      totalAmount: (json['totalAmount'] as num).toDouble(),
+      totalAmount: ((json['totalAmount'] ?? json['balance']) as num).toDouble(),
     );
   }
 }

@@ -1,8 +1,7 @@
-import { Prisma, PrismaClient } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import { z } from 'zod';
+import { prisma } from '../../lib/prisma';
 import { AppError } from '../../utils/app-error';
-
-const prisma = new PrismaClient();
 
 const CategorySchema = z.object({
   name: z.string().min(1, { message: 'Name is required' }),

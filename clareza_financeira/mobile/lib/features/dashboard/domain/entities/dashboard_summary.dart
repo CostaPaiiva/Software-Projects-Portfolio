@@ -20,11 +20,14 @@ class DashboardSummary {
   });
 
   factory DashboardSummary.fromJson(Map<String, dynamic> json) {
+    final latestTransactionsJson =
+        (json['latestTransactions'] ?? json['recentTransactions'] ?? []) as List;
+
     return DashboardSummary(
-      monthBalance: (json['monthBalance'] as num).toDouble(),
-      monthIncome: (json['monthIncome'] as num).toDouble(),
-      monthExpenses: (json['monthExpenses'] as num).toDouble(),
-      latestTransactions: (json['latestTransactions'] as List)
+      monthBalance: ((json['monthBalance'] ?? json['balance']) as num).toDouble(),
+      monthIncome: ((json['monthIncome'] ?? json['totalIncome']) as num).toDouble(),
+      monthExpenses: ((json['monthExpenses'] ?? json['totalExpense']) as num).toDouble(),
+      latestTransactions: latestTransactionsJson
           .map((item) => Transaction.fromJson(item))
           .toList(),
       expensesByCategory: (json['expensesByCategory'] as List)

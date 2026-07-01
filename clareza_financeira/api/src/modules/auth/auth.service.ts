@@ -1,11 +1,9 @@
-import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { env } from '../../config/env';
+import { prisma } from '../../lib/prisma';
 import { AppError } from '../../utils/app-error';
-
-const prisma = new PrismaClient();
 
 const RegisterSchema = z.object({
   name: z.string().min(3, { message: "Name must be at least 3 characters long" }),
@@ -32,7 +30,8 @@ const selectUser = {
 
 async function register(data: RegisterDTO) {
   // The validation is now implicitly handled by the error middleware
-  const { name, email, password } = RegisterSchema.parse(data);
+  const { name, password } = RegisterSchema.parse(data);
+  const email = data.email.trim().toLowerCase();
 
   const existingUser = await prisma.user.findUnique({ where: { email } });
   if (existingUser) {
@@ -50,7 +49,8 @@ async function register(data: RegisterDTO) {
 }
 
 async function login(credentials: LoginDTO) {
-  const { email, password } = LoginSchema.parse(credentials);
+  const { password } = LoginSchema.parse(credentials);
+  const email = credentials.email.trim().toLowerCase();
 
   const userWithPassword = await prisma.user.findUnique({ where: { email } });
   if (!userWithPassword) {

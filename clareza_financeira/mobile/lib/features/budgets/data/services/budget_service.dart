@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:clareza_financeira/core/constants/api_constants.dart';
+import 'package:clareza_financeira/core/utils/api_response.dart';
 import 'package:clareza_financeira/features/auth/data/services/auth_service.dart';
 import 'package:clareza_financeira/features/budgets/domain/entities/budget.dart';
 
@@ -17,7 +18,7 @@ class BudgetService {
     );
 
     if (response.statusCode == 200) {
-      final List<dynamic> data = jsonDecode(response.body);
+      final List<dynamic> data = unwrapApiResponse(jsonDecode(response.body)) as List<dynamic>;
       return data.map((json) => Budget.fromJson(json)).toList();
     } else {
       throw Exception('Failed to load budgets');
@@ -36,7 +37,7 @@ class BudgetService {
     );
 
     if (response.statusCode == 201) {
-      return Budget.fromJson(jsonDecode(response.body));
+      return Budget.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
       throw Exception('Failed to create budget');
     }
@@ -54,7 +55,7 @@ class BudgetService {
     );
 
     if (response.statusCode == 200) {
-      return Budget.fromJson(jsonDecode(response.body));
+      return Budget.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
       throw Exception('Failed to update budget');
     }
@@ -67,7 +68,7 @@ class BudgetService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode != 204) {
+    if (response.statusCode != 200 && response.statusCode != 204) {
       throw Exception('Failed to delete budget');
     }
   }

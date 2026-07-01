@@ -20,6 +20,14 @@ class AuthProvider with ChangeNotifier {
   User? get user => _user;
   String? get errorMessage => _errorMessage;
 
+  void clearError() {
+    if (_errorMessage == null) {
+      return;
+    }
+    _errorMessage = null;
+    notifyListeners();
+  }
+
   void _setState(AuthState state) {
     _state = state;
     notifyListeners();
