@@ -1,192 +1,125 @@
 # Clareza Financeira
 
-## Descrição Curta
+Clareza Financeira e um projeto de portfolio full-stack para gestao de financas pessoais, construido com Flutter no mobile e Node.js + Express + Prisma no backend.
 
-Clareza Financeira é um aplicativo móvel para gestão de finanças pessoais, desenvolvido como um projeto de portfólio para demonstrar habilidades em desenvolvimento full-stack com Flutter e Node.js.
+## O que o projeto entrega
 
-**Nota Importante:** Este é um projeto de portfólio e não se destina à comercialização. Funcionalidades avançadas como integração bancária, upload de faturas, pagamentos e notificações push são apenas demonstrações visuais (mockups) e não possuem implementação funcional completa.
-
----
-
-## Tabela de Conteúdos
-
-- [Visão Geral do Projeto](#visão-geral-do-projeto)
-- [Arquitetura](#arquitetura)
-- [Tecnologias Utilizadas](#tecnologias-utilizadas)
-- [Funcionalidades](#funcionalidades)
-- [Demonstração Visual](#demonstração-visual)
-- [Como Executar o Projeto](#como-executar-o-projeto)
-- [Status do Projeto](#status-do-projeto)
-- [Próximos Passos](#próximos-passos)
-
----
-
-## Visão Geral do Projeto
-
-### O Problema
-
-Muitas pessoas enfrentam dificuldades para gerenciar suas finanças pessoais de forma eficaz. A falta de uma ferramenta simples e intuitiva para rastrear despesas e receitas leva ao excesso de gastos e à dificuldade em alcançar metas financeiras.
-
-### A Solução
-
-O Clareza Financeira oferece uma interface móvel amigável para:
--   Registrar e categorizar transações (despesas e receitas).
--   Criar e acompanhar orçamentos mensais.
--   Definir e visualizar o progresso de metas financeiras.
--   Obter insights sobre os hábitos de consumo através de um dashboard dinâmico.
-
-O objetivo principal é fornecer uma solução completa que não apenas resolva um problema real, mas também demonstre a capacidade técnica de construir uma aplicação robusta, escalável e bem-estruturada.
-
----
+- Autenticacao com cadastro, login e recuperacao de senha.
+- CRUD de transacoes, categorias, orcamentos e metas.
+- Dashboard com saldo, ultimas transacoes, grafico de despesas e evolucao mensal.
+- Telas demonstrativas para fluxos que sao apenas visuais no portfolio.
 
 ## Arquitetura
 
-O projeto segue uma arquitetura cliente-servidor moderna:
+- `mobile/`: app Flutter.
+- `api/`: API REST em Node.js.
+- `api/prisma/`: schema, seed e migrations do banco.
+- `docs/`: documentacao tecnica e guias de teste.
 
--   **Backend (API):** Uma API RESTful desenvolvida com **Node.js**, **Express** e **TypeScript**. É responsável por toda a lógica de negócios, autenticação de usuários e persistência de dados.
--   **Frontend (Mobile App):** Um aplicativo multiplataforma construído com **Flutter**, garantindo uma experiência de usuário consistente em dispositivos Android e iOS a partir de uma única base de código.
--   **Banco de Dados:** Um banco de dados **PostgreSQL** hospedado na nuvem (serverless) pela **Neon**. O acesso aos dados é gerenciado pelo ORM **Prisma**, que garante segurança e eficiência.
+Regra principal:
 
-![Arquitetura](docs/images/architecture.png)  <!-- Placeholder for architecture diagram -->
+- O Flutter consome apenas a API.
+- O app nao conecta direto no Neon.
+- A connection string do banco existe somente no backend, via `.env`.
 
----
+## Stack
 
-## Tecnologias Utilizadas
+- Flutter e Dart
+- Node.js, Express e TypeScript
+- Prisma
+- PostgreSQL no Neon
+- JWT, bcrypt, Zod, Provider e fl_chart
 
--   **Backend:**
-    -   Node.js com TypeScript
-    -   Framework Express.js
-    -   Prisma (ORM para interação com o banco de dados)
-    -   PostgreSQL (Hospedado na Neon)
-    -   JSON Web Tokens (JWT) para autenticação e autorização
-    -   Zod para validação de schemas
+## Estrutura de publicacao
 
--   **Frontend (Mobile App):**
-    -   Flutter e Dart
-    -   Gerenciamento de estado (ex: Provider, BLoC)
-    -   Consumo de API REST
+O repositorio foi organizado para ser publicado de forma segura:
 
--   **Ferramentas e DevOps:**
-    -   Git e GitHub para controle de versão
-    -   VS Code como ambiente de desenvolvimento
+- `.env` nao deve ser versionado.
+- Existe um `.env.example` para a API.
+- Migrations do Prisma estao versionadas.
+- Seed de dados demo esta disponivel.
+- As telas demonstrativas aparecem no app, mas nao executam integracoes reais.
 
----
+## Como executar localmente
 
-## Funcionalidades
-
-### Funcionalidades Reais (Implementadas)
-
--   **Autenticação de Usuário:** Cadastro e login seguros.
--   **Gestão de Transações:** Criação, leitura, atualização e exclusão (CRUD) de despesas e receitas.
--   **Categorização:** Classificação de transações em categorias personalizáveis.
--   **Gestão de Orçamentos:** Definição de limites de gastos mensais por categoria.
--   **Gestão de Metas:** Criação e acompanhamento de metas financeiras (ex: "Viagem de Férias").
--   **Dashboard:** Visualização rápida do balanço financeiro, últimas transações e progresso de metas.
-
-### Funcionalidades Visuais (Demonstrativas)
-
-Para enriquecer o portfólio e demonstrar habilidades de design de produto e UI/UX, algumas telas foram criadas como conceitos visuais, sem implementação completa no backend:
-
--   **Integração Bancária:** Tela para simular a conexão com contas bancárias.
--   **Upload de Faturas:** Interface para upload de faturas de cartão de crédito.
--   **Notificações Push:** Design de alertas sobre orçamentos e metas.
--   **Pagamentos:** Fluxo de tela para simular pagamentos dentro do app.
-
----
-
-## Demonstração Visual
-
-### Telas do Aplicativo
-
-*(Aqui estarão os prints do aplicativo quando finalizados)*
-
-| Dashboard | Transações |
-| :---: | :---: |
-| ![Screenshot Dashboard](docs/images/dashboard.png) | ![Screenshot Transactions](docs/images/transactions.png) |
-
-| Orçamentos | Metas |
-| :---: | :---: |
-| ![Screenshot Budgets](docs/images/budgets.png) | ![Screenshot Goals](docs/images/goals.png) |
-
-### GIF de Demonstração
-
-*(Um GIF mostrando o fluxo de uso principal do app será adicionado aqui)*
-
-![Demo GIF](docs/images/demo.gif)
-
----
-
-## Como Executar o Projeto
-
-Siga os passos abaixo para configurar e rodar o ambiente de desenvolvimento localmente.
-
-### Pré-requisitos
-
--   [Node.js](https://nodejs.org/) (versão 18 ou superior)
--   [Flutter SDK](https://flutter.dev/docs/get-started/install) (versão 3.x)
--   Uma conta gratuita na [Neon](https://neon.tech/) para o banco de dados PostgreSQL.
-
-### 1. Configurando o Backend (API)
+### 1. API
 
 ```bash
-# 1. Clone o repositório
-git clone https://github.com/seu-usuario/clareza-financeira.git
-cd clareza-financeira/api
-
-# 2. Instale as dependências
+cd api
 npm install
-
-# 3. Configure as variáveis de ambiente
-# Crie um arquivo .env na pasta 'api' a partir do exemplo
 cp .env.example .env
 ```
 
-Abra o arquivo `.env` e preencha as variáveis:
--   `DATABASE_URL`: String de conexão do seu banco de dados PostgreSQL na Neon.
--   `JWT_SECRET`: Uma chave secreta para gerar os tokens de autenticação (ex: `my-super-secret-key-123`).
+Preencha o `.env` com:
+
+- `DATABASE_URL`: string de conexao do seu banco PostgreSQL no Neon ou localmente.
+- `JWT_SECRET`: chave secreta longa e aleatoria.
+
+Depois execute:
 
 ```bash
-# 4. Aplique as migrações do banco de dados
-npx prisma migrate dev
-
-# 5. (Opcional) Popule o banco com dados iniciais
-npx prisma db seed
-
-# 6. Inicie o servidor de desenvolvimento
+npm run prisma:migrate
+npm run db:seed
 npm run dev
-
-# O servidor estará rodando em http://localhost:3000
 ```
 
-### 2. Configurando o Frontend (App Flutter)
+A API sobe em `http://localhost:3333`.
+
+### 2. Mobile
 
 ```bash
-# 1. Navegue para a pasta do aplicativo
 cd ../mobile
-
-# 2. Instale as dependências do Flutter
 flutter pub get
-
-# 3. Garanta que o backend esteja rodando
-
-# 4. Execute o aplicativo em um emulador ou dispositivo físico
 flutter run
 ```
 
----
+Se estiver rodando fora do Android emulator, sobrescreva a base URL:
 
-## Status do Projeto
+```bash
+flutter run --dart-define=API_BASE_URL=http://localhost:3333
+```
 
-**Em Desenvolvimento.**
+## Credenciais demo
 
-O projeto está em fase ativa de desenvolvimento, com as funcionalidades principais sendo implementadas e refinadas.
+- Email: `demo@example.com`
+- Senha: `123456`
 
----
+## Verificacao antes do GitHub
 
-## Próximos Passos
+- `.env` nao esta no Git.
+- `.env.example` existe.
+- Nenhuma connection string real esta hardcoded.
+- A API roda localmente.
+- Migrations existem.
+- Seed funciona.
+- Login e cadastro funcionam.
+- CRUDs principais funcionam.
+- Dashboard carrega.
+- Metas e orcamentos funcionam.
+- Telas demonstrativas aparecem sem executar funcao real.
+- README esta pronto para apresentacao.
+- `.gitignore` cobre arquivos de ambiente e artefatos gerados.
 
--   [ ] Implementar testes unitários e de integração para o backend.
--   [ ] Adicionar testes de widget e de integração para o app Flutter.
--   [ ] Refinar a interface do usuário (UI) e a experiência do usuário (UX).
--   [ ] Construir um pipeline de CI/CD para automação de testes e builds.
--   [ ] Adicionar mais insights e gráficos no dashboard.
+## Prints e demo
+
+Sugestao de screenshots para `docs/images/`:
+
+- Dashboard
+- Transacoes
+- Orcamentos
+- Metas
+- Tela de login
+
+Sugestao de ordem para o video demo:
+
+1. Login.
+2. Dashboard.
+3. Criacao de transacao.
+4. Criacao de categoria.
+5. Orcamento mensal.
+6. Meta financeira.
+7. Telas demonstrativas.
+
+## Notas finais
+
+Este repositorio esta preparado para GitHub publico desde que o `.env` real permaneeca fora do controle de versao e a API seja configurada com um banco valido.

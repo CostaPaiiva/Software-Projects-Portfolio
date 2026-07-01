@@ -1,7 +1,7 @@
 # Arquivos de configuração de ambiente
 .env
 .env.*
-!/.env.example
+!/api/.env.example
 
 # Dependências do Node.js
 /api/node_modules/
