@@ -41,13 +41,13 @@ class MonthlyEvolutionChart extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionTitle(title: 'Evolução Mensal'),
+            const SectionTitle(title: 'Evolucao Mensal'),
             const SizedBox(height: 24),
             if (evolution.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 24.0),
                 child: Center(
-                  child: Text('Dados insuficientes para exibir a evolução.'),
+                  child: Text('Dados insuficientes para exibir a evolucao.'),
                 ),
               )
             else
@@ -109,8 +109,7 @@ class MonthlyEvolutionChart extends StatelessWidget {
                     ),
                     barTouchData: BarTouchData(
                       touchTooltipData: BarTouchTooltipData(
-                        getTooltipColor: (group) =>
-                            Theme.of(context).colorScheme.primary.withOpacity(0.8),
+                        getTooltipColor: (group) => Theme.of(context).colorScheme.primary.withOpacity(0.8),
                         getTooltipItem: (group, groupIndex, rod, rodIndex) {
                           return BarTooltipItem(
                             CurrencyFormatter.format(rod.toY),

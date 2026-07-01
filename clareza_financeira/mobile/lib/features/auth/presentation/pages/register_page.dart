@@ -1,6 +1,6 @@
+import 'package:clareza_financeira/features/auth/presentation/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:clareza_financeira/features/auth/presentation/providers/auth_provider.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -71,7 +71,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Comece a ter clareza sobre suas finanças hoje mesmo.',
+                    'Comece a ter clareza sobre suas financas hoje mesmo.',
                     style: Theme.of(context).textTheme.bodyLarge,
                     textAlign: TextAlign.center,
                   ),
@@ -94,7 +94,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
                       if (value == null || !value.contains('@')) {
-                        return 'Por favor, insira um e-mail válido.';
+                        return 'Por favor, insira um e-mail valido.';
                       }
                       return null;
                     },
@@ -123,10 +123,10 @@ class _RegisterPageState extends State<RegisterPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('Já tem uma conta?'),
+                      const Text('Ja tem uma conta?'),
                       TextButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        child: const Text('Faça login'),
+                        child: const Text('Faca login'),
                       ),
                     ],
                   ),

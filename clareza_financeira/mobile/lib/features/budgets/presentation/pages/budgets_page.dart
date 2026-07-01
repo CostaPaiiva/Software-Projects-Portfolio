@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:provider/provider.dart';
-
 import 'package:clareza_financeira/core/routes/app_routes.dart';
 import 'package:clareza_financeira/core/utils/currency_formatter.dart';
 import 'package:clareza_financeira/features/budgets/domain/entities/budget.dart';
 import 'package:clareza_financeira/features/budgets/presentation/providers/budget_provider.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class BudgetsPage extends StatefulWidget {
   const BudgetsPage({super.key});
@@ -39,12 +38,12 @@ class _BudgetsPageState extends State<BudgetsPage> {
     _fetchBudgets();
   }
 
-   void _showDeleteConfirmation(Budget budget) {
+  void _showDeleteConfirmation(Budget budget) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Confirmar Exclusão'),
-        content: Text('Tem certeza que deseja excluir o orçamento para "${budget.category?.name}"?'),
+        title: const Text('Confirmar Exclusao'),
+        content: Text('Tem certeza que deseja excluir o orcamento para "${budget.category?.name}"?'),
         actions: [
           TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancelar')),
           TextButton(
@@ -59,11 +58,10 @@ class _BudgetsPageState extends State<BudgetsPage> {
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Orçamentos Mensais')),
+      appBar: AppBar(title: const Text('Orcamentos Mensais')),
       body: Column(
         children: [
           _MonthSelector(
@@ -79,12 +77,12 @@ class _BudgetsPageState extends State<BudgetsPage> {
                 }
                 if (provider.state == BudgetState.error) {
                   return ErrorDisplay(
-                    message: provider.errorMessage ?? 'Falha ao carregar orçamentos.',
+                    message: provider.errorMessage ?? 'Falha ao carregar orcamentos.',
                     onRetry: _fetchBudgets,
                   );
                 }
                 if (provider.budgets.isEmpty) {
-                  return const Center(child: Text('Nenhum orçamento definido para este mês.'));
+                  return const Center(child: Text('Nenhum orcamento definido para este mes.'));
                 }
                 return ListView.builder(
                   itemCount: provider.budgets.length,
@@ -173,14 +171,14 @@ class _BudgetListItem extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(child: Text(category?.name ?? '...', style: Theme.of(context).textTheme.titleMedium)),
                 PopupMenuButton(
-                   onSelected: (value) {
+                  onSelected: (value) {
                     if (value == 'edit') onEdit();
                     if (value == 'delete') onDelete();
                   },
                   itemBuilder: (_) => [
                     const PopupMenuItem(value: 'edit', child: Text('Editar')),
                     const PopupMenuItem(value: 'delete', child: Text('Excluir')),
-                  ]
+                  ],
                 )
               ],
             ),
@@ -199,8 +197,8 @@ class _BudgetListItem extends StatelessWidget {
               color: progressColor,
               minHeight: 10,
             ),
-             const SizedBox(height: 8),
-             Align(
+            const SizedBox(height: 8),
+            Align(
               alignment: Alignment.centerRight,
               child: Text(
                 'Restante: ${CurrencyFormatter.format(budget.remainingAmount)}',

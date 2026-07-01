@@ -1,8 +1,8 @@
+import 'package:clareza_financeira/core/routes/app_routes.dart';
+import 'package:clareza_financeira/features/auth/presentation/providers/auth_provider.dart';
 import 'package:clareza_financeira/features/auth/presentation/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:clareza_financeira/core/routes/app_routes.dart';
-import 'package:clareza_financeira/features/auth/presentation/providers/auth_provider.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -63,7 +63,7 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 48),
                   Text(
                     'Bem-vindo de volta!',
-                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
@@ -79,7 +79,7 @@ class _LoginPageState extends State<LoginPage> {
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
                       if (value == null || !value.contains('@')) {
-                        return 'Por favor, insira um e-mail válido.';
+                        return 'Por favor, insira um e-mail valido.';
                       }
                       return null;
                     },
@@ -115,7 +115,7 @@ class _LoginPageState extends State<LoginPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('Não tem uma conta?'),
+                      const Text('Nao tem uma conta?'),
                       TextButton(
                         onPressed: () => Navigator.of(context).pushNamed(AppRoutes.register),
                         child: const Text('Crie uma agora'),

@@ -1,19 +1,16 @@
 import 'package:clareza_financeira/core/utils/currency_formatter.dart';
-import 'package:clareza_financeira/core/widgets/section_title.dart';
 import 'package:clareza_financeira/features/auth/presentation/providers/auth_provider.dart';
 import 'package:clareza_financeira/features/dashboard/domain/entities/dashboard_summary.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/providers/dashboard_provider.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/widgets/empty_state.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/widgets/expenses_chart.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/widgets/insights_section.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/widgets/latest_transactions_list.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/widgets/monthly_evolution_chart.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/widgets/summary_card.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:clareza_financeira/features/dashboard/presentation/providers/dashboard_provider.dart';
-
-import '../widgets/summary_card.dart';
-import '../widgets/expenses_chart.dart';
-import '../widgets/monthly_evolution_chart.dart';
-import '../widgets/latest_transactions_list.dart';
-import '../widgets/insights_section.dart';
-
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -38,10 +35,7 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 0, // We'll create a custom header in the body
-        elevation: 0,
-      ),
+      appBar: AppBar(toolbarHeight: 0, elevation: 0),
       body: Consumer<DashboardProvider>(
         builder: (context, provider, child) {
           switch (provider.state) {
@@ -50,12 +44,15 @@ class _DashboardPageState extends State<DashboardPage> {
               return const Center(child: CircularProgressIndicator());
             case DashboardState.error:
               return ErrorDisplay(
-                message: provider.errorMessage ?? "Ocorreu um erro ao carregar os dados.",
+                message: provider.errorMessage ?? 'Ocorreu um erro ao carregar os dados.',
                 onRetry: _fetchData,
               );
             case DashboardState.success:
               final summary = provider.summary;
-              if (summary == null || (summary.latestTransactions.isEmpty && summary.monthIncome == 0 && summary.monthExpenses == 0)) {
+              if (summary == null ||
+                  (summary.latestTransactions.isEmpty &&
+                      summary.monthIncome == 0 &&
+                      summary.monthExpenses == 0)) {
                 return EmptyState(onRetry: _fetchData);
               }
               return RefreshIndicator(
@@ -100,24 +97,21 @@ class _Header extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Olá, ${authUser?.name ?? ''}!',
+                'Ola, ${authUser?.name ?? ''}!',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
               ),
-               Text(
+              Text(
                 'Bem-vindo de volta.',
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ],
           ),
-          CircleAvatar(
-            child: Text(authUser?.name.substring(0, 1) ?? ''),
-          ),
+          CircleAvatar(child: Text(authUser?.name.substring(0, 1) ?? '')),
         ],
       ),
     );
   }
 }
-
 
 class _SummaryCardsRow extends StatelessWidget {
   final DashboardSummary summary;
@@ -128,27 +122,27 @@ class _SummaryCardsRow extends StatelessWidget {
     return Column(
       children: [
         Card(
-           elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: Colors.grey[200]!),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(color: Colors.grey[200]!),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Saldo do mes', style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  CurrencyFormatter.format(summary.monthBalance),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: summary.monthBalance >= 0 ? Colors.green.shade700 : Colors.red.shade700,
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+              ],
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Saldo do Mês', style: Theme.of(context).textTheme.titleMedium),
-                  Text(
-                    CurrencyFormatter.format(summary.monthBalance),
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: summary.monthBalance >= 0 ? Colors.green.shade700 : Colors.red.shade700,
-                      fontWeight: FontWeight.bold
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          ),
         ),
         const SizedBox(height: 16),
         Row(

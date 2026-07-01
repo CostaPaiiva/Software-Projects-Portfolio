@@ -1,12 +1,11 @@
+import 'package:clareza_financeira/core/routes/app_routes.dart';
+import 'package:clareza_financeira/core/utils/currency_formatter.dart';
+import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
+import 'package:clareza_financeira/features/goals/domain/entities/goal.dart';
+import 'package:clareza_financeira/features/goals/presentation/providers/goal_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-
-import 'package:clareza_financeira/core/routes/app_routes.dart';
-import 'package:clareza_financeira/core/utils/currency_formatter.dart';
-import 'package:clareza_financeira/features/goals/domain/entities/goal.dart';
-import 'package:clareza_financeira/features/goals/presentation/providers/goal_provider.dart';
-import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
 
 class GoalsPage extends StatefulWidget {
   const GoalsPage({super.key});
@@ -28,7 +27,7 @@ class _GoalsPageState extends State<GoalsPage> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Confirmar Exclusão'),
+        title: const Text('Confirmar Exclusao'),
         content: Text('Tem certeza que deseja excluir a meta "${goal.name}"?'),
         actions: [
           TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancelar')),
@@ -79,14 +78,13 @@ class _GoalsPageState extends State<GoalsPage> {
           );
         },
       ),
-       floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton(
         onPressed: () => Navigator.of(context).pushNamed(AppRoutes.goalForm),
         child: const Icon(Icons.add),
       ),
     );
   }
 }
-
 
 class _GoalListItem extends StatelessWidget {
   final Goal goal;
@@ -111,15 +109,15 @@ class _GoalListItem extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: Text(goal.name, style: Theme.of(context).textTheme.titleLarge)),
-                 PopupMenuButton(
-                   onSelected: (value) {
+                PopupMenuButton(
+                  onSelected: (value) {
                     if (value == 'edit') onEdit();
                     if (value == 'delete') onDelete();
                   },
                   itemBuilder: (_) => [
                     const PopupMenuItem(value: 'edit', child: Text('Editar')),
                     const PopupMenuItem(value: 'delete', child: Text('Excluir')),
-                  ]
+                  ],
                 )
               ],
             ),
@@ -130,7 +128,8 @@ class _GoalListItem extends StatelessWidget {
                   children: [
                     const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
                     const SizedBox(width: 4),
-                    Text('Até ${DateFormat.yMd('pt_BR').format(goal.targetDate!)}', style: const TextStyle(color: Colors.grey)),
+                    Text('Ate ${DateFormat.yMd('pt_BR').format(goal.targetDate!)}',
+                        style: const TextStyle(color: Colors.grey)),
                   ],
                 ),
               ),
@@ -142,10 +141,10 @@ class _GoalListItem extends StatelessWidget {
               minHeight: 12,
             ),
             const SizedBox(height: 8),
-             Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                 Text(
+                Text(
                   '${(goal.progress * 100).toStringAsFixed(0)}%',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),

@@ -1,14 +1,13 @@
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:provider/provider.dart';
 import 'package:collection/collection.dart';
-
 import 'package:clareza_financeira/core/routes/app_routes.dart';
 import 'package:clareza_financeira/core/utils/currency_formatter.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/providers/dashboard_provider.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
 import 'package:clareza_financeira/features/transactions/domain/entities/transaction.dart';
 import 'package:clareza_financeira/features/transactions/presentation/providers/transaction_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class TransactionsPage extends StatefulWidget {
   const TransactionsPage({super.key});
@@ -30,8 +29,8 @@ class _TransactionsPageState extends State<TransactionsPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Confirmar Exclusão'),
-        content: Text('Tem certeza que deseja excluir a transação "${transaction.description}"?'),
+        title: const Text('Confirmar Exclusao'),
+        content: Text('Tem certeza que deseja excluir a transacao "${transaction.description}"?'),
         actions: [
           TextButton(
             child: const Text('Cancelar'),
@@ -46,9 +45,9 @@ class _TransactionsPageState extends State<TransactionsPage> {
     );
 
     if (confirmed == true && mounted) {
-      final success = await Provider.of<TransactionProvider>(context, listen: false).deleteTransaction(transaction.id);
+      final success = await Provider.of<TransactionProvider>(context, listen: false)
+          .deleteTransaction(transaction.id);
       if (success && mounted) {
-        // Also refresh dashboard data
         Provider.of<DashboardProvider>(context, listen: false).fetchDashboardData();
       }
     }
@@ -57,7 +56,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Transações')),
+      appBar: AppBar(title: const Text('Transacoes')),
       body: Consumer<TransactionProvider>(
         builder: (context, provider, child) {
           if (provider.state == TransactionState.loading && provider.transactions.isEmpty) {
@@ -65,12 +64,12 @@ class _TransactionsPageState extends State<TransactionsPage> {
           }
           if (provider.state == TransactionState.error) {
             return ErrorDisplay(
-              message: provider.errorMessage ?? 'Falha ao carregar transações.',
+              message: provider.errorMessage ?? 'Falha ao carregar transacoes.',
               onRetry: () => provider.fetchTransactions(),
             );
           }
           if (provider.transactions.isEmpty) {
-            return const Center(child: Text('Nenhuma transação encontrada.'));
+            return const Center(child: Text('Nenhuma transacao encontrada.'));
           }
 
           final groupedTransactions = groupBy<Transaction, DateTime>(
@@ -95,13 +94,15 @@ class _TransactionsPageState extends State<TransactionsPage> {
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                       ),
                     ),
-                    ...transactionsOnDate.map((tx) => _TransactionListItem(
-                          transaction: tx,
-                          onDelete: () => _showDeleteConfirmation(tx),
-                          onEdit: () {
-                             Navigator.of(context).pushNamed(AppRoutes.transactionForm, arguments: tx);
-                          },
-                        )),
+                    ...transactionsOnDate.map(
+                      (tx) => _TransactionListItem(
+                        transaction: tx,
+                        onDelete: () => _showDeleteConfirmation(tx),
+                        onEdit: () {
+                          Navigator.of(context).pushNamed(AppRoutes.transactionForm, arguments: tx);
+                        },
+                      ),
+                    ),
                   ],
                 );
               },

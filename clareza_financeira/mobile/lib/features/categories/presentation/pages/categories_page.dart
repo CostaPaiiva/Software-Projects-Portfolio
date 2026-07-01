@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:clareza_financeira/core/routes/app_routes.dart';
 import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
 import 'package:clareza_financeira/features/categories/presentation/providers/category_provider.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class CategoriesPage extends StatefulWidget {
   const CategoriesPage({super.key});
@@ -25,7 +25,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Confirmar Exclusão'),
+        title: const Text('Confirmar Exclusao'),
         content: Text('Tem certeza que deseja excluir a categoria "${category.name}"?'),
         actions: [
           TextButton(
