@@ -81,7 +81,7 @@ flutter run --dart-define=API_BASE_URL=http://localhost:3333
 
 ## Credenciais demo
 
-- Email: `demo@example.com`
+- Email: `teste@gmail.com`
 - Senha: `123456`
 
 ## Verificacao antes do GitHub

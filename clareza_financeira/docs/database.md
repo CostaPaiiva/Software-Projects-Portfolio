@@ -40,7 +40,7 @@ Este comando irá ler a pasta `api/prisma/migrations` e aplicar as alterações 
 
 ## 3. Popular o Banco (Seed)
 
-Para facilitar os testes e o desenvolvimento, criamos um script que popula o banco com dados de exemplo (usuário demo, categorias, transações, etc.).
+Para facilitar os testes e o desenvolvimento, criamos um script que popula o banco com dados de exemplo (usuario demo, categorias, transacoes, etc.).
 
 Para executar o script de seed, rode o comando dentro da pasta `api/`:
 ```bash
@@ -49,7 +49,7 @@ npm run db:seed
 Isso irá apagar os dados existentes e inserir um conjunto novo de dados de teste.
 
 **Credenciais do usuário de teste:**
-*   **Email**: `demo@example.com`
+*   **Email**: `teste@gmail.com`
 *   **Senha**: `123456`
 
 ## 4. Visualizar o Banco (Prisma Studio)
