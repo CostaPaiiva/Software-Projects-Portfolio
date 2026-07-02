@@ -103,7 +103,7 @@ class _LoginPageState extends State<LoginPage> {
                   const AppLogo(),
                   const SizedBox(height: 48),
                   Text(
-                    'Bem-vindo de volta!',
+                    'Bem vindo',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
                   ),

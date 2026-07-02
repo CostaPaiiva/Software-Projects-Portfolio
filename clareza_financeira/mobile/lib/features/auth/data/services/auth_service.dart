@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
@@ -9,6 +10,7 @@ import 'package:clareza_financeira/features/auth/domain/entities/user.dart';
 class AuthService {
   final SecureStorageService _storageService = SecureStorageService();
   final String _tokenKey = 'jwt_token';
+  static const Duration _requestTimeout = Duration(seconds: 15);
 
   Future<String?> getToken() async {
     return await _storageService.read(_tokenKey);
@@ -24,10 +26,17 @@ class AuthService {
 
   String _friendlyConnectionError(Object error) {
     if (error is SocketException) {
-      return 'Nao foi possivel conectar a API. Verifique se o backend esta rodando e se a URL informada em API_BASE_URL esta correta.';
+      return 'Nao foi possivel conectar a API. Verifique se o backend esta rodando '
+          'e se a URL informada em API_BASE_URL esta correta.';
     }
 
     return 'Falha de conexao com a API.';
+  }
+
+  Exception _timeoutException() {
+    return Exception(
+      'A API demorou demais para responder. Verifique se o backend esta rodando.',
+    );
   }
 
   Future<User> register({
@@ -36,15 +45,17 @@ class AuthService {
     required String password,
   }) async {
     try {
-      final response = await http.post(
-        Uri.parse('$apiBaseUrl/auth/register'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'name': name,
-          'email': email,
-          'password': password,
-        }),
-      );
+      final response = await http
+          .post(
+            Uri.parse('$apiBaseUrl/auth/register'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'name': name,
+              'email': email,
+              'password': password,
+            }),
+          )
+          .timeout(_requestTimeout);
 
       final data = jsonDecode(response.body);
       final payload = unwrapApiResponse(data);
@@ -53,9 +64,15 @@ class AuthService {
         await _saveToken(payload['token']);
         return User.fromJson(payload['user']);
       } else {
-        throw Exception(data['message'] ?? payload['message'] ?? 'Failed to register');
+        throw Exception(
+          data['message'] ?? payload['message'] ?? 'Failed to register',
+        );
       }
     } on SocketException catch (error) {
+      throw Exception(_friendlyConnectionError(error));
+    } on TimeoutException {
+      throw _timeoutException();
+    } on http.ClientException catch (error) {
       throw Exception(_friendlyConnectionError(error));
     }
   }
@@ -65,14 +82,16 @@ class AuthService {
     required String password,
   }) async {
     try {
-      final response = await http.post(
-        Uri.parse('$apiBaseUrl/auth/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'email': email,
-          'password': password,
-        }),
-      );
+      final response = await http
+          .post(
+            Uri.parse('$apiBaseUrl/auth/login'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'email': email,
+              'password': password,
+            }),
+          )
+          .timeout(_requestTimeout);
 
       final data = jsonDecode(response.body);
       final payload = unwrapApiResponse(data);
@@ -81,9 +100,15 @@ class AuthService {
         await _saveToken(payload['token']);
         return User.fromJson(payload['user']);
       } else {
-        throw Exception(data['message'] ?? payload['message'] ?? 'Failed to login');
+        throw Exception(
+          data['message'] ?? payload['message'] ?? 'Failed to login',
+        );
       }
     } on SocketException catch (error) {
+      throw Exception(_friendlyConnectionError(error));
+    } on TimeoutException {
+      throw _timeoutException();
+    } on http.ClientException catch (error) {
       throw Exception(_friendlyConnectionError(error));
     }
   }
@@ -95,13 +120,15 @@ class AuthService {
     }
 
     try {
-      final response = await http.get(
-        Uri.parse('$apiBaseUrl/auth/me'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
+      final response = await http
+          .get(
+            Uri.parse('$apiBaseUrl/auth/me'),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+          )
+          .timeout(_requestTimeout);
 
       final data = jsonDecode(response.body);
       final payload = unwrapApiResponse(data);
@@ -114,6 +141,10 @@ class AuthService {
         throw Exception(data['message'] ?? payload['message'] ?? 'Invalid token');
       }
     } on SocketException catch (error) {
+      throw Exception(_friendlyConnectionError(error));
+    } on TimeoutException {
+      throw _timeoutException();
+    } on http.ClientException catch (error) {
       throw Exception(_friendlyConnectionError(error));
     }
   }

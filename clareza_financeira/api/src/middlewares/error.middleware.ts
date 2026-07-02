@@ -22,15 +22,17 @@ export function errorMiddleware(
   }
 
   if (err instanceof ZodError) {
-    const message = err.errors.map((error) => `${error.path.join('.')} - ${error.message}`).join(', ');
+    const message = err.issues
+      .map((error) => `${error.path.join('.')} - ${error.message}`)
+      .join(', ');
     return errorResponse(res, `Validation error: ${message}`, 400);
   }
 
   const prismaError = err as Error & { code?: string };
-  if (prismaError.code === 'P1001') {
+  if (prismaError.code === 'P1001' || prismaError.code === 'EACCES') {
     return errorResponse(
       res,
-      'Nao foi possivel conectar ao banco de dados. Verifique DATABASE_URL no api/.env.',
+      'Nao foi possivel conectar ao banco de dados. Verifique DATABASE_URL e DIRECT_URL no api/.env.',
       503
     );
   }
