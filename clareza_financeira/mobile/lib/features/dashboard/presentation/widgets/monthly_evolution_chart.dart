@@ -1,18 +1,33 @@
+import 'dart:math' as math;
+
 import 'package:clareza_financeira/core/utils/currency_formatter.dart';
 import 'package:clareza_financeira/core/widgets/section_title.dart';
 import 'package:clareza_financeira/features/dashboard/domain/entities/monthly_evolution.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-class MonthlyEvolutionChart extends StatelessWidget {
+class MonthlyEvolutionChart extends StatefulWidget {
   final List<MonthlyEvolution> evolution;
 
   const MonthlyEvolutionChart({super.key, required this.evolution});
 
   @override
+  State<MonthlyEvolutionChart> createState() => _MonthlyEvolutionChartState();
+}
+
+class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final barGroups = List.generate(evolution.length, (index) {
-      final month = evolution[index];
+    final barGroups = List.generate(widget.evolution.length, (index) {
+      final month = widget.evolution[index];
       return BarChartGroupData(
         x: index,
         barRods: [
@@ -43,7 +58,7 @@ class MonthlyEvolutionChart extends StatelessWidget {
           children: [
             const SectionTitle(title: 'Evolucao Mensal'),
             const SizedBox(height: 24),
-            if (evolution.isEmpty)
+            if (widget.evolution.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 24.0),
                 child: Center(
@@ -51,74 +66,85 @@ class MonthlyEvolutionChart extends StatelessWidget {
                 ),
               )
             else
-              AspectRatio(
-                aspectRatio: 1.6,
-                child: BarChart(
-                  BarChartData(
-                    alignment: BarChartAlignment.spaceAround,
-                    barGroups: barGroups,
-                    titlesData: FlTitlesData(
-                      bottomTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          getTitlesWidget: (value, meta) {
-                            final index = value.toInt();
-                            if (index >= 0 && index < evolution.length) {
-                              final month = evolution[index];
-                              return Padding(
-                                padding: const EdgeInsets.only(top: 8.0),
-                                child: Text(
-                                  _formatMonthLabel(month.month),
+              SizedBox(
+                height: 280,
+                child: Scrollbar(
+                  controller: _scrollController,
+                  thumbVisibility: widget.evolution.length > 4,
+                  child: SingleChildScrollView(
+                    controller: _scrollController,
+                    scrollDirection: Axis.horizontal,
+                    child: SizedBox(
+                      width: math.max(320.0, widget.evolution.length * 76.0),
+                      child: BarChart(
+                        BarChartData(
+                          alignment: BarChartAlignment.spaceAround,
+                          barGroups: barGroups,
+                          titlesData: FlTitlesData(
+                            bottomTitles: AxisTitles(
+                              sideTitles: SideTitles(
+                                showTitles: true,
+                                getTitlesWidget: (value, meta) {
+                                  final index = value.toInt();
+                                  if (index >= 0 && index < widget.evolution.length) {
+                                    final month = widget.evolution[index];
+                                    return Padding(
+                                      padding: const EdgeInsets.only(top: 8.0),
+                                      child: Text(
+                                        _formatMonthLabel(month.month),
+                                        style: const TextStyle(fontSize: 10),
+                                      ),
+                                    );
+                                  }
+                                  return const Text('');
+                                },
+                                reservedSize: 30,
+                              ),
+                            ),
+                            leftTitles: AxisTitles(
+                              sideTitles: SideTitles(
+                                showTitles: true,
+                                reservedSize: 40,
+                                getTitlesWidget: (value, meta) => Text(
+                                  CurrencyFormatter.format(value),
                                   style: const TextStyle(fontSize: 10),
                                 ),
+                              ),
+                            ),
+                            topTitles: const AxisTitles(
+                              sideTitles: SideTitles(showTitles: false),
+                            ),
+                            rightTitles: const AxisTitles(
+                              sideTitles: SideTitles(showTitles: false),
+                            ),
+                          ),
+                          borderData: FlBorderData(show: false),
+                          gridData: FlGridData(
+                            show: true,
+                            drawVerticalLine: false,
+                            getDrawingHorizontalLine: (value) {
+                              return const FlLine(
+                                color: Colors.grey,
+                                strokeWidth: 0.5,
+                                dashArray: [5, 5],
                               );
-                            }
-                            return const Text('');
-                          },
-                          reservedSize: 30,
-                        ),
-                      ),
-                      leftTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          reservedSize: 40,
-                          getTitlesWidget: (value, meta) => Text(
-                            CurrencyFormatter.format(value),
-                            style: const TextStyle(fontSize: 10),
+                            },
+                          ),
+                          barTouchData: BarTouchData(
+                            touchTooltipData: BarTouchTooltipData(
+                              getTooltipColor: (group) => Theme.of(context).colorScheme.primary.withOpacity(0.8),
+                              getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                                return BarTooltipItem(
+                                  CurrencyFormatter.format(rod.toY),
+                                  const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                );
+                              },
+                            ),
                           ),
                         ),
-                      ),
-                      topTitles: const AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                      rightTitles: const AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                    ),
-                    borderData: FlBorderData(show: false),
-                    gridData: FlGridData(
-                      show: true,
-                      drawVerticalLine: false,
-                      getDrawingHorizontalLine: (value) {
-                        return const FlLine(
-                          color: Colors.grey,
-                          strokeWidth: 0.5,
-                          dashArray: [5, 5],
-                        );
-                      },
-                    ),
-                    barTouchData: BarTouchData(
-                      touchTooltipData: BarTouchTooltipData(
-                        getTooltipColor: (group) => Theme.of(context).colorScheme.primary.withOpacity(0.8),
-                        getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                          return BarTooltipItem(
-                            CurrencyFormatter.format(rod.toY),
-                            const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          );
-                        },
                       ),
                     ),
                   ),

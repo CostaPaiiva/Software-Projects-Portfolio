@@ -25,6 +25,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
   late String? _categoryId;
 
   bool get _isEditing => widget.transaction != null;
+  bool _didFixCategoryMismatch = false;
 
   double? _parseAmount(String? value) {
     return double.tryParse((value ?? '').replaceAll(',', '.'));
@@ -121,9 +122,17 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
               .where((c) => c.type == _type)
               .toList();
 
-          if (_categoryId != null &&
+          if (!_didFixCategoryMismatch &&
+              _categoryId != null &&
               !filteredCategories.any((category) => category.id == _categoryId)) {
-            _categoryId = null;
+            _didFixCategoryMismatch = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) {
+                setState(() {
+                  _categoryId = null;
+                });
+              }
+            });
           }
 
           return SingleChildScrollView(

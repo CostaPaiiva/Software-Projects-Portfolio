@@ -1,40 +1,55 @@
+import 'package:clareza_financeira/core/utils/currency_formatter.dart';
 import 'package:clareza_financeira/core/widgets/section_title.dart';
+import 'package:clareza_financeira/features/transactions/domain/entities/transaction.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:clareza_financeira/core/utils/currency_formatter.dart';
-import 'package:clareza_financeira/features/transactions/domain/entities/transaction.dart';
-import 'package:clareza_financeira/core/routes/app_routes.dart';
 
-class LatestTransactionsList extends StatelessWidget {
+class LatestTransactionsList extends StatefulWidget {
   final List<Transaction> transactions;
 
   const LatestTransactionsList({super.key, required this.transactions});
+
+  @override
+  State<LatestTransactionsList> createState() => _LatestTransactionsListState();
+}
+
+class _LatestTransactionsListState extends State<LatestTransactionsList> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-         SectionTitle(
-          title: 'Últimas Transações',
-          onSeeAll: () {
-            // TODO: This should navigate to the transactions tab
-          },
+        SectionTitle(
+          title: 'Ultimas Transacoes',
         ),
         const SizedBox(height: 8),
-        if (transactions.isEmpty)
+        if (widget.transactions.isEmpty)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 32.0),
-            child: Center(child: Text('Nenhuma transação recente.')),
+            child: Center(child: Text('Nenhuma transacao recente.')),
           )
         else
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: transactions.length > 5 ? 5 : transactions.length, // Show max 5
-            itemBuilder: (context, index) {
-              return _TransactionListItem(transaction: transactions[index]);
-            },
+          SizedBox(
+            height: 320,
+            child: Scrollbar(
+              controller: _scrollController,
+              thumbVisibility: widget.transactions.length > 3,
+              child: ListView.builder(
+                controller: _scrollController,
+                itemCount: widget.transactions.length > 5 ? 5 : widget.transactions.length,
+                itemBuilder: (context, index) {
+                  return _TransactionListItem(transaction: widget.transactions[index]);
+                },
+              ),
+            ),
           ),
       ],
     );
@@ -81,12 +96,8 @@ class _TransactionListItem extends StatelessWidget {
             ),
           ],
         ),
-        onTap: () {
-          // Navigate to edit page
-          Navigator.of(context).pushNamed(AppRoutes.transactionForm, arguments: transaction);
-        },
+        onTap: () {},
       ),
     );
   }
 }
-

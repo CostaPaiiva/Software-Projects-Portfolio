@@ -112,47 +112,63 @@ class _ExpensesChartState extends State<ExpensesChart> {
   }
 }
 
-class _ChartLegend extends StatelessWidget {
+class _ChartLegend extends StatefulWidget {
   final List<CategoryExpense> expenses;
   const _ChartLegend({required this.expenses});
 
   @override
+  State<_ChartLegend> createState() => _ChartLegendState();
+}
+
+class _ChartLegendState extends State<_ChartLegend> {
+  final ScrollController _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: expenses.length,
-      itemBuilder: (context, index) {
-        final expense = expenses[index];
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4.0),
-          child: Row(
-            children: [
-              Container(
-                width: 12,
-                height: 12,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _ExpensesChartState._chartColors[index % _ExpensesChartState._chartColors.length],
+    return Scrollbar(
+      controller: _controller,
+      thumbVisibility: widget.expenses.length > 3,
+      child: ListView.builder(
+        controller: _controller,
+        itemCount: widget.expenses.length,
+        itemBuilder: (context, index) {
+          final expense = widget.expenses[index];
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4.0),
+            child: Row(
+              children: [
+                Container(
+                  width: 12,
+                  height: 12,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _ExpensesChartState._chartColors[index % _ExpensesChartState._chartColors.length],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(expense.categoryName, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall),
-                    Text(
-                      CurrencyFormatter.format(expense.totalAmount),
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                  ],
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(expense.categoryName, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall),
+                      Text(
+                        CurrencyFormatter.format(expense.totalAmount),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

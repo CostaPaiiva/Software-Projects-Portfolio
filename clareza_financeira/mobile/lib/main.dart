@@ -13,8 +13,12 @@ import 'package:clareza_financeira/features/dashboard/data/services/dashboard_se
 import 'package:clareza_financeira/features/dashboard/presentation/providers/dashboard_provider.dart';
 import 'package:clareza_financeira/features/transactions/data/services/transaction_service.dart';
 import 'package:clareza_financeira/features/transactions/presentation/providers/transaction_provider.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('pt_BR', null);
+
   runApp(
     MultiProvider(
       providers: [
