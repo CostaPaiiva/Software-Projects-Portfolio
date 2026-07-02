@@ -1,5 +1,10 @@
 # Clareza Financeira
 
+<p align="left">
+  <strong>Aplicativo mobile para controle financeiro pessoal</strong><br>
+  Flutter + Node.js + PostgreSQL, com foco em experiencia premium, dados demo e arquitetura pronta para evolucao.
+</p>
+
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-0A2540?style=for-the-badge)
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
@@ -92,38 +97,17 @@ Telas com suporte a demo:
 
 As imagens abaixo foram adicionadas para apresentar o aplicativo de forma mais profissional.
 
-### Dashboard
+| Dashboard | Evolucao Mensal | Ultimas Transacoes |
+| --- | --- | --- |
+| ![Dashboard](docs/images/dashboard.jpg) | ![Evolucao Mensal](docs/images/monthly-evolution.jpg) | ![Ultimas Transacoes](docs/images/latest-transactions.jpg) |
 
-![Dashboard](docs/images/dashboard.jpg)
+| Nova Transacao | Minhas Metas | Mais Opcoes |
+| --- | --- | --- |
+| ![Nova Transacao](docs/images/new-transaction.jpg) | ![Minhas Metas](docs/images/goals.jpg) | ![Mais Opcoes](docs/images/more-options.jpg) |
 
-### Evolucao mensal e ultimas transacoes
-
-![Evolucao Mensal](docs/images/monthly-evolution.jpg)
-![Ultimas Transacoes](docs/images/latest-transactions.jpg)
-
-### Nova Transacao
-
-![Nova Transacao](docs/images/new-transaction.jpg)
-
-### Minhas Metas
-
-![Minhas Metas](docs/images/goals.jpg)
-
-### Mais Opcoes
-
-![Mais Opcoes](docs/images/more-options.jpg)
-
-### Categorias
-
-![Categorias](docs/images/categories.jpg)
-
-### Orcamentos Mensais
-
-![Orcamentos Mensais](docs/images/monthly-budgets.jpg)
-
-### Transacoes
-
-![Transacoes](docs/images/transactions.jpg)
+| Categorias | Orcamentos Mensais | Transacoes |
+| --- | --- | --- |
+| ![Categorias](docs/images/categories.jpg) | ![Orcamentos Mensais](docs/images/monthly-budgets.jpg) | ![Transacoes](docs/images/transactions.jpg) |
 
 ## Como Rodar
 
