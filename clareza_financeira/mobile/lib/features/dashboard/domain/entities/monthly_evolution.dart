@@ -1,3 +1,5 @@
+import 'package:clareza_financeira/core/utils/json_parsers.dart';
+
 class MonthlyEvolution {
   final String month;
   final double totalAmount;
@@ -6,8 +8,8 @@ class MonthlyEvolution {
 
   factory MonthlyEvolution.fromJson(Map<String, dynamic> json) {
     return MonthlyEvolution(
-      month: json['month'],
-      totalAmount: ((json['totalAmount'] ?? json['balance']) as num).toDouble(),
+      month: parseJsonString(json['month']),
+      totalAmount: parseJsonDouble(json['totalAmount'] ?? json['balance']),
     );
   }
 }

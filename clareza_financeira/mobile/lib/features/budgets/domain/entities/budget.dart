@@ -1,4 +1,5 @@
 import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
+import 'package:clareza_financeira/core/utils/json_parsers.dart';
 
 class Budget {
   final String id;
@@ -24,12 +25,12 @@ class Budget {
 
   factory Budget.fromJson(Map<String, dynamic> json) {
     return Budget(
-      id: json['id'],
-      limitAmount: (json['limitAmount'] as num).toDouble(),
-      spentAmount: (json['spentAmount'] as num).toDouble(),
-      month: json['month'],
-      year: json['year'],
-      categoryId: json['categoryId'],
+      id: parseJsonString(json['id']),
+      limitAmount: parseJsonDouble(json['limitAmount']),
+      spentAmount: parseJsonDouble(json['spentAmount']),
+      month: parseJsonInt(json['month']),
+      year: parseJsonInt(json['year']),
+      categoryId: parseJsonString(json['categoryId']),
       category: json['category'] != null ? Category.fromJson(json['category']) : null,
     );
   }

@@ -1,3 +1,4 @@
+import 'package:clareza_financeira/core/utils/json_parsers.dart';
 import 'package:flutter/material.dart';
 
 enum CategoryType { income, expense }
@@ -30,13 +31,13 @@ class Category {
 
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
-      id: json['id'],
-      name: json['name'],
-      type: (json['type'] as String).toLowerCase() == 'income'
+      id: parseJsonString(json['id']),
+      name: parseJsonString(json['name']),
+      type: parseJsonString(json['type']).toLowerCase() == 'income'
           ? CategoryType.income
           : CategoryType.expense,
-      icon: json['icon'] ?? 'default',
-      color: json['color'] ?? '#9E9E9E',
+      icon: parseJsonString(json['icon'], fallback: 'default'),
+      color: parseJsonString(json['color'], fallback: '#9E9E9E'),
     );
   }
 

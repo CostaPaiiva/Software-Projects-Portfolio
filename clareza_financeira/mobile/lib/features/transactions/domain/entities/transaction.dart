@@ -1,4 +1,5 @@
 import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
+import 'package:clareza_financeira/core/utils/json_parsers.dart';
 
 enum TransactionType { income, expense }
 
@@ -23,14 +24,14 @@ class Transaction {
 
   factory Transaction.fromJson(Map<String, dynamic> json) {
     return Transaction(
-      id: json['id'],
-      description: (json['description'] ?? json['title'] ?? '') as String,
-      amount: (json['amount'] as num).toDouble(),
-      date: DateTime.parse((json['date'] ?? json['transactionDate']) as String),
-      type: (json['type'] as String).toLowerCase() == 'income'
+      id: parseJsonString(json['id']),
+      description: parseJsonString(json['description'] ?? json['title']),
+      amount: parseJsonDouble(json['amount']),
+      date: parseJsonDate(json['date'] ?? json['transactionDate']) ?? DateTime.now(),
+      type: parseJsonString(json['type']).toLowerCase() == 'income'
           ? TransactionType.income
           : TransactionType.expense,
-      categoryId: (json['categoryId'] ?? '') as String,
+      categoryId: parseJsonString(json['categoryId']),
       category: json['category'] != null ? Category.fromJson(json['category']) : null,
     );
   }

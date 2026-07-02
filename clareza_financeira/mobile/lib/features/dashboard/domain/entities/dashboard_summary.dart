@@ -1,6 +1,7 @@
 import 'package:clareza_financeira/features/dashboard/domain/entities/category_expense.dart';
 import 'package:clareza_financeira/features/dashboard/domain/entities/monthly_evolution.dart';
 import 'package:clareza_financeira/features/transactions/domain/entities/transaction.dart';
+import 'package:clareza_financeira/core/utils/json_parsers.dart';
 
 class DashboardSummary {
   final double monthBalance;
@@ -21,19 +22,21 @@ class DashboardSummary {
 
   factory DashboardSummary.fromJson(Map<String, dynamic> json) {
     final latestTransactionsJson =
-        (json['latestTransactions'] ?? json['recentTransactions'] ?? []) as List;
+        parseJsonMapList(json['latestTransactions'] ?? json['recentTransactions']);
+    final expensesByCategoryJson = parseJsonMapList(json['expensesByCategory']);
+    final monthlyEvolutionJson = parseJsonMapList(json['monthlyEvolution']);
 
     return DashboardSummary(
-      monthBalance: ((json['monthBalance'] ?? json['balance']) as num).toDouble(),
-      monthIncome: ((json['monthIncome'] ?? json['totalIncome']) as num).toDouble(),
-      monthExpenses: ((json['monthExpenses'] ?? json['totalExpense']) as num).toDouble(),
+      monthBalance: parseJsonDouble(json['monthBalance'] ?? json['balance']),
+      monthIncome: parseJsonDouble(json['monthIncome'] ?? json['totalIncome']),
+      monthExpenses: parseJsonDouble(json['monthExpenses'] ?? json['totalExpense']),
       latestTransactions: latestTransactionsJson
           .map((item) => Transaction.fromJson(item))
           .toList(),
-      expensesByCategory: (json['expensesByCategory'] as List)
+      expensesByCategory: expensesByCategoryJson
           .map((item) => CategoryExpense.fromJson(item))
           .toList(),
-      monthlyEvolution: (json['monthlyEvolution'] as List)
+      monthlyEvolution: monthlyEvolutionJson
           .map((item) => MonthlyEvolution.fromJson(item))
           .toList(),
     );

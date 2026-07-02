@@ -1,3 +1,5 @@
+import 'package:clareza_financeira/core/utils/json_parsers.dart';
+
 class Goal {
   final String id;
   final String name;
@@ -18,15 +20,11 @@ class Goal {
 
   factory Goal.fromJson(Map<String, dynamic> json) {
     return Goal(
-      id: json['id'],
-      name: (json['name'] ?? json['title']) as String,
-      targetAmount: (json['targetAmount'] as num).toDouble(),
-      currentAmount: (json['currentAmount'] as num).toDouble(),
-      targetDate: json['targetDate'] != null
-          ? DateTime.parse(json['targetDate'])
-          : json['deadline'] != null
-              ? DateTime.parse(json['deadline'])
-              : null,
+      id: parseJsonString(json['id']),
+      name: parseJsonString(json['name'] ?? json['title']),
+      targetAmount: parseJsonDouble(json['targetAmount']),
+      currentAmount: parseJsonDouble(json['currentAmount']),
+      targetDate: parseJsonDate(json['targetDate'] ?? json['deadline']),
     );
   }
 
