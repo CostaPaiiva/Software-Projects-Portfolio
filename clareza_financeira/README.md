@@ -154,6 +154,8 @@ flutter run --dart-define=API_BASE_URL=http://localhost:3333
 ```
 
 For Android emulator, `10.0.2.2` is the default host alias.
+The app adds `/api` automatically, so `http://localhost:3333` and
+`http://localhost:3333/api` both work.
 
 ## Render Deploy
 

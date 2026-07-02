@@ -98,6 +98,8 @@ flutter run --dart-define=API_BASE_URL=https://SEU-SERVICO.onrender.com
 ```
 
 Use a URL HTTPS do servico no Render.
+O app adiciona `/api` automaticamente, entao voce pode informar a base do
+servico sem o sufixo.
 
 ### Alternativa no VS Code
 
