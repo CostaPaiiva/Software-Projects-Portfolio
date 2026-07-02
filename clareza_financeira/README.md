@@ -90,37 +90,40 @@ Telas com suporte a demo:
 
 ## Capturas de Tela
 
-Se quiser exibir imagens no README, coloque os arquivos em `docs/images/` e use nomes consistentes como:
+As imagens abaixo foram adicionadas para apresentar o aplicativo de forma mais profissional.
 
-- `docs/images/login.png`
-- `docs/images/dashboard.png`
-- `docs/images/transacoes.png`
-- `docs/images/orcamentos.png`
-- `docs/images/metas.png`
-- `docs/images/mais-opcoes.png`
+### Dashboard
 
-Exemplo:
+![Dashboard](docs/images/dashboard.jpg)
 
-```md
-![Login](docs/images/login.png)
-![Dashboard](docs/images/dashboard.png)
-![Transacoes](docs/images/transacoes.png)
-![Orcamentos](docs/images/orcamentos.png)
-![Metas](docs/images/metas.png)
-![Mais Opcoes](docs/images/mais-opcoes.png)
-```
+### Evolucao mensal e ultimas transacoes
 
-### Preview sugerido
+![Evolucao Mensal](docs/images/monthly-evolution.jpg)
+![Ultimas Transacoes](docs/images/latest-transactions.jpg)
 
-```md
-| Dashboard | Nova Transacao | Metas |
-|-----------|----------------|-------|
-| ![Dashboard](docs/images/dashboard.png) | ![Nova Transacao](docs/images/nova-transacao.png) | ![Metas](docs/images/metas.png) |
+### Nova Transacao
 
-| Transacoes | Mais Opcoes | Orcamentos |
-|-----------|-------------|------------|
-| ![Transacoes](docs/images/transacoes.png) | ![Mais Opcoes](docs/images/mais-opcoes.png) | ![Orcamentos](docs/images/orcamentos.png) |
-```
+![Nova Transacao](docs/images/new-transaction.jpg)
+
+### Minhas Metas
+
+![Minhas Metas](docs/images/goals.jpg)
+
+### Mais Opcoes
+
+![Mais Opcoes](docs/images/more-options.jpg)
+
+### Categorias
+
+![Categorias](docs/images/categories.jpg)
+
+### Orcamentos Mensais
+
+![Orcamentos Mensais](docs/images/monthly-budgets.jpg)
+
+### Transacoes
+
+![Transacoes](docs/images/transactions.jpg)
 
 ## Como Rodar
 
