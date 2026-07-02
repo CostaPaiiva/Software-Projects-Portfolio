@@ -8,86 +8,33 @@
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 
-Clareza Financeira is a mobile-first finance portfolio app built to organize personal money management with a clean UI, real CRUD flows and a full-stack architecture based on Flutter + Node.js.
+Sistema mobile de finanças pessoais com foco em apresentação premium, navegação simples e arquitetura completa com Flutter, Node.js e PostgreSQL.
 
-## Overview
+## Visão Geral
 
-The project simulates a real financial product and was designed to showcase:
+O Clareza Financeira foi desenvolvido como um projeto de portfólio com aparência de produto real. A proposta é combinar UI refinada, fluxo de uso claro e backend estruturado para demonstrar domínio de app mobile, API e banco de dados.
 
-- A polished mobile app experience.
-- A REST API with authentication and business rules.
-- A structured database layer with Prisma and PostgreSQL.
-- Dashboard visualization with charts, totals and monthly evolution.
-- Demo screens that look real but stay intentionally non-operational.
+## Destaques
 
-## Product Highlights
+- Dashboard com saldo, despesas, evolução mensal e últimas transações.
+- CRUD de transações, categorias, orçamentos e metas.
+- Seções visuais para insights, pagamentos, comprovantes, integração bancária e notificações.
+- Autenticação com login, cadastro e recuperação de senha.
+- Persistência segura de token no app mobile.
+- Integração com API REST e banco PostgreSQL via Prisma.
 
-- Authentication with login, register and forgot-password screen.
-- CRUD for transactions, categories, budgets and financial goals.
-- Dashboard with balance, latest transactions, expense breakdown and monthly chart.
-- Insight section with generated feedback from the user financial data.
-- Portfolio-ready UI with consistent spacing, cards and visual hierarchy.
-- Secure architecture: the mobile app never connects directly to Neon.
+## Stack
 
-## Mobile App
-
-The Flutter app is the product front-end. It focuses on:
-
-- Fast navigation between finance features.
-- A mobile dashboard that prioritizes clarity over clutter.
-- Forms for daily finance operations.
-- Placeholder experiences for premium-looking demo pages.
-- Secure token storage with `flutter_secure_storage`.
-
-Main mobile flows:
-
-- Sign in and sign up.
-- View dashboard summary.
-- Create, edit and delete transactions.
-- Manage categories and budget limits.
-- Track goals and progress.
-- Inspect insights and demo-only screens.
-
-## Backend
-
-The backend is a Node.js + Express + TypeScript API responsible for:
-
-- Authentication with JWT.
-- Validation with Zod.
-- Data persistence with Prisma.
-- Business rules for budgets, goals, categories and transactions.
-- Dashboard aggregation and insights generation.
-
-API principles:
-
-- `DATABASE_URL` comes from environment variables.
-- `JWT_SECRET` comes from environment variables.
-- The app runs locally during development and can be deployed to Render.
-- The mobile app consumes the API over HTTP only.
-
-## Architecture
-
-```text
-Flutter Mobile App -> REST API (Node.js) -> Prisma ORM -> PostgreSQL (Neon)
-```
-
-Reference docs:
-
-- [Architecture](docs/architecture.md)
-- [Database guide](docs/database.md)
-- [API testing guide](docs/testing-api.md)
-- [Render deploy guide](docs/deploy-render.md)
-
-## Tech Stack
-
-### Frontend
+### Mobile
 
 - Flutter
 - Dart
 - Provider
 - `flutter_secure_storage`
+- `intl`
 - `fl_chart`
 - `google_fonts`
+- `http`
 
 ### Backend
 
@@ -100,20 +47,46 @@ Reference docs:
 - Zod
 - date-fns
 
-### Database and Infrastructure
+### Infraestrutura
 
 - PostgreSQL
 - Neon
 - Render
 
-## Demo Credentials
+## Arquitetura
 
-Use the seeded account after running the database seed:
+```text
+Flutter App -> API REST (Node.js) -> Prisma ORM -> PostgreSQL (Neon)
+```
 
-- Email: `teste@gmail.com`
-- Password: `123456`
+O app mobile consome a API por HTTP e nunca conecta diretamente ao banco.
 
-## Local Setup
+## Fluxos Principais
+
+- Entrar e criar conta.
+- Visualizar dashboard financeiro.
+- Criar, editar e excluir transações.
+- Gerenciar categorias.
+- Controlar orçamentos mensais.
+- Acompanhar metas.
+- Explorar telas demo com visual de produto pronto.
+
+## Dados Demo
+
+O projeto inclui fallback visual com dados demo para manter a experiência estável mesmo sem backend respondendo.
+
+Inclui demo para:
+
+- Dashboard
+- Orçamentos
+- Metas
+- Pagamentos
+- Comprovantes
+- Integração bancária
+- Notificações
+- Insights
+
+## Como Rodar
 
 ### 1. Backend
 
@@ -123,13 +96,13 @@ npm install
 cp .env.example .env
 ```
 
-Set these environment variables in `api/.env`:
+Configure o arquivo `api/.env` com:
 
-- `DATABASE_URL`: PostgreSQL connection string.
-- `JWT_SECRET`: long random secret.
-- `PORT`: optional, defaults to `3333`.
+- `DATABASE_URL`
+- `JWT_SECRET`
+- `PORT` opcional, padrão `3333`
 
-Run the backend:
+Depois rode:
 
 ```bash
 npm run prisma:migrate
@@ -137,94 +110,56 @@ npm run db:seed
 npm run dev
 ```
 
-The API runs at `http://localhost:3333`.
-
-### 2. Mobile App
+### 2. Mobile
 
 ```bash
-cd ../mobile
+cd mobile
 flutter pub get
 flutter run
 ```
 
-To point the app to a custom API URL:
+Para apontar para outra API:
 
 ```bash
-flutter run --dart-define=API_BASE_URL=http://localhost:3333
+flutter run --dart-define=API_BASE_URL=http://192.168.1.13:3333
 ```
 
-For Android emulator, `10.0.2.2` is the default host alias.
-The app adds `/api` automatically, so `http://localhost:3333` and
-`http://localhost:3333/api` both work.
+No Android emulador, `10.0.2.2` é o host padrão para acessar a máquina local.
 
-## Render Deploy
+## Credenciais Demo
 
-If you want to publish the backend for free on Render, follow:
+Use a conta criada no seed do banco:
 
-- [Deploy to Render](docs/deploy-render.md)
+- E-mail: `teste@gmail.com`
+- Senha: `123456`
 
-Recommended production commands:
-
-```bash
-npm install && npm run prisma:generate && npm run build
-npm start
-```
-
-## Project Structure
+## Estrutura
 
 ```text
 .
-|-- api/                 # Backend API, Prisma schema, seed and migrations
-|-- mobile/              # Flutter application
-|-- docs/                # Technical docs, deploy and testing guides
+|-- api/                 # Backend, Prisma, seed e migrations
+|-- mobile/              # App Flutter
+|-- docs/                # Documentação técnica e guias
 `-- README.md
 ```
 
-## What Is Real vs Demo
-
-### Real features
-
-- Authentication
-- Transactions CRUD
-- Categories CRUD
-- Budgets CRUD
-- Goals CRUD
-- Dashboard data
-- Insights generation
-
-### Demo-only screens
-
-- Coming soon screens
-- Visual-only product-style pages
-
 ## Screenshots
 
-Add your portfolio screenshots in `docs/images/` and reference them here.
+Espaço reservado para as imagens do app.
 
-Suggested captures:
+Quando você enviar as fotos, eu posso montar esta seção assim:
 
-- Login screen
-- Dashboard
-- Transactions list
-- Budgets screen
-- Goals screen
+```md
+![Login](docs/images/login.png)
+![Dashboard](docs/images/dashboard.png)
+![Transações](docs/images/transactions.png)
+![Orçamentos](docs/images/budgets.png)
+![Metas](docs/images/goals.png)
+```
 
-## Testing Checklist
+## Observações
 
-- `.env` is not versioned.
-- No real connection string is hardcoded.
-- Flutter does not connect directly to Neon.
-- API starts locally.
-- Migrations exist and run.
-- Seed works.
-- Login and register work.
-- Main CRUD flows work.
-- Dashboard loads.
-- Goals and budgets work.
-- Demo screens stay visual-only.
-
-## Notes
-
-- The repository is ready for a public GitHub portfolio presentation.
-- Keep the real `.env` out of Git.
-- Update the API URL through `API_BASE_URL` when switching environments.
+- O projeto foi pensado para apresentação de portfólio.
+- O `.env` real não deve ser versionado.
+- A URL da API deve ser ajustada via `API_BASE_URL` quando necessário.
+- As telas demo foram mantidas visuais por design.

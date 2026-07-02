@@ -92,15 +92,15 @@ class _Header extends StatelessWidget {
     final initials = authUser?.name.isNotEmpty == true ? authUser!.name.substring(0, 1).toUpperCase() : 'C';
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         gradient: AppColors.premiumGradient,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(30),
         boxShadow: const [
           BoxShadow(
             color: Color(0x331B0008),
-            blurRadius: 28,
-            offset: Offset(0, 12),
+            blurRadius: 30,
+            offset: Offset(0, 14),
           ),
         ],
       ),

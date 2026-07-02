@@ -101,14 +101,25 @@ class _GoalListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      elevation: 0,
+      color: Theme.of(context).colorScheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: Colors.grey[200]!),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(18.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Expanded(child: Text(goal.name, style: Theme.of(context).textTheme.titleLarge)),
+                Expanded(
+                  child: Text(
+                    goal.name,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                ),
                 PopupMenuButton(
                   onSelected: (value) {
                     if (value == 'edit') onEdit();
@@ -126,10 +137,10 @@ class _GoalListItem extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 4.0, bottom: 12.0),
                 child: Row(
                   children: [
-                    const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
+                    Icon(Icons.calendar_today, size: 14, color: Colors.grey[600]),
                     const SizedBox(width: 4),
                     Text('Ate ${DateFormat.yMd('pt_BR').format(goal.targetDate!)}',
-                        style: const TextStyle(color: Colors.grey)),
+                        style: TextStyle(color: Colors.grey[700])),
                   ],
                 ),
               ),
@@ -139,6 +150,7 @@ class _GoalListItem extends StatelessWidget {
               backgroundColor: Colors.grey[300],
               color: Theme.of(context).primaryColor,
               minHeight: 12,
+              borderRadius: BorderRadius.circular(12),
             ),
             const SizedBox(height: 8),
             Row(
@@ -146,11 +158,11 @@ class _GoalListItem extends StatelessWidget {
               children: [
                 Text(
                   '${(goal.progress * 100).toStringAsFixed(0)}%',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
                 Text(
                   '${CurrencyFormatter.format(goal.currentAmount)} de ${CurrencyFormatter.format(goal.targetAmount)}',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ],
             ),

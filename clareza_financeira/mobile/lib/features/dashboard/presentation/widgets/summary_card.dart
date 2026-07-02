@@ -19,23 +19,23 @@ class SummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
               Colors.white,
-              Color(0xFFFFF2F4),
+              color.withOpacity(0.08),
             ],
           ),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: const Color(0xFFF4D7DC)),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: color.withOpacity(0.12)),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x11000000),
-              blurRadius: 18,
-              offset: Offset(0, 8),
+              color: Color(0x12000000),
+              blurRadius: 24,
+              offset: Offset(0, 12),
             ),
           ],
         ),
@@ -43,25 +43,25 @@ class SummaryCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 42,
-              height: 42,
+              width: 46,
+              height: 46,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
                   colors: [
-                    color.withOpacity(0.18),
-                    color.withOpacity(0.08),
+                    color.withOpacity(0.22),
+                    color.withOpacity(0.10),
                   ],
                 ),
               ),
-              child: Icon(icon, color: color),
+              child: Icon(icon, color: color, size: 24),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
             Text(
               title,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AppColors.darkGrey,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                   ),
             ),
             const SizedBox(height: 6),
@@ -70,6 +70,7 @@ class SummaryCard extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                     color: AppColors.black,
+                    letterSpacing: -0.4,
                   ),
             ),
           ],

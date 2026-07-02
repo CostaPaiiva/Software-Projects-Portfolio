@@ -157,19 +157,31 @@ class _BudgetListItem extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      elevation: 0,
+      color: Theme.of(context).colorScheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: Colors.grey[200]!),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(18.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 CircleAvatar(
-                  backgroundColor: category?.colorValue ?? Colors.grey,
-                  child: Icon(category?.iconData ?? Icons.category, color: Colors.white, size: 20),
+                  backgroundColor: category?.colorValue?.withOpacity(0.12) ?? Colors.grey.withOpacity(0.12),
+                  radius: 24,
+                  child: Icon(category?.iconData ?? Icons.category, color: category?.colorValue ?? Colors.grey, size: 20),
                 ),
                 const SizedBox(width: 12),
-                Expanded(child: Text(category?.name ?? 'Geral', style: Theme.of(context).textTheme.titleMedium)),
+                Expanded(
+                  child: Text(
+                    category?.name ?? 'Geral',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                ),
                 PopupMenuButton(
                   onSelected: (value) {
                     if (value == 'edit') onEdit();
@@ -186,8 +198,8 @@ class _BudgetListItem extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Gasto: ${CurrencyFormatter.format(budget.spentAmount)}'),
-                Text('Limite: ${CurrencyFormatter.format(budget.limitAmount)}'),
+                Text('Gasto: ${CurrencyFormatter.format(budget.spentAmount)}', style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text('Limite: ${CurrencyFormatter.format(budget.limitAmount)}', style: const TextStyle(fontWeight: FontWeight.w600)),
               ],
             ),
             const SizedBox(height: 8),
@@ -196,13 +208,14 @@ class _BudgetListItem extends StatelessWidget {
               backgroundColor: Colors.grey[300],
               color: progressColor,
               minHeight: 10,
+              borderRadius: BorderRadius.circular(10),
             ),
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerRight,
               child: Text(
                 'Restante: ${CurrencyFormatter.format(budget.remainingAmount)}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
             ),
           ],

@@ -132,20 +132,36 @@ class _TransactionListItem extends StatelessWidget {
     final category = transaction.category;
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      elevation: 0,
+      color: Theme.of(context).colorScheme.surface,
       child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         leading: CircleAvatar(
-          backgroundColor: category?.colorValue ?? Colors.grey,
-          child: Icon(category?.iconData ?? Icons.category, color: Colors.white, size: 20),
+          backgroundColor: category?.colorValue?.withOpacity(0.12) ?? Colors.grey.withOpacity(0.12),
+          radius: 24,
+          child: Icon(category?.iconData ?? Icons.category, color: category?.colorValue ?? Colors.grey, size: 20),
         ),
-        title: Text(transaction.description),
-        subtitle: Text(category?.name ?? 'Sem categoria'),
+        title: Text(
+          transaction.description,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Text(
+            category?.name ?? 'Sem categoria',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               CurrencyFormatter.format(transaction.amount),
-              style: TextStyle(color: amountColor, fontWeight: FontWeight.bold),
+              style: TextStyle(color: amountColor, fontWeight: FontWeight.w800),
             ),
             PopupMenuButton<String>(
               onSelected: (value) {

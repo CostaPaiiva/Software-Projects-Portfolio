@@ -71,23 +71,38 @@ class _TransactionListItem extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 6),
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(18),
         side: BorderSide(color: Colors.grey[200]!),
       ),
+      color: Theme.of(context).colorScheme.surface,
       child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         leading: CircleAvatar(
-          backgroundColor: category?.colorValue.withOpacity(0.1) ?? Colors.grey.withOpacity(0.1),
+          backgroundColor: category?.colorValue.withOpacity(0.12) ?? Colors.grey.withOpacity(0.12),
+          radius: 24,
           child: Icon(category?.iconData ?? Icons.category, color: category?.colorValue ?? Colors.grey),
         ),
-        title: Text(transaction.description, style: const TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: Text(category?.name ?? 'Sem categoria'),
+        title: Text(
+          transaction.description,
+          style: const TextStyle(fontWeight: FontWeight.w700),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Text(
+            category?.name ?? 'Sem categoria',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
         trailing: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
               '${isIncome ? '' : '- '}${CurrencyFormatter.format(transaction.amount)}',
-              style: TextStyle(fontWeight: FontWeight.bold, color: amountColor, fontSize: 16),
+              style: TextStyle(fontWeight: FontWeight.w800, color: amountColor, fontSize: 16),
             ),
             const SizedBox(height: 2),
             Text(
