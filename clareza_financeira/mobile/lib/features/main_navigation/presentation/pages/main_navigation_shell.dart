@@ -32,8 +32,6 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
 
   @override
   Widget build(BuildContext context) {
-    final showFab = _selectedIndex == 0 || _selectedIndex == 1;
-
     return Scaffold(
       extendBody: true,
       body: Stack(
@@ -79,12 +77,24 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                 Expanded(
                   child: _NavItem(
                     icon: Icons.swap_horiz_rounded,
-                    label: 'Transações',
+                    label: 'Transacoes',
                     isSelected: _selectedIndex == 1,
                     onTap: () => _onItemTapped(1),
                   ),
                 ),
-                const SizedBox(width: 72),
+                SizedBox(
+                  width: 84,
+                  child: Center(
+                    child: _PremiumActionButton(
+                      onPressed: () {
+                        HapticFeedback.lightImpact();
+                        Navigator.of(context, rootNavigator: true).pushNamed(
+                          AppRoutes.transactionForm,
+                        );
+                      },
+                    ),
+                  ),
+                ),
                 Expanded(
                   child: _NavItem(
                     icon: Icons.flag_rounded,
@@ -106,17 +116,6 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
           ),
         ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: showFab
-          ? _PremiumActionButton(
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                Navigator.of(context, rootNavigator: true).pushNamed(
-                  AppRoutes.transactionForm,
-                );
-              },
-            )
-          : null,
     );
   }
 }
