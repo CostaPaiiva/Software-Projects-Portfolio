@@ -20,6 +20,26 @@ class Budget {
     this.category,
   });
 
+  Budget copyWith({
+    String? id,
+    double? limitAmount,
+    double? spentAmount,
+    int? month,
+    int? year,
+    String? categoryId,
+    Category? category,
+  }) {
+    return Budget(
+      id: id ?? this.id,
+      limitAmount: limitAmount ?? this.limitAmount,
+      spentAmount: spentAmount ?? this.spentAmount,
+      month: month ?? this.month,
+      year: year ?? this.year,
+      categoryId: categoryId ?? this.categoryId,
+      category: category ?? this.category,
+    );
+  }
+
   double get remainingAmount => limitAmount - spentAmount;
   double get percentageUsed => (spentAmount / limitAmount).clamp(0.0, 1.0);
 
@@ -40,7 +60,7 @@ class Budget {
       'limitAmount': limitAmount,
       'month': month,
       'year': year,
-      if (categoryId.isNotEmpty) 'categoryId': categoryId,
+      if (categoryId.isNotEmpty && !categoryId.startsWith('demo-')) 'categoryId': categoryId,
     };
   }
 }

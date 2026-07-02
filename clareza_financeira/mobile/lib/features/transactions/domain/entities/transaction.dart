@@ -22,6 +22,26 @@ class Transaction {
     this.category,
   });
 
+  Transaction copyWith({
+    String? id,
+    String? description,
+    double? amount,
+    DateTime? date,
+    TransactionType? type,
+    String? categoryId,
+    Category? category,
+  }) {
+    return Transaction(
+      id: id ?? this.id,
+      description: description ?? this.description,
+      amount: amount ?? this.amount,
+      date: date ?? this.date,
+      type: type ?? this.type,
+      categoryId: categoryId ?? this.categoryId,
+      category: category ?? this.category,
+    );
+  }
+
   factory Transaction.fromJson(Map<String, dynamic> json) {
     return Transaction(
       id: parseJsonString(json['id']),
@@ -43,7 +63,7 @@ class Transaction {
       'amount': amount,
       'transactionDate': date.toIso8601String(),
       'type': type == TransactionType.income ? 'INCOME' : 'EXPENSE',
-      if (categoryId.isNotEmpty) 'categoryId': categoryId,
+      if (categoryId.isNotEmpty && !categoryId.startsWith('demo-')) 'categoryId': categoryId,
     };
   }
 }

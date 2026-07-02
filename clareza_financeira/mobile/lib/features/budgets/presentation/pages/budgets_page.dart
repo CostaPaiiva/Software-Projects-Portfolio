@@ -169,7 +169,7 @@ class _BudgetListItem extends StatelessWidget {
                   child: Icon(category?.iconData ?? Icons.category, color: Colors.white, size: 20),
                 ),
                 const SizedBox(width: 12),
-                Expanded(child: Text(category?.name ?? '...', style: Theme.of(context).textTheme.titleMedium)),
+                Expanded(child: Text(category?.name ?? 'Geral', style: Theme.of(context).textTheme.titleMedium)),
                 PopupMenuButton(
                   onSelected: (value) {
                     if (value == 'edit') onEdit();

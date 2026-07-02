@@ -15,6 +15,22 @@ class Goal {
     this.targetDate,
   });
 
+  Goal copyWith({
+    String? id,
+    String? name,
+    double? targetAmount,
+    double? currentAmount,
+    DateTime? targetDate,
+  }) {
+    return Goal(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      targetAmount: targetAmount ?? this.targetAmount,
+      currentAmount: currentAmount ?? this.currentAmount,
+      targetDate: targetDate ?? this.targetDate,
+    );
+  }
+
   double get progress => (currentAmount / targetAmount).clamp(0.0, 1.0);
   double get remainingAmount => targetAmount - currentAmount;
 

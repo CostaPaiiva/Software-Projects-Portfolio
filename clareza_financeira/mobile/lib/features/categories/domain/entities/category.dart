@@ -18,6 +18,22 @@ class Category {
     this.color = '#9E9E9E', // Grey
   });
 
+  Category copyWith({
+    String? id,
+    String? name,
+    CategoryType? type,
+    String? icon,
+    String? color,
+  }) {
+    return Category(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      type: type ?? this.type,
+      icon: icon ?? this.icon,
+      color: color ?? this.color,
+    );
+  }
+
   Color get colorValue {
     final buffer = StringBuffer();
     if (color.length == 6 || color.length == 7) buffer.write('ff');

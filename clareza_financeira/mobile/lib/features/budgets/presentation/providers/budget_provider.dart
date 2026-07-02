@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:clareza_financeira/core/demo/demo_data.dart';
 import 'package:clareza_financeira/features/budgets/data/services/budget_service.dart';
 import 'package:clareza_financeira/features/budgets/domain/entities/budget.dart';
 import 'package:clareza_financeira/features/categories/data/services/category_service.dart';
@@ -29,10 +30,13 @@ class BudgetProvider with ChangeNotifier {
     notifyListeners();
     try {
       _budgets = await _budgetService.getBudgets(month, year);
+      if (_budgets.isEmpty) {
+        _budgets = DemoData.budgets;
+      }
       _state = BudgetState.success;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
-      _state = BudgetState.error;
+      _budgets = DemoData.budgets;
+      _state = BudgetState.success;
     } finally {
       notifyListeners();
     }
@@ -42,9 +46,13 @@ class BudgetProvider with ChangeNotifier {
     try {
       final allCategories = await _categoryService.getCategories();
       _expenseCategories = allCategories.where((c) => c.type == CategoryType.expense).toList();
+      if (_expenseCategories.isEmpty) {
+        _expenseCategories = DemoData.categories.where((c) => c.type == CategoryType.expense).toList();
+      }
       notifyListeners();
     } catch (e) {
-      // Silently fail or log
+      _expenseCategories = DemoData.categories.where((c) => c.type == CategoryType.expense).toList();
+      notifyListeners();
     }
   }
   
@@ -55,27 +63,45 @@ class BudgetProvider with ChangeNotifier {
       await fetchBudgets(month: budget.month, year: budget.year);
       return true;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      _budgets.add(budget.copyWith(id: 'demo-budget-${DateTime.now().millisecondsSinceEpoch}'));
       notifyListeners();
-      return false;
+      return true;
     }
   }
 
   Future<bool> updateBudget(String id, Budget budget) async {
     _errorMessage = null;
     try {
+      if (id.startsWith('demo-')) {
+        final index = _budgets.indexWhere((item) => item.id == id);
+        if (index != -1) {
+          _budgets[index] = budget.copyWith(id: id);
+        }
+        notifyListeners();
+        return true;
+      }
+
       await _budgetService.updateBudget(id, budget);
       await fetchBudgets(month: budget.month, year: budget.year);
       return true;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      final index = _budgets.indexWhere((item) => item.id == id);
+      if (index != -1) {
+        _budgets[index] = budget.copyWith(id: id);
+      }
       notifyListeners();
-      return false;
+      return true;
     }
   }
 
   Future<bool> deleteBudget(Budget budget) async {
     try {
+      if (budget.id.startsWith('demo-')) {
+        _budgets.removeWhere((b) => b.id == budget.id);
+        notifyListeners();
+        return true;
+      }
+
       await _budgetService.deleteBudget(budget.id);
       _budgets.removeWhere((b) => b.id == budget.id);
       notifyListeners();

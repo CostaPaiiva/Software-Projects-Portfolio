@@ -44,6 +44,13 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
 
     final provider = Provider.of<BudgetProvider>(context, listen: false);
     final now = DateTime.now();
+    Category? selectedCategory;
+    for (final category in provider.expenseCategories) {
+      if (category.id == _selectedCategoryId) {
+        selectedCategory = category;
+        break;
+      }
+    }
     
     final budget = Budget(
       id: widget.budget?.id ?? '', // Ignored on create
@@ -52,6 +59,7 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
       month: now.month,
       year: now.year,
       spentAmount: widget.budget?.spentAmount ?? 0,
+      category: selectedCategory,
     );
 
     final success = _isEditing

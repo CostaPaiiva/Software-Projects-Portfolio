@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:clareza_financeira/core/routes/app_routes.dart';
+import 'package:flutter/material.dart';
 
 class MorePage extends StatelessWidget {
   const MorePage({super.key});
@@ -7,58 +7,69 @@ class MorePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mais Opções')),
+      appBar: AppBar(title: const Text('Mais Opcoes')),
       body: ListView(
         children: [
-          ListTile(
-            leading: const Icon(Icons.category),
-            title: const Text('Categorias'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              Navigator.of(context).pushNamed(AppRoutes.categories);
-            },
+          _MoreTile(
+            icon: Icons.category,
+            title: 'Categorias',
+            route: AppRoutes.categories,
           ),
-          ListTile(
-            leading: const Icon(Icons.pie_chart),
-            title: const Text('Orçamentos'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              Navigator.of(context).pushNamed(AppRoutes.budgets);
-            },
+          _MoreTile(
+            icon: Icons.pie_chart,
+            title: 'Orcamentos',
+            route: AppRoutes.budgets,
           ),
-          ListTile(
-            leading: const Icon(Icons.lightbulb), 
-            title: const Text('Insights'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          _MoreTile(
+            icon: Icons.lightbulb,
+            title: 'Insights',
+            route: AppRoutes.insights,
           ),
           const Divider(),
-          ListTile(
-            leading: const Icon(Icons.payment), 
-            title: const Text('Pagamentos'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          _MoreTile(
+            icon: Icons.payment,
+            title: 'Pagamentos',
+            route: AppRoutes.payments,
           ),
-          ListTile(
-            leading: const Icon(Icons.receipt), 
-            title: const Text('Comprovantes'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          _MoreTile(
+            icon: Icons.receipt_long,
+            title: 'Comprovantes',
+            route: AppRoutes.receipts,
           ),
-          ListTile(
-            leading: const Icon(Icons.account_balance), 
-            title: const Text('Integração Bancária'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          _MoreTile(
+            icon: Icons.account_balance,
+            title: 'Integracao Bancaria',
+            route: AppRoutes.bankIntegration,
           ),
-          ListTile(
-            leading: const Icon(Icons.notifications), 
-            title: const Text('Notificações'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).pushNamed(AppRoutes.comingSoon),
+          _MoreTile(
+            icon: Icons.notifications,
+            title: 'Notificacoes',
+            route: AppRoutes.notifications,
           ),
         ],
       ),
+    );
+  }
+}
+
+class _MoreTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String route;
+
+  const _MoreTile({
+    required this.icon,
+    required this.title,
+    required this.route,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.of(context).pushNamed(route),
     );
   }
 }

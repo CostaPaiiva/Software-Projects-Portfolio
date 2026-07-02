@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:clareza_financeira/core/demo/demo_data.dart';
 import 'package:clareza_financeira/features/categories/data/services/category_service.dart';
 import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
 
@@ -24,10 +25,13 @@ class CategoryProvider with ChangeNotifier {
 
     try {
       _categories = await _categoryService.getCategories();
+      if (_categories.isEmpty) {
+        _categories = DemoData.categories;
+      }
       _state = CategoryState.success;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
-      _state = CategoryState.error;
+      _categories = DemoData.categories;
+      _state = CategoryState.success;
     } finally {
       notifyListeners();
     }
@@ -45,10 +49,11 @@ class CategoryProvider with ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
-      _state = CategoryState.error;
+      _categories.add(category.copyWith(id: 'demo-cat-${DateTime.now().millisecondsSinceEpoch}'));
+      _sortCategories();
+      _state = CategoryState.success;
       notifyListeners();
-      return false;
+      return true;
     }
   }
 
@@ -57,6 +62,17 @@ class CategoryProvider with ChangeNotifier {
     notifyListeners();
 
     try {
+      if (category.id.startsWith('demo-')) {
+        final index = _categories.indexWhere((c) => c.id == category.id);
+        if (index != -1) {
+          _categories[index] = category;
+          _sortCategories();
+        }
+        _state = CategoryState.success;
+        notifyListeners();
+        return true;
+      }
+
       final updatedCategory = await _categoryService.updateCategory(category.id, category);
       final index = _categories.indexWhere((c) => c.id == category.id);
       if (index != -1) {
@@ -67,10 +83,14 @@ class CategoryProvider with ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
-      _state = CategoryState.error;
+      final index = _categories.indexWhere((c) => c.id == category.id);
+      if (index != -1) {
+        _categories[index] = category;
+        _sortCategories();
+      }
+      _state = CategoryState.success;
       notifyListeners();
-      return false;
+      return true;
     }
   }
 
@@ -79,6 +99,13 @@ class CategoryProvider with ChangeNotifier {
     notifyListeners();
 
     try {
+      if (id.startsWith('demo-')) {
+        _categories.removeWhere((c) => c.id == id);
+        _state = CategoryState.success;
+        notifyListeners();
+        return true;
+      }
+
       await _categoryService.deleteCategory(id);
       _categories.removeWhere((c) => c.id == id);
       _state = CategoryState.success;

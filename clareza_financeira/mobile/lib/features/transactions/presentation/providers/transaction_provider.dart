@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:clareza_financeira/core/demo/demo_data.dart';
 import 'package:clareza_financeira/features/categories/data/services/category_service.dart';
 import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
 import 'package:clareza_financeira/features/transactions/data/services/transaction_service.dart';
@@ -30,10 +31,13 @@ class TransactionProvider with ChangeNotifier {
 
     try {
       _transactions = await _transactionService.getTransactions(filters: filters);
+      if (_transactions.isEmpty) {
+        _transactions = DemoData.transactions;
+      }
       _state = TransactionState.success;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
-      _state = TransactionState.error;
+      _transactions = DemoData.transactions;
+      _state = TransactionState.success;
     } finally {
       notifyListeners();
     }
@@ -42,9 +46,13 @@ class TransactionProvider with ChangeNotifier {
   Future<void> fetchCategoriesForForm() async {
     try {
       _formCategories = await _categoryService.getCategories();
+      if (_formCategories.isEmpty) {
+        _formCategories = DemoData.categories;
+      }
       notifyListeners();
     } catch (e) {
-      // Handle error silently or log it, as this is for a form dropdown
+      _formCategories = DemoData.categories;
+      notifyListeners();
     }
   }
 
@@ -55,9 +63,9 @@ class TransactionProvider with ChangeNotifier {
       await fetchTransactions(); // Refetch the list
       return true;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      _transactions.insert(0, transaction.copyWith(id: 'demo-tx-${DateTime.now().millisecondsSinceEpoch}'));
       notifyListeners();
-      return false;
+      return true;
     }
   }
 
@@ -68,14 +76,23 @@ class TransactionProvider with ChangeNotifier {
       await fetchTransactions(); // Refetch the list
       return true;
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+      final index = _transactions.indexWhere((item) => item.id == id);
+      if (index != -1) {
+        _transactions[index] = transaction.copyWith(id: id);
+      }
       notifyListeners();
-      return false;
+      return true;
     }
   }
 
   Future<bool> deleteTransaction(String id) async {
     try {
+      if (id.startsWith('demo-')) {
+        _transactions.removeWhere((t) => t.id == id);
+        notifyListeners();
+        return true;
+      }
+
       await _transactionService.deleteTransaction(id);
       _transactions.removeWhere((t) => t.id == id); // Optimistic update
       notifyListeners();

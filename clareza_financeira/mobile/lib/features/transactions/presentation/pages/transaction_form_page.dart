@@ -53,6 +53,13 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
     _formKey.currentState!.save();
 
     final provider = Provider.of<TransactionProvider>(context, listen: false);
+    Category? selectedCategory;
+    for (final category in provider.formCategories) {
+      if (category.id == _categoryId) {
+        selectedCategory = category;
+        break;
+      }
+    }
 
     final transaction = Transaction(
       id: widget.transaction?.id ?? '', // Ignored on create
@@ -61,6 +68,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
       date: _date,
       type: _type,
       categoryId: _categoryId ?? '',
+      category: selectedCategory,
     );
 
     final success = _isEditing
