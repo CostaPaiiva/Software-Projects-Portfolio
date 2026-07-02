@@ -1,88 +1,121 @@
-# Documentação da API - Clareza Financeira
+# API - Clareza Financeira
 
-Este documento descreve os endpoints da API do projeto Clareza Financeira.
+Base URL local:
 
-URL Base: `/api`
+```text
+http://localhost:3333/api
+```
 
------
-## Autenticação
-... (conteúdo existente) ...
+## Health check
 
----
-## Categorias
-... (conteúdo existente) ...
+`GET /health`
 
----
-## Transações
-... (conteúdo existente) ...
+Resposta esperada:
 
----
-## Dashboard
-... (conteúdo existente) ...
-
----
-## Metas Financeiras
-... (conteúdo existente) ...
-
----
-## Orçamentos (Budgets)
-... (conteúdo existente) ...
-
----
-## Insights Financeiros
-
-Endpoint que gera uma lista de insights e alertas com base nos dados do usuário. **Requer autenticação.**
-
-### `GET /insights`
-
-Retorna uma lista de insights para um determinado período.
-
-#### Headers
-*   `Authorization`: `Bearer SEU_TOKEN_JWT`
-
-#### Query Parameters (opcionais)
-*   `month` (número, 1-12): Filtra a análise para um mês específico. Requer `year`. Se omitido, usa o mês atual.
-*   `year` (número, ex: 2026): Filtra a análise para um ano específico. Se omitido, usa o ano atual.
-
-#### Exemplo de Requisição
-`GET /api/insights?year=2026&month=7`
-
-#### Resposta de Sucesso (200 OK)
-Retorna uma lista de objetos de insight. A lista pode estar vazia se nenhum insight for gerado.
 ```json
 {
-    "success": true,
-    "data": [
-        {
-            "type": "info",
-            "title": "Principal Gasto do Mês",
-            "message": "Sua maior categoria de despesa este mês foi "Moradia", com um total de R$ 1950.70."
-        },
-        {
-            "type": "warning",
-            "title": "Aumento nas Despesas",
-            "message": "Atenção! Suas despesas aumentaram 15% em comparação com o mês anterior."
-        },
-        {
-            "type": "warning",
-            "title": "Despesas Elevadas",
-            "message": "Cuidado! Suas despesas representam 85% do total de suas receitas este mês."
-        },
-        {
-            "type": "success",
-            "title": "Redução de Despesas",
-            "message": "Parabéns! Você reduziu suas despesas em 20% este mês."
-        },
-        {
-            "type": "warning",
-            "title": "Orçamento Excedido",
-            "message": "Você ultrapassou o orçamento para a categoria "Lazer". Gasto: R$ 550.00 de R$ 400.00."
-        },
-        {
-            "type": "success",
-            "title": "Excelente Evolução",
-            "message": "Parabéns! Seu melhor mês nos últimos 6 meses foi Jul, com uma melhoria de saldo de R$ 1150.25 em relação ao mês anterior."
-        }
-    ]
+  "status": "ok",
+  "app": "Clareza Financeira API"
 }
 ```
+
+## Autenticacao
+
+### `POST /auth/register`
+
+Cria um novo usuario.
+
+### `POST /auth/login`
+
+Realiza login e retorna token JWT.
+
+### `GET /auth/me`
+
+Retorna os dados do usuario autenticado.
+
+Header:
+
+```text
+Authorization: Bearer <token>
+```
+
+## Categorias
+
+Rotas protegidas:
+
+- `GET /categories`
+- `POST /categories`
+- `GET /categories/:id`
+- `PUT /categories/:id`
+- `DELETE /categories/:id`
+
+## Transacoes
+
+Rotas protegidas:
+
+- `GET /transactions`
+- `POST /transactions`
+- `GET /transactions/:id`
+- `PUT /transactions/:id`
+- `DELETE /transactions/:id`
+
+Campos esperados no cadastro:
+
+- `title`
+- `amount`
+- `type`
+- `transactionDate`
+- `description` opcional
+- `categoryId` opcional
+
+## Dashboard
+
+`GET /dashboard/summary`
+
+Retorna os resumos exibidos no painel principal do app.
+
+## Metas
+
+Rotas protegidas:
+
+- `GET /goals`
+- `POST /goals`
+- `GET /goals/:id`
+- `PUT /goals/:id`
+- `DELETE /goals/:id`
+
+Campos principais:
+
+- `title`
+- `targetAmount`
+- `currentAmount`
+- `deadline` opcional
+
+## Orcamentos
+
+Rotas protegidas:
+
+- `GET /budgets`
+- `POST /budgets`
+- `GET /budgets/:id`
+- `PUT /budgets/:id`
+- `DELETE /budgets/:id`
+
+Campos principais:
+
+- `month`
+- `year`
+- `limitAmount`
+- `categoryId` opcional
+
+## Insights
+
+`GET /insights`
+
+Retorna alertas e destaques financeiros com base nos dados do usuario.
+
+## Observacoes
+
+- Todas as rotas, exceto `health` e `auth`, exigem autenticacao.
+- A API usa o prefixo `/api` definido no Express.
+- O app Flutter deve apontar para a URL da API atraves de `API_BASE_URL`.

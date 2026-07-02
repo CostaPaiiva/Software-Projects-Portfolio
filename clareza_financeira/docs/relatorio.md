@@ -1,29 +1,28 @@
-# Relatorio de Progresso do Projeto Clareza Financeira
+# Relatorio de Progresso
 
-Este documento resume o andamento atual do projeto.
+Resumo do estado atual do projeto Clareza Financeira.
 
-## Status Geral
+## Status geral
 
-O projeto ainda esta em construcao. A base do monorepo ja esta montada e o desenvolvimento segue ativo.
+O projeto esta funcional como base de portfolio e segue em evolucao incremental.
 
-## Etapa 1: Estrutura e Documentacao
+## Concluido
 
-- [x] Definicao da visao do projeto.
-- [x] Criacao da estrutura monorepo (`/api`, `/mobile`, `/docs`).
-- [x] Criacao da documentacao inicial (`README.md`, `architecture.md`, `relatorio.md`).
-- [x] Configuracao do `.gitignore`.
+- Estrutura do monorepo.
+- Backend com API em Node.js e TypeScript.
+- Banco com Prisma e PostgreSQL.
+- App Flutter com navegacao e telas principais.
+- Dados demo para manter a experiencia visual.
+- README atualizado com imagens reais do produto.
 
-## Etapa 2: Backend - API
+## Em andamento
 
-- [ ] Estrutura inicial da API com Node.js, Express e TypeScript.
-- [ ] Configuracao do Prisma e conexao com o banco de dados Neon.
-- [ ] Implementacao da autenticacao (cadastro e login com JWT).
-- [ ] Implementacao dos CRUDs de categorias, receitas e despesas.
+- Refinos finais de UI.
+- Melhorias de conteudo e documentacao.
+- Ajustes de consistencia entre telas e API.
 
-## Etapa 3: Frontend - App Mobile
+## Proximos passos
 
-- [ ] Estrutura inicial do projeto Flutter.
-- [ ] Criacao das telas de login e cadastro.
-- [ ] Integracao com a API de autenticacao.
-- [ ] Desenvolvimento das telas para as funcionalidades principais.
-- [ ] Criacao das telas visuais demonstrativas.
+- Consolidar testes automatizados.
+- Melhorar cobertura da documentacao tecnica.
+- Preparar publicacao e apresentacao de portfolio.

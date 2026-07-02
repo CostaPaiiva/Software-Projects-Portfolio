@@ -1,17 +1,49 @@
 # Arquitetura do Projeto Clareza Financeira
 
-Este documento descreve a arquitetura de alto nível do projeto.
+Este documento resume a arquitetura atual do projeto e o papel de cada camada.
 
-## Visão Geral
+## Visao geral
 
-O projeto segue uma arquitetura cliente-servidor desacoplada, organizada em um monorepo.
+```text
+Flutter App -> API REST (Node.js/Express) -> Prisma ORM -> PostgreSQL (Neon)
+```
 
-`Flutter App -> API (Node.js) -> Prisma ORM -> Neon PostgreSQL`
+O app mobile nunca acessa o banco diretamente. Toda leitura e escrita passam pela API.
 
-## Componentes
+## Estrutura do monorepo
 
--   **/mobile**: O aplicativo móvel desenvolvido em Flutter, responsável pela interface do usuário.
--   **/api**: A API backend construída com Node.js, Express e TypeScript. Ela centraliza todas as regras de negócio e é a única camada com acesso ao banco de dados.
--   **/docs**: Contém a documentação do projeto, como este arquivo e o roadmap.
+- `api/`: backend em Node.js com TypeScript, Prisma e PostgreSQL.
+- `mobile/`: aplicativo Flutter com telas, providers, temas e widgets.
+- `docs/`: documentacao tecnica e material de apoio.
 
-**Regra de Ouro**: O aplicativo Flutter (`/mobile`) **NUNCA** se conectará diretamente ao banco de dados. A string de conexão do banco de dados reside apenas no backend, como uma variável de ambiente, garantindo a segurança dos dados. A connection string do Neon é carregada a partir do arquivo `.env` na API e não é exposta de nenhuma forma ao lado do cliente.
+## Camadas principais
+
+### Mobile
+
+Responsavel pela interface, navegacao, estados de tela e consumo da API.
+
+### API
+
+Centraliza autenticacao, regras de negocio, validacao de dados e acesso ao banco.
+
+### Banco
+
+Armazena usuarios, categorias, transacoes, metas e orcamentos.
+
+## Regras de integracao
+
+- A API e exposta em `/api`.
+- A autenticacao usa JWT.
+- O acesso as rotas protegidas depende de `Authorization: Bearer <token>`.
+- A string de conexao do banco fica apenas no backend.
+
+## Variaveis importantes
+
+- `DATABASE_URL`
+- `DIRECT_URL` opcional
+- `JWT_SECRET`
+- `PORT`
+
+## Objetivo de arquitetura
+
+A base foi desenhada para ser simples de evoluir, segura para uso em portfolio e preparada para receber novas telas e regras sem alterar o desenho geral do sistema.

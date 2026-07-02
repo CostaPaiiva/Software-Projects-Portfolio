@@ -1,29 +1,22 @@
-### Texto para Post no LinkedIn
+# Texto para LinkedIn
 
-**Assunto:** 🚀 Apresentando "Clareza Financeira": Uma Aplicação Full-Stack de Gestão Financeira!
+## Sugestao de post
 
-Olá, #Conexões!
+Estou desenvolvendo o **Clareza Financeira**, um aplicativo mobile de controle financeiro pessoal construido com Flutter no frontend, Node.js no backend e PostgreSQL com Prisma na camada de dados.
 
-Estou animado para compartilhar um projeto no qual venho trabalhando com muita dedicação: o **Clareza Financeira**, uma aplicação completa de finanças pessoais construída para meu portfólio profissional.
+O objetivo do projeto e demonstrar uma solucao completa, com:
 
-**O Objetivo:** Projetar e construir do zero uma aplicação móvel full-stack, escalável e com foco na experiência do usuário, demonstrando minhas habilidades tanto no desenvolvimento backend quanto no frontend.
+- dashboard financeiro
+- transacoes
+- metas
+- orcamentos mensais
+- insights
+- dados demo para apresentacao
 
-**O Problema que Resolve:** A aplicação oferece uma solução clara e simples para que os usuários possam rastrear suas despesas, gerenciar orçamentos e alcançar suas metas financeiras, enfrentando o desafio comum da desorganização financeira.
+O foco foi criar uma experiencia visual premium, com arquitetura limpa e uma base pronta para evolucao.
 
-**Stack de Tecnologias:**
--   **Backend:** Node.js, Express, TypeScript e Prisma com um banco de dados PostgreSQL na Neon.
--   **Frontend:** Um aplicativo móvel multiplataforma construído com Flutter e Dart.
+Tambem documentei o projeto para portfolio, estudo e demonstracao tecnica. O repositório pode servir como base para futuros ajustes e ate uso comercial, desde que sejam feitas as adequacoes necessarias.
 
-**Principais Funcionalidades:**
--   ✅ Autenticação Segura de Usuário (com JWT)
--   ✅ Operações CRUD para Transações, Orçamentos e Metas
--   ✅ Dashboard Dinâmico com resumos financeiros
--   ✅ Categorização Inteligente de receitas e despesas
+## Hashtags
 
-Também explorei conceitos de UI/UX para funcionalidades avançadas, como integração bancária e insights automatizados, demonstrando minha capacidade de pensar no produto e no design.
-
-Este projeto foi uma jornada de aprendizado fantástica, que me permitiu aprofundar em arquitetura moderna, princípios de código limpo e no ciclo de vida completo do desenvolvimento de software.
-
-🔗 Dê uma olhada no projeto completo no meu GitHub e me diga o que achou! [Link para o Repositório no GitHub]
-
-#FullStack #NodeJS #Flutter #TypeScript #Prisma #PostgreSQL #DesenvolvimentoMobile #EngenhariaDeSoftware #PortfolioDeProjetos #Desenvolvedor
+#Flutter #NodeJS #TypeScript #Prisma #PostgreSQL #MobileDevelopment #FullStack #Portfolio #SoftwareEngineering
