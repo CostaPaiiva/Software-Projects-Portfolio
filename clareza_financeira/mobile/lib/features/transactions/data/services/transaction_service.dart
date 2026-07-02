@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:clareza_financeira/core/constants/api_constants.dart';
+import 'package:clareza_financeira/core/utils/api_error.dart';
 import 'package:clareza_financeira/core/utils/api_response.dart';
 import 'package:clareza_financeira/features/auth/data/services/auth_service.dart';
 import 'package:clareza_financeira/features/transactions/domain/entities/transaction.dart';
@@ -23,7 +24,7 @@ class TransactionService {
       final List<dynamic> data = unwrapApiResponse(jsonDecode(response.body)) as List<dynamic>;
       return data.map((json) => Transaction.fromJson(json)).toList();
     } else {
-      throw Exception('Failed to load transactions');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao carregar transacoes.'));
     }
   }
 
@@ -41,7 +42,7 @@ class TransactionService {
     if (response.statusCode == 201) {
       return Transaction.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
-      throw Exception('Failed to create transaction');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao criar transacao.'));
     }
   }
 
@@ -59,7 +60,7 @@ class TransactionService {
     if (response.statusCode == 200) {
       return Transaction.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
-      throw Exception('Failed to update transaction');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao atualizar transacao.'));
     }
   }
 
@@ -71,7 +72,7 @@ class TransactionService {
     );
 
     if (response.statusCode != 200 && response.statusCode != 204) {
-      throw Exception('Failed to delete transaction');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao excluir transacao.'));
     }
   }
 }

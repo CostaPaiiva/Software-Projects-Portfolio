@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:clareza_financeira/core/constants/api_constants.dart';
+import 'package:clareza_financeira/core/utils/api_error.dart';
 import 'package:clareza_financeira/core/utils/api_response.dart';
 import 'package:clareza_financeira/features/auth/data/services/auth_service.dart';
 import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
@@ -21,7 +22,7 @@ class CategoryService {
       final List<dynamic> data = unwrapApiResponse(jsonDecode(response.body)) as List<dynamic>;
       return data.map((json) => Category.fromJson(json)).toList();
     } else {
-      throw Exception('Failed to load categories');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao carregar categorias.'));
     }
   }
 
@@ -39,7 +40,7 @@ class CategoryService {
     if (response.statusCode == 201) {
       return Category.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
-      throw Exception('Failed to create category');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao criar categoria.'));
     }
   }
 
@@ -57,7 +58,7 @@ class CategoryService {
     if (response.statusCode == 200) {
       return Category.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
-      throw Exception('Failed to update category');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao atualizar categoria.'));
     }
   }
 
@@ -69,7 +70,7 @@ class CategoryService {
     );
 
     if (response.statusCode != 200 && response.statusCode != 204) {
-      throw Exception('Failed to delete category');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao excluir categoria.'));
     }
   }
 }

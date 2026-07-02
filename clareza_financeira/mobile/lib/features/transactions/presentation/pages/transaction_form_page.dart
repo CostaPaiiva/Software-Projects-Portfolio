@@ -26,6 +26,10 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
 
   bool get _isEditing => widget.transaction != null;
 
+  double? _parseAmount(String? value) {
+    return double.tryParse((value ?? '').replaceAll(',', '.'));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -56,7 +60,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
       amount: _amount,
       date: _date,
       type: _type,
-      categoryId: _categoryId!,
+      categoryId: _categoryId ?? '',
     );
 
     final success = _isEditing
@@ -109,18 +113,9 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
               .where((c) => c.type == _type)
               .toList();
 
-          // If editing, and the original category is of a different type, it might not be in the list
-          // So we ensure it's there for the initial value to work.
-          if (_isEditing &&
-              _categoryId != null &&
-              !filteredCategories.any((c) => c.id == _categoryId)) {
-            final originalCategory = provider.formCategories.firstWhere(
-              (c) => c.id == _categoryId,
-              orElse: () => null as Category,
-            );
-            if (originalCategory != null) {
-              // This is a temporary state, if user changes type, it will disappear.
-            }
+          if (_categoryId != null &&
+              !filteredCategories.any((category) => category.id == _categoryId)) {
+            _categoryId = null;
           }
 
           return SingleChildScrollView(
@@ -149,14 +144,13 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                       decimal: true,
                     ),
                     validator: (value) {
-                      if (value == null ||
-                          double.tryParse(value) == null ||
-                          double.parse(value) <= 0) {
+                      final amount = _parseAmount(value);
+                      if (amount == null || amount <= 0) {
                         return 'Insira um valor válido.';
                       }
                       return null;
                     },
-                    onSaved: (value) => _amount = double.parse(value!),
+                    onSaved: (value) => _amount = _parseAmount(value)!,
                   ),
                   const SizedBox(height: 16),
                   ListTile(
@@ -188,7 +182,12 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
                     value: _categoryId,
-                    decoration: const InputDecoration(labelText: 'Categoria'),
+                    decoration: InputDecoration(
+                      labelText: 'Categoria',
+                      helperText: filteredCategories.isEmpty
+                          ? 'Opcional. Cadastre categorias em Mais > Categorias.'
+                          : null,
+                    ),
                     items: filteredCategories.map((Category category) {
                       return DropdownMenuItem<String>(
                         value: category.id,
@@ -200,8 +199,6 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                         _categoryId = value;
                       });
                     },
-                    validator: (value) =>
-                        value == null ? 'Selecione uma categoria' : null,
                   ),
                   const SizedBox(height: 32),
                   ElevatedButton(

@@ -24,6 +24,10 @@ class _GoalFormPageState extends State<GoalFormPage> {
 
   bool get _isEditing => widget.goal != null;
 
+  double? _parseAmount(String? value) {
+    return double.tryParse((value ?? '').replaceAll(',', '.'));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -105,12 +109,13 @@ class _GoalFormPageState extends State<GoalFormPage> {
                 decoration: const InputDecoration(labelText: 'Valor Alvo', prefixText: 'R\$ '),
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 validator: (value) {
-                  if (value == null || double.tryParse(value) == null || double.parse(value) <= 0) {
+                  final amount = _parseAmount(value);
+                  if (amount == null || amount <= 0) {
                     return 'Insira um valor válido.';
                   }
                   return null;
                 },
-                onSaved: (value) => _targetAmount = double.parse(value!),
+                onSaved: (value) => _targetAmount = _parseAmount(value)!,
               ),
                const SizedBox(height: 16),
               TextFormField(
@@ -118,12 +123,13 @@ class _GoalFormPageState extends State<GoalFormPage> {
                 decoration: const InputDecoration(labelText: 'Valor Atual', prefixText: 'R\$ '),
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                  validator: (value) {
-                  if (value == null || double.tryParse(value) == null || double.parse(value) < 0) {
+                  final amount = _parseAmount(value);
+                  if (amount == null || amount < 0) {
                     return 'Insira um valor válido.';
                   }
                   return null;
                 },
-                onSaved: (value) => _currentAmount = double.parse(value!),
+                onSaved: (value) => _currentAmount = _parseAmount(value)!,
               ),
               const SizedBox(height: 16),
                ListTile(

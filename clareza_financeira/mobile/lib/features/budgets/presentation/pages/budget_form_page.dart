@@ -22,6 +22,10 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
 
   bool get _isEditing => widget.budget != null;
 
+  double? _parseAmount(String? value) {
+    return double.tryParse((value ?? '').replaceAll(',', '.'));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -44,7 +48,7 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
     final budget = Budget(
       id: widget.budget?.id ?? '', // Ignored on create
       limitAmount: _limitAmount!,
-      categoryId: _selectedCategoryId!,
+      categoryId: _selectedCategoryId ?? '',
       month: now.month,
       year: now.year,
       spentAmount: widget.budget?.spentAmount ?? 0,
@@ -86,7 +90,12 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
                 builder: (context, provider, child) {
                   return DropdownButtonFormField<String>(
                     value: _selectedCategoryId,
-                    decoration: const InputDecoration(labelText: 'Categoria'),
+                    decoration: InputDecoration(
+                      labelText: 'Categoria',
+                      helperText: provider.expenseCategories.isEmpty
+                          ? 'Opcional. Cadastre categorias de despesa depois.'
+                          : null,
+                    ),
                     // Disable dropdown if editing
                     onChanged: _isEditing ? null : (value) {
                       setState(() {
@@ -99,7 +108,6 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
                         child: Text(category.name),
                       );
                     }).toList(),
-                    validator: (value) => value == null ? 'Selecione uma categoria' : null,
                   );
                 },
               ),
@@ -109,12 +117,13 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
                 decoration: const InputDecoration(labelText: 'Valor Limite', prefixText: 'R\$ '),
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 validator: (value) {
-                  if (value == null || double.tryParse(value) == null || double.parse(value) <= 0) {
+                  final amount = _parseAmount(value);
+                  if (amount == null || amount <= 0) {
                     return 'Insira um valor válido.';
                   }
                   return null;
                 },
-                onSaved: (value) => _limitAmount = double.parse(value!),
+                onSaved: (value) => _limitAmount = _parseAmount(value)!,
               ),
               const SizedBox(height: 32),
               ElevatedButton(

@@ -44,7 +44,7 @@ class Category {
   Map<String, dynamic> toJson() {
     return {
       'name': name,
-      'type': type.name,
+      'type': type == CategoryType.income ? 'INCOME' : 'EXPENSE',
       'icon': icon,
       'color': color,
     };

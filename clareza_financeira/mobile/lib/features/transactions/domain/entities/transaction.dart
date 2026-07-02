@@ -43,7 +43,7 @@ class Transaction {
       'amount': amount,
       'transactionDate': date.toIso8601String(),
       'type': type == TransactionType.income ? 'INCOME' : 'EXPENSE',
-      'categoryId': categoryId.isEmpty ? null : categoryId,
+      if (categoryId.isNotEmpty) 'categoryId': categoryId,
     };
   }
 }

@@ -25,12 +25,13 @@ class BudgetProvider with ChangeNotifier {
 
   Future<void> fetchBudgets({required int month, required int year}) async {
     _state = BudgetState.loading;
+    _errorMessage = null;
     notifyListeners();
     try {
       _budgets = await _budgetService.getBudgets(month, year);
       _state = BudgetState.success;
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = e.toString().replaceFirst('Exception: ', '');
       _state = BudgetState.error;
     } finally {
       notifyListeners();
@@ -48,24 +49,26 @@ class BudgetProvider with ChangeNotifier {
   }
   
   Future<bool> addBudget(Budget budget) async {
+    _errorMessage = null;
     try {
       await _budgetService.createBudget(budget);
       await fetchBudgets(month: budget.month, year: budget.year);
       return true;
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = e.toString().replaceFirst('Exception: ', '');
       notifyListeners();
       return false;
     }
   }
 
   Future<bool> updateBudget(String id, Budget budget) async {
+    _errorMessage = null;
     try {
       await _budgetService.updateBudget(id, budget);
       await fetchBudgets(month: budget.month, year: budget.year);
       return true;
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = e.toString().replaceFirst('Exception: ', '');
       notifyListeners();
       return false;
     }
@@ -78,7 +81,7 @@ class BudgetProvider with ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = e.toString().replaceFirst('Exception: ', '');
        notifyListeners();
       return false;
     }

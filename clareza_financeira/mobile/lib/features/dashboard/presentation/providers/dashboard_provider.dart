@@ -27,16 +27,16 @@ class DashboardProvider with ChangeNotifier {
     notifyListeners();
 
     try {
-      // Fetch both summary and insights in parallel
-      final results = await Future.wait([
-        _dashboardService.getSummary(),
-        _dashboardService.getInsights(),
-      ]);
-
-      _summary = results[0] as DashboardSummary;
-      _insights = results[1] as List<Insight>;
-      
+      _summary = await _dashboardService.getSummary();
       _state = DashboardState.success;
+      notifyListeners();
+      
+      try {
+        _insights = await _dashboardService.getInsights();
+        notifyListeners();
+      } catch (_) {
+        _insights = [];
+      }
     } catch (e) {
       _errorMessage = e.toString().replaceFirst('Exception: ', '');
       _state = DashboardState.error;

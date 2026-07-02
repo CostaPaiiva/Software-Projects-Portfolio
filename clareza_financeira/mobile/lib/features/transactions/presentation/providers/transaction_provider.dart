@@ -25,6 +25,7 @@ class TransactionProvider with ChangeNotifier {
 
   Future<void> fetchTransactions({Map<String, String>? filters}) async {
     _state = TransactionState.loading;
+    _errorMessage = null;
     notifyListeners();
 
     try {
@@ -48,6 +49,7 @@ class TransactionProvider with ChangeNotifier {
   }
 
   Future<bool> addTransaction(Transaction transaction) async {
+    _errorMessage = null;
     try {
       await _transactionService.createTransaction(transaction);
       await fetchTransactions(); // Refetch the list
@@ -60,6 +62,7 @@ class TransactionProvider with ChangeNotifier {
   }
 
   Future<bool> updateTransaction(String id, Transaction transaction) async {
+    _errorMessage = null;
     try {
       await _transactionService.updateTransaction(id, transaction);
       await fetchTransactions(); // Refetch the list

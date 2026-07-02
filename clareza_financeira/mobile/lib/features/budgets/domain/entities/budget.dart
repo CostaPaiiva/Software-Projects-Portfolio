@@ -40,7 +40,7 @@ class Budget {
       'limitAmount': limitAmount,
       'month': month,
       'year': year,
-      'categoryId': categoryId,
+      if (categoryId.isNotEmpty) 'categoryId': categoryId,
     };
   }
 }

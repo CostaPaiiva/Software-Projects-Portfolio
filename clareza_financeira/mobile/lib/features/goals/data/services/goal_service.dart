@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:clareza_financeira/core/constants/api_constants.dart';
+import 'package:clareza_financeira/core/utils/api_error.dart';
 import 'package:clareza_financeira/core/utils/api_response.dart';
 import 'package:clareza_financeira/features/auth/data/services/auth_service.dart';
 import 'package:clareza_financeira/features/goals/domain/entities/goal.dart';
@@ -20,7 +21,7 @@ class GoalService {
       final List<dynamic> data = unwrapApiResponse(jsonDecode(response.body)) as List<dynamic>;
       return data.map((json) => Goal.fromJson(json)).toList();
     } else {
-      throw Exception('Failed to load goals');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao carregar metas.'));
     }
   }
 
@@ -37,7 +38,7 @@ class GoalService {
     if (response.statusCode == 201) {
       return Goal.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
-      throw Exception('Failed to create goal');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao criar meta.'));
     }
   }
 
@@ -54,7 +55,7 @@ class GoalService {
     if (response.statusCode == 200) {
       return Goal.fromJson(unwrapApiResponse(jsonDecode(response.body)));
     } else {
-      throw Exception('Failed to update goal');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao atualizar meta.'));
     }
   }
 
@@ -65,7 +66,7 @@ class GoalService {
       headers: {'Authorization': 'Bearer $token'},
     );
     if (response.statusCode != 200 && response.statusCode != 204) {
-      throw Exception('Failed to delete goal');
+      throw Exception(extractApiError(response.body, fallback: 'Falha ao excluir meta.'));
     }
   }
 }

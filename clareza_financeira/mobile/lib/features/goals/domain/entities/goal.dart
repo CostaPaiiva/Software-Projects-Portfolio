@@ -33,7 +33,7 @@ class Goal {
       'title': name,
       'targetAmount': targetAmount,
       'currentAmount': currentAmount,
-      'deadline': targetDate?.toIso8601String(),
+      if (targetDate != null) 'deadline': targetDate!.toIso8601String(),
     };
   }
 }
