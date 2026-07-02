@@ -164,101 +164,109 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
                     const SizedBox(height: 14),
                     SizedBox(
                       height: 280,
-                      child: Scrollbar(
-                        controller: _scrollController,
-                        thumbVisibility: widget.evolution.length > 4,
-                        child: SingleChildScrollView(
+                      child: ScrollbarTheme(
+                        data: ScrollbarTheme.of(context).copyWith(
+                          thickness: WidgetStateProperty.all(4),
+                          radius: const Radius.circular(999),
+                          thumbColor: WidgetStateProperty.all(
+                            theme.colorScheme.primary.withOpacity(0.45),
+                          ),
+                        ),
+                        child: Scrollbar(
                           controller: _scrollController,
-                          scrollDirection: Axis.horizontal,
-                          child: SizedBox(
-                            width: math.max(340.0, widget.evolution.length * 92.0),
-                            child: BarChart(
-                              BarChartData(
-                                minY: 0,
-                                alignment: BarChartAlignment.spaceAround,
-                                barGroups: barGroups,
-                                titlesData: FlTitlesData(
-                                  bottomTitles: AxisTitles(
-                                    sideTitles: SideTitles(
-                                      showTitles: true,
-                                      getTitlesWidget: (value, meta) {
-                                        final index = value.toInt();
-                                        if (index >= 0 && index < widget.evolution.length) {
-                                          final month = widget.evolution[index];
-                                          return Padding(
-                                            padding: const EdgeInsets.only(top: 10.0),
-                                            child: Text(
-                                              _formatMonthLabel(month.month),
-                                              style: theme.textTheme.bodySmall?.copyWith(
-                                                fontWeight: FontWeight.w700,
+                          thumbVisibility: widget.evolution.length > 4,
+                          child: SingleChildScrollView(
+                            controller: _scrollController,
+                            scrollDirection: Axis.horizontal,
+                            child: SizedBox(
+                              width: math.max(340.0, widget.evolution.length * 92.0),
+                              child: BarChart(
+                                BarChartData(
+                                  minY: 0,
+                                  alignment: BarChartAlignment.spaceAround,
+                                  barGroups: barGroups,
+                                  titlesData: FlTitlesData(
+                                    bottomTitles: AxisTitles(
+                                      sideTitles: SideTitles(
+                                        showTitles: true,
+                                        getTitlesWidget: (value, meta) {
+                                          final index = value.toInt();
+                                          if (index >= 0 && index < widget.evolution.length) {
+                                            final month = widget.evolution[index];
+                                            return Padding(
+                                              padding: const EdgeInsets.only(top: 10.0),
+                                              child: Text(
+                                                _formatMonthLabel(month.month),
+                                                style: theme.textTheme.bodySmall?.copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                ),
                                               ),
-                                            ),
-                                          );
-                                        }
-                                        return const SizedBox.shrink();
-                                      },
-                                      reservedSize: 34,
+                                            );
+                                          }
+                                          return const SizedBox.shrink();
+                                        },
+                                        reservedSize: 34,
+                                      ),
                                     ),
-                                  ),
-                                  leftTitles: AxisTitles(
-                                    sideTitles: SideTitles(
-                                      showTitles: true,
-                                      reservedSize: 48,
-                                      interval: _leftAxisInterval(highestValue),
-                                      getTitlesWidget: (value, meta) => Padding(
-                                        padding: const EdgeInsets.only(right: 8.0),
-                                        child: Text(
-                                          _formatCompactCurrency(value),
-                                          style: theme.textTheme.bodySmall?.copyWith(
-                                            fontWeight: FontWeight.w600,
+                                    leftTitles: AxisTitles(
+                                      sideTitles: SideTitles(
+                                        showTitles: true,
+                                        reservedSize: 48,
+                                        interval: _leftAxisInterval(highestValue),
+                                        getTitlesWidget: (value, meta) => Padding(
+                                          padding: const EdgeInsets.only(right: 8.0),
+                                          child: Text(
+                                            _formatCompactCurrency(value),
+                                            style: theme.textTheme.bodySmall?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                            textAlign: TextAlign.right,
                                           ),
-                                          textAlign: TextAlign.right,
                                         ),
                                       ),
                                     ),
+                                    topTitles: const AxisTitles(
+                                      sideTitles: SideTitles(showTitles: false),
+                                    ),
+                                    rightTitles: const AxisTitles(
+                                      sideTitles: SideTitles(showTitles: false),
+                                    ),
                                   ),
-                                  topTitles: const AxisTitles(
-                                    sideTitles: SideTitles(showTitles: false),
-                                  ),
-                                  rightTitles: const AxisTitles(
-                                    sideTitles: SideTitles(showTitles: false),
-                                  ),
-                                ),
-                                borderData: FlBorderData(show: false),
-                                gridData: FlGridData(
-                                  show: true,
-                                  drawVerticalLine: false,
-                                  horizontalInterval: _leftAxisInterval(highestValue),
-                                  getDrawingHorizontalLine: (value) {
-                                    return FlLine(
-                                      color: theme.dividerColor.withOpacity(0.35),
-                                      strokeWidth: 1,
-                                      dashArray: const [4, 4],
-                                    );
-                                  },
-                                ),
-                                barTouchData: BarTouchData(
-                                  touchTooltipData: BarTouchTooltipData(
-                                    getTooltipColor: (group) => theme.colorScheme.primary.withOpacity(0.92),
-                                    tooltipPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                    getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                                      final month = widget.evolution[group.x.toInt()];
-                                      return BarTooltipItem(
-                                        '${_formatMonthLabel(month.month)}\n${CurrencyFormatter.format(rod.toY)}',
-                                        const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                          height: 1.4,
-                                        ),
+                                  borderData: FlBorderData(show: false),
+                                  gridData: FlGridData(
+                                    show: true,
+                                    drawVerticalLine: false,
+                                    horizontalInterval: _leftAxisInterval(highestValue),
+                                    getDrawingHorizontalLine: (value) {
+                                      return FlLine(
+                                        color: theme.dividerColor.withOpacity(0.35),
+                                        strokeWidth: 1,
+                                        dashArray: const [4, 4],
                                       );
                                     },
+                                  ),
+                                  barTouchData: BarTouchData(
+                                    touchTooltipData: BarTouchTooltipData(
+                                      getTooltipColor: (group) => theme.colorScheme.primary.withOpacity(0.92),
+                                      tooltipPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                      getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                                        final month = widget.evolution[group.x.toInt()];
+                                        return BarTooltipItem(
+                                          '${_formatMonthLabel(month.month)}\n${CurrencyFormatter.format(rod.toY)}',
+                                          const TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                            height: 1.4,
+                                          ),
+                                        );
+                                      },
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                      ),
                     ),
                     if (widget.evolution.length > 4) ...[
                       const SizedBox(height: 10),

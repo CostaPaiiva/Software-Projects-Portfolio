@@ -219,6 +219,7 @@ class _TransactionListItem extends StatelessWidget {
         side: BorderSide(color: Colors.grey[200]!),
       ),
       child: ListTile(
+        isThreeLine: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         leading: CircleAvatar(
           backgroundColor: category?.colorValue?.withOpacity(0.12) ?? Colors.grey.withOpacity(0.12),
@@ -260,6 +261,7 @@ class _TransactionListItem extends StatelessWidget {
           ),
         ),
         trailing: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
