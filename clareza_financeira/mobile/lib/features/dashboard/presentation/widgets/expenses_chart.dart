@@ -77,9 +77,9 @@ class _ExpensesChartState extends State<ExpensesChart> {
                     Expanded(
                       flex: 2,
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 16, right: 4),
+                        padding: const EdgeInsets.only(left: 12, right: 2),
                         child: Align(
-                          alignment: Alignment.centerRight,
+                          alignment: Alignment.centerLeft,
                           child: PieChart(
                             PieChartData(
                               pieTouchData: PieTouchData(
@@ -96,17 +96,20 @@ class _ExpensesChartState extends State<ExpensesChart> {
                                 },
                               ),
                               sections: chartSections,
-                              centerSpaceRadius: 34,
+                              centerSpaceRadius: 32,
                               sectionsSpace: 2,
                             ),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: 24),
                     Expanded(
                       flex: 3,
-                      child: _ChartLegend(expenses: sortedExpenses),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: _ChartLegend(expenses: sortedExpenses),
+                      ),
                     ),
                   ],
                 ),
@@ -146,26 +149,32 @@ class _ChartLegendState extends State<_ChartLegend> {
         itemBuilder: (context, index) {
           final expense = widget.expenses[index];
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4.0),
+            padding: const EdgeInsets.symmetric(vertical: 6.0),
             child: Row(
               children: [
                 Container(
-                  width: 12,
-                  height: 12,
+                  width: 10,
+                  height: 10,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: _ExpensesChartState._chartColors[index % _ExpensesChartState._chartColors.length],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(expense.categoryName, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall),
+                      Text(
+                        expense.categoryName,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                      ),
                       Text(
                         CurrencyFormatter.format(expense.totalAmount),
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
                       ),
                     ],
                   ),

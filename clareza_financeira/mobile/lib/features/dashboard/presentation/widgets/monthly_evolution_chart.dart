@@ -70,17 +70,25 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
       margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         side: BorderSide(color: Colors.grey[200]!),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(18.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SectionTitle(title: 'Evolucao Mensal'),
             if (widget.evolution.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
+              Text(
+                'Compare rapidamente o comportamento financeiro mes a mes.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.textTheme.bodyMedium?.color?.withOpacity(0.72),
+                  height: 1.35,
+                ),
+              ),
+              const SizedBox(height: 14),
               Row(
                 children: [
                   Expanded(
@@ -116,13 +124,44 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
               )
             else
               Container(
-                padding: const EdgeInsets.fromLTRB(8, 16, 12, 8),
+                padding: const EdgeInsets.fromLTRB(10, 18, 14, 10),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.28),
-                  borderRadius: BorderRadius.circular(18),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      theme.colorScheme.surfaceContainerHighest.withOpacity(0.34),
+                      theme.colorScheme.surface.withOpacity(0.92),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(
+                    color: theme.colorScheme.primary.withOpacity(0.08),
+                  ),
                 ),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 12,
+                          height: 12,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primary,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Valor por periodo',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
                     SizedBox(
                       height: 280,
                       child: Scrollbar(
@@ -132,7 +171,7 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
                           controller: _scrollController,
                           scrollDirection: Axis.horizontal,
                           child: SizedBox(
-                            width: math.max(320.0, widget.evolution.length * 88.0),
+                            width: math.max(340.0, widget.evolution.length * 92.0),
                             child: BarChart(
                               BarChartData(
                                 minY: 0,
@@ -151,7 +190,7 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
                                             child: Text(
                                               _formatMonthLabel(month.month),
                                               style: theme.textTheme.bodySmall?.copyWith(
-                                                fontWeight: FontWeight.w600,
+                                                fontWeight: FontWeight.w700,
                                               ),
                                             ),
                                           );
@@ -170,7 +209,9 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
                                         padding: const EdgeInsets.only(right: 8.0),
                                         child: Text(
                                           _formatCompactCurrency(value),
-                                          style: theme.textTheme.bodySmall,
+                                          style: theme.textTheme.bodySmall?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                          ),
                                           textAlign: TextAlign.right,
                                         ),
                                       ),
@@ -224,6 +265,7 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
                       Text(
                         'Arraste para ver todos os meses',
                         style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w600,
                           color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
                         ),
                       ),
@@ -285,10 +327,11 @@ class _EvolutionMetric extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: theme.colorScheme.primary.withOpacity(0.06)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -8,16 +8,32 @@ class AppLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Icon(
-          Icons.insights, // A simple icon representing clarity/insights
-          size: 60,
-          color: AppColors.primary,
+        Container(
+          width: 84,
+          height: 84,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: AppColors.premiumGradient,
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x331B0008),
+                blurRadius: 20,
+                offset: Offset(0, 10),
+              ),
+            ],
+          ),
+          child: const Icon(
+            Icons.insights,
+            size: 42,
+            color: AppColors.white,
+          ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
         Text(
           'Clareza Financeira',
           style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.6,
           ),
           textAlign: TextAlign.center,
         ),

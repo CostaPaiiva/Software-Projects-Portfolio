@@ -1,3 +1,4 @@
+import 'package:clareza_financeira/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:clareza_financeira/features/categories/domain/entities/category.dart';
@@ -36,21 +37,19 @@ class _CategoryFormPageState extends State<CategoryFormPage> {
 
     final provider = Provider.of<CategoryProvider>(context, listen: false);
     final newCategory = Category(
-      id: widget.category?.id ?? '', // ID is ignored by backend on create
+      id: widget.category?.id ?? '',
       name: _name,
       type: _type,
       icon: _icon,
       color: _color,
     );
 
-    final success = _isEditing
-        ? await provider.updateCategory(newCategory)
-        : await provider.addCategory(newCategory);
-    
+    final success = _isEditing ? await provider.updateCategory(newCategory) : await provider.addCategory(newCategory);
+
     if (success && mounted) {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Categoria salva com sucesso!')),
+        const SnackBar(content: Text('Categoria salva com sucesso!')),
       );
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -68,45 +67,74 @@ class _CategoryFormPageState extends State<CategoryFormPage> {
       appBar: AppBar(
         title: Text(_isEditing ? 'Editar Categoria' : 'Nova Categoria'),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextFormField(
-                initialValue: _name,
-                decoration: const InputDecoration(labelText: 'Nome'),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'O nome é obrigatório.';
-                  }
-                  return null;
-                },
-                onSaved: (value) => _name = value!,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFFFFBFC), Color(0xFFFFF1F4), Color(0xFFFFFBFC)],
+          ),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20.0),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(22.0),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          width: 64,
+                          height: 64,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: AppColors.premiumGradient,
+                          ),
+                          child: const Icon(Icons.category_outlined, color: Colors.white),
+                        ),
+                        const SizedBox(height: 24),
+                        TextFormField(
+                          initialValue: _name,
+                          decoration: const InputDecoration(labelText: 'Nome'),
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return 'O nome é obrigatório.';
+                            }
+                            return null;
+                          },
+                          onSaved: (value) => _name = value!,
+                        ),
+                        const SizedBox(height: 24),
+                        _TypeSelector(
+                          initialType: _type,
+                          onChanged: (newType) => setState(() => _type = newType),
+                        ),
+                        const SizedBox(height: 24),
+                        _ColorPicker(
+                          initialColor: _color,
+                          onChanged: (newColor) => setState(() => _color = newColor),
+                        ),
+                        const SizedBox(height: 24),
+                        _IconPicker(
+                          initialIcon: _icon,
+                          onChanged: (newIcon) => setState(() => _icon = newIcon),
+                        ),
+                        const SizedBox(height: 28),
+                        ElevatedButton(
+                          onPressed: _submit,
+                          child: const Text('Salvar'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-              const SizedBox(height: 24),
-              _TypeSelector(
-                initialType: _type,
-                onChanged: (newType) => setState(() => _type = newType),
-              ),
-              const SizedBox(height: 24),
-              _ColorPicker(
-                initialColor: _color,
-                onChanged: (newColor) => setState(() => _color = newColor),
-              ),
-              const SizedBox(height: 24),
-              _IconPicker(
-                initialIcon: _icon,
-                onChanged: (newIcon) => setState(() => _icon = newIcon),
-              ),
-              const SizedBox(height: 32),
-              ElevatedButton(
-                onPressed: _submit,
-                child: const Text('Salvar'),
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -125,7 +153,7 @@ class _TypeSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Tipo', style: Theme.of(context).textTheme.titleMedium),
+        Text('Tipo', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         SegmentedButton<CategoryType>(
           segments: const [
@@ -157,7 +185,7 @@ class _ColorPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Cor', style: Theme.of(context).textTheme.titleMedium),
+        Text('Cor', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -182,7 +210,7 @@ class _ColorPicker extends StatelessWidget {
 class _IconPicker extends StatelessWidget {
   final String initialIcon;
   final Function(String) onChanged;
-  
+
   const _IconPicker({required this.initialIcon, required this.onChanged});
 
   @override
@@ -190,7 +218,7 @@ class _IconPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Ícone', style: Theme.of(context).textTheme.titleMedium),
+        Text('Ícone', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,

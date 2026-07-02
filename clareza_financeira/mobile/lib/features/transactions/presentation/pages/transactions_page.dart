@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:clareza_financeira/core/routes/app_routes.dart';
+import 'package:clareza_financeira/core/theme/app_colors.dart';
 import 'package:clareza_financeira/core/utils/currency_formatter.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/providers/dashboard_provider.dart';
 import 'package:clareza_financeira/features/dashboard/presentation/widgets/error_display.dart';
@@ -45,8 +46,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
     );
 
     if (confirmed == true && mounted) {
-      final success = await Provider.of<TransactionProvider>(context, listen: false)
-          .deleteTransaction(transaction.id);
+      final success = await Provider.of<TransactionProvider>(context, listen: false).deleteTransaction(transaction.id);
       if (success && mounted) {
         Provider.of<DashboardProvider>(context, listen: false).fetchDashboardData();
       }
@@ -57,58 +57,137 @@ class _TransactionsPageState extends State<TransactionsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Transacoes')),
-      body: Consumer<TransactionProvider>(
-        builder: (context, provider, child) {
-          if (provider.state == TransactionState.loading && provider.transactions.isEmpty) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (provider.state == TransactionState.error) {
-            return ErrorDisplay(
-              message: provider.errorMessage ?? 'Falha ao carregar transacoes.',
-              onRetry: () => provider.fetchTransactions(),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFFFFBFC), Color(0xFFFFF1F4), Color(0xFFFFFBFC)],
+          ),
+        ),
+        child: Consumer<TransactionProvider>(
+          builder: (context, provider, child) {
+            if (provider.state == TransactionState.loading && provider.transactions.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (provider.state == TransactionState.error) {
+              return ErrorDisplay(
+                message: provider.errorMessage ?? 'Falha ao carregar transacoes.',
+                onRetry: () => provider.fetchTransactions(),
+              );
+            }
+            if (provider.transactions.isEmpty) {
+              return const Center(child: Text('Nenhuma transacao encontrada.'));
+            }
+
+            final groupedTransactions = groupBy<Transaction, DateTime>(
+              provider.transactions,
+              (t) => DateTime(t.date.year, t.date.month, t.date.day),
             );
-          }
-          if (provider.transactions.isEmpty) {
-            return const Center(child: Text('Nenhuma transacao encontrada.'));
-          }
 
-          final groupedTransactions = groupBy<Transaction, DateTime>(
-            provider.transactions,
-            (t) => DateTime(t.date.year, t.date.month, t.date.day),
-          );
+            return RefreshIndicator(
+              onRefresh: () => provider.fetchTransactions(),
+              child: ListView.builder(
+                padding: const EdgeInsets.all(16),
+                itemCount: groupedTransactions.length + 1,
+                itemBuilder: (ctx, index) {
+                  if (index == 0) {
+                    return _TransactionsHero(totalItems: provider.transactions.length);
+                  }
 
-          return RefreshIndicator(
-            onRefresh: () => provider.fetchTransactions(),
-            child: ListView.builder(
-              itemCount: groupedTransactions.length,
-              itemBuilder: (ctx, index) {
-                final date = groupedTransactions.keys.elementAt(index);
-                final transactionsOnDate = groupedTransactions[date]!;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(16.0).copyWith(bottom: 8),
-                      child: Text(
-                        DateFormat.yMMMMEEEEd('pt_BR').format(date),
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                  final date = groupedTransactions.keys.elementAt(index - 1);
+                  final transactionsOnDate = groupedTransactions[date]!;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 20, bottom: 10, left: 4),
+                        child: Text(
+                          DateFormat.yMMMMEEEEd('pt_BR').format(date),
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.2,
+                              ),
+                        ),
                       ),
-                    ),
-                    ...transactionsOnDate.map(
-                      (tx) => _TransactionListItem(
-                        transaction: tx,
-                        onDelete: () => _showDeleteConfirmation(tx),
-                        onEdit: () {
-                          Navigator.of(context).pushNamed(AppRoutes.transactionForm, arguments: tx);
-                        },
+                      ...transactionsOnDate.map(
+                        (tx) => _TransactionListItem(
+                          transaction: tx,
+                          onDelete: () => _showDeleteConfirmation(tx),
+                          onEdit: () {
+                            Navigator.of(context).pushNamed(AppRoutes.transactionForm, arguments: tx);
+                          },
+                        ),
                       ),
-                    ),
-                  ],
-                );
-              },
+                    ],
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _TransactionsHero extends StatelessWidget {
+  final int totalItems;
+
+  const _TransactionsHero({required this.totalItems});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: AppColors.premiumGradient,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x331B0008),
+            blurRadius: 26,
+            offset: Offset(0, 12),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.16),
+              borderRadius: BorderRadius.circular(18),
             ),
-          );
-        },
+            child: const Icon(Icons.receipt_long_outlined, color: Colors.white),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Movimentacoes',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.3,
+                      ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '$totalItems registros organizados por data para consulta rapida.',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Colors.white.withOpacity(0.88),
+                        height: 1.35,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -128,15 +207,19 @@ class _TransactionListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isIncome = transaction.type == TransactionType.income;
-    final amountColor = isIncome ? Colors.green : Colors.red;
+    final amountColor = isIncome ? const Color(0xFF2E7D32) : AppColors.primary;
     final category = transaction.category;
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      margin: const EdgeInsets.only(bottom: 12),
       elevation: 0,
       color: Theme.of(context).colorScheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: Colors.grey[200]!),
+      ),
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         leading: CircleAvatar(
           backgroundColor: category?.colorValue?.withOpacity(0.12) ?? Colors.grey.withOpacity(0.12),
           radius: 24,
@@ -146,24 +229,46 @@ class _TransactionListItem extends StatelessWidget {
           transaction.description,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontWeight: FontWeight.w700),
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
         subtitle: Padding(
-          padding: const EdgeInsets.only(top: 2),
-          child: Text(
-            category?.name ?? 'Sem categoria',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          padding: const EdgeInsets.only(top: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                category?.name ?? 'Sem categoria',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: amountColor.withOpacity(0.10),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  isIncome ? 'Receita' : 'Despesa',
+                  style: TextStyle(
+                    color: amountColor,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
+        trailing: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
               CurrencyFormatter.format(transaction.amount),
-              style: TextStyle(color: amountColor, fontWeight: FontWeight.w800),
+              style: TextStyle(color: amountColor, fontWeight: FontWeight.w800, fontSize: 15),
             ),
             PopupMenuButton<String>(
+              padding: EdgeInsets.zero,
               onSelected: (value) {
                 if (value == 'edit') onEdit();
                 if (value == 'delete') onDelete();
