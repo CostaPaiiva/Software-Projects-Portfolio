@@ -218,71 +218,85 @@ class _TransactionListItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         side: BorderSide(color: Colors.grey[200]!),
       ),
-      child: ListTile(
-        isThreeLine: true,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        leading: CircleAvatar(
-          backgroundColor: category?.colorValue?.withOpacity(0.12) ?? Colors.grey.withOpacity(0.12),
-          radius: 24,
-          child: Icon(category?.iconData ?? Icons.category, color: category?.colorValue ?? Colors.grey, size: 20),
-        ),
-        title: Text(
-          transaction.description,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                category?.name ?? 'Sem categoria',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 6),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: amountColor.withOpacity(0.10),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  isIncome ? 'Receita' : 'Despesa',
-                  style: TextStyle(
-                    color: amountColor,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        trailing: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.end,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              CurrencyFormatter.format(transaction.amount),
-              style: TextStyle(color: amountColor, fontWeight: FontWeight.w800, fontSize: 15),
+            CircleAvatar(
+              backgroundColor: category?.colorValue?.withOpacity(0.12) ?? Colors.grey.withOpacity(0.12),
+              radius: 24,
+              child: Icon(category?.iconData ?? Icons.category, color: category?.colorValue ?? Colors.grey, size: 20),
             ),
-            PopupMenuButton<String>(
-              padding: EdgeInsets.zero,
-              onSelected: (value) {
-                if (value == 'edit') onEdit();
-                if (value == 'delete') onDelete();
-              },
-              itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                const PopupMenuItem<String>(
-                  value: 'edit',
-                  child: ListTile(leading: Icon(Icons.edit), title: Text('Editar')),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    transaction.description,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    category?.name ?? 'Sem categoria',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: amountColor.withOpacity(0.10),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      isIncome ? 'Receita' : 'Despesa',
+                      style: TextStyle(
+                        color: amountColor,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  CurrencyFormatter.format(transaction.amount),
+                  style: TextStyle(color: amountColor, fontWeight: FontWeight.w800, fontSize: 15),
                 ),
-                const PopupMenuItem<String>(
-                  value: 'delete',
-                  child: ListTile(leading: Icon(Icons.delete), title: Text('Excluir')),
+                const SizedBox(height: 4),
+                SizedBox(
+                  width: 28,
+                  height: 28,
+                  child: PopupMenuButton<String>(
+                    icon: const Icon(Icons.more_horiz_rounded, size: 18),
+                    splashRadius: 18,
+                    padding: EdgeInsets.zero,
+                    onSelected: (value) {
+                      if (value == 'edit') onEdit();
+                      if (value == 'delete') onDelete();
+                    },
+                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                      const PopupMenuItem<String>(
+                        value: 'edit',
+                        child: ListTile(leading: Icon(Icons.edit), title: Text('Editar')),
+                      ),
+                      const PopupMenuItem<String>(
+                        value: 'delete',
+                        child: ListTile(leading: Icon(Icons.delete), title: Text('Excluir')),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

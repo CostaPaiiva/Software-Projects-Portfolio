@@ -8,20 +8,21 @@
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 
-Sistema mobile de finanças pessoais com foco em apresentação premium, navegação simples e arquitetura completa com Flutter, Node.js e PostgreSQL.
+Clareza Financeira e um aplicativo mobile de controle financeiro com interface premium, dados demo, fluxo completo de navegacao e integracao entre app, API e banco de dados. O projeto foi desenhado para demonstrar uma experiencia realista de produto, com foco em organizacao, clareza visual e escalabilidade.
 
-## Visão Geral
+## Visao Geral
 
-O Clareza Financeira foi desenvolvido como um projeto de portfólio com aparência de produto real. A proposta é combinar UI refinada, fluxo de uso claro e backend estruturado para demonstrar domínio de app mobile, API e banco de dados.
+O aplicativo centraliza receitas, despesas, metas, orcamentos e insights em uma experiencia mobile moderna. A proposta e unir boa apresentacao visual com uma arquitetura pratica, facilitando testes, evolucao e eventual uso comercial.
 
-## Destaques
+## Principais Recursos
 
-- Dashboard com saldo, despesas, evolução mensal e últimas transações.
-- CRUD de transações, categorias, orçamentos e metas.
-- Seções visuais para insights, pagamentos, comprovantes, integração bancária e notificações.
-- Autenticação com login, cadastro e recuperação de senha.
-- Persistência segura de token no app mobile.
-- Integração com API REST e banco PostgreSQL via Prisma.
+- Dashboard com saldo, receitas, despesas, evolucao mensal e ultimas transacoes.
+- Cadastro e gerenciamento de transacoes, categorias, orcamentos e metas.
+- Telas de apoio para pagamentos, comprovantes, integracao bancaria e notificacoes.
+- Area de insights com indicadores e mensagens de acompanhamento financeiro.
+- Autenticacao com login, cadastro e recuperacao de acesso.
+- Integracao com API REST e persistencia em PostgreSQL via Prisma.
+- Dados demo para manter a experiencia funcional mesmo sem backend ativo.
 
 ## Stack
 
@@ -59,32 +60,67 @@ O Clareza Financeira foi desenvolvido como um projeto de portfólio com aparênc
 Flutter App -> API REST (Node.js) -> Prisma ORM -> PostgreSQL (Neon)
 ```
 
-O app mobile consome a API por HTTP e nunca conecta diretamente ao banco.
+O app acessa os dados somente pela API. Nao ha conexao direta do mobile com o banco.
 
 ## Fluxos Principais
 
 - Entrar e criar conta.
-- Visualizar dashboard financeiro.
-- Criar, editar e excluir transações.
+- Consultar dashboard financeiro.
+- Criar, editar e remover transacoes.
 - Gerenciar categorias.
-- Controlar orçamentos mensais.
-- Acompanhar metas.
-- Explorar telas demo com visual de produto pronto.
+- Acompanhar orcamentos mensais.
+- Monitorar metas.
+- Explorar telas complementares com dados demo.
 
 ## Dados Demo
 
-O projeto inclui fallback visual com dados demo para manter a experiência estável mesmo sem backend respondendo.
+O projeto inclui dados de apoio para telas e cards que podem ser exibidos mesmo quando a API nao responde ou ainda nao foi configurada.
 
-Inclui demo para:
+Telas com suporte a demo:
 
 - Dashboard
-- Orçamentos
+- Transacoes
 - Metas
+- Orcamentos mensais
 - Pagamentos
 - Comprovantes
-- Integração bancária
-- Notificações
+- Integracao bancaria
+- Notificacoes
 - Insights
+
+## Capturas de Tela
+
+Se quiser exibir imagens no README, coloque os arquivos em `docs/images/` e use nomes consistentes como:
+
+- `docs/images/login.png`
+- `docs/images/dashboard.png`
+- `docs/images/transacoes.png`
+- `docs/images/orcamentos.png`
+- `docs/images/metas.png`
+- `docs/images/mais-opcoes.png`
+
+Exemplo:
+
+```md
+![Login](docs/images/login.png)
+![Dashboard](docs/images/dashboard.png)
+![Transacoes](docs/images/transacoes.png)
+![Orcamentos](docs/images/orcamentos.png)
+![Metas](docs/images/metas.png)
+![Mais Opcoes](docs/images/mais-opcoes.png)
+```
+
+### Preview sugerido
+
+```md
+| Dashboard | Nova Transacao | Metas |
+|-----------|----------------|-------|
+| ![Dashboard](docs/images/dashboard.png) | ![Nova Transacao](docs/images/nova-transacao.png) | ![Metas](docs/images/metas.png) |
+
+| Transacoes | Mais Opcoes | Orcamentos |
+|-----------|-------------|------------|
+| ![Transacoes](docs/images/transacoes.png) | ![Mais Opcoes](docs/images/mais-opcoes.png) | ![Orcamentos](docs/images/orcamentos.png) |
+```
 
 ## Como Rodar
 
@@ -100,9 +136,9 @@ Configure o arquivo `api/.env` com:
 
 - `DATABASE_URL`
 - `JWT_SECRET`
-- `PORT` opcional, padrão `3333`
+- `PORT` opcional, padrao `3333`
 
-Depois rode:
+Depois execute:
 
 ```bash
 npm run prisma:migrate
@@ -124,7 +160,7 @@ Para apontar para outra API:
 flutter run --dart-define=API_BASE_URL=http://192.168.1.13:3333
 ```
 
-No Android emulador, `10.0.2.2` é o host padrão para acessar a máquina local.
+No Android emulador, `10.0.2.2` pode ser usado para acessar a maquina local.
 
 ## Credenciais Demo
 
@@ -133,33 +169,22 @@ Use a conta criada no seed do banco:
 - E-mail: `teste@gmail.com`
 - Senha: `123456`
 
-## Estrutura
+## Estrutura do Projeto
 
 ```text
 .
 |-- api/                 # Backend, Prisma, seed e migrations
 |-- mobile/              # App Flutter
-|-- docs/                # Documentação técnica e guias
+|-- docs/                # Documentacao e imagens
 `-- README.md
 ```
 
-## Screenshots
+## Licenca de Uso
 
-Espaço reservado para as imagens do app.
+Este projeto foi criado para fins de estudo, demonstracao e portfolio. Ele pode ser comercializado desde que sejam feitas as adequacoes necessarias de licenca, marca, infraestrutura e distribuicao.
 
-Quando você enviar as fotos, eu posso montar esta seção assim:
+## Observacoes
 
-```md
-![Login](docs/images/login.png)
-![Dashboard](docs/images/dashboard.png)
-![Transações](docs/images/transactions.png)
-![Orçamentos](docs/images/budgets.png)
-![Metas](docs/images/goals.png)
-```
-
-## Observações
-
-- O projeto foi pensado para apresentação de portfólio.
-- O `.env` real não deve ser versionado.
-- A URL da API deve ser ajustada via `API_BASE_URL` quando necessário.
-- As telas demo foram mantidas visuais por design.
+- O arquivo `.env` real nao deve ser versionado.
+- A URL da API deve ser ajustada via `API_BASE_URL` quando necessario.
+- As telas demo foram mantidas de forma visual por design.

@@ -166,9 +166,9 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
                       height: 280,
                       child: ScrollbarTheme(
                         data: ScrollbarTheme.of(context).copyWith(
-                          thickness: WidgetStateProperty.all(4),
+                          thickness: MaterialStateProperty.all(4),
                           radius: const Radius.circular(999),
-                          thumbColor: WidgetStateProperty.all(
+                          thumbColor: MaterialStateProperty.all(
                             theme.colorScheme.primary.withOpacity(0.45),
                           ),
                         ),
@@ -267,6 +267,7 @@ class _MonthlyEvolutionChartState extends State<MonthlyEvolutionChart> {
                             ),
                           ),
                         ),
+                      ),
                     ),
                     if (widget.evolution.length > 4) ...[
                       const SizedBox(height: 10),
