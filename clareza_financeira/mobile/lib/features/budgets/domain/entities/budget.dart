@@ -41,7 +41,13 @@ class Budget {
   }
 
   double get remainingAmount => limitAmount - spentAmount;
-  double get percentageUsed => (spentAmount / limitAmount).clamp(0.0, 1.0);
+  double get percentageUsed {
+    if (limitAmount <= 0) {
+      return 0.0;
+    }
+
+    return (spentAmount / limitAmount).clamp(0.0, 1.0);
+  }
 
   factory Budget.fromJson(Map<String, dynamic> json) {
     return Budget(

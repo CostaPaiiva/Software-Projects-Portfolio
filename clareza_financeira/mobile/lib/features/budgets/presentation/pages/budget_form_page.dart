@@ -19,6 +19,7 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
   
   String? _selectedCategoryId;
   double? _limitAmount;
+  bool _didFixCategoryMismatch = false;
 
   bool get _isEditing => widget.budget != null;
 
@@ -96,6 +97,20 @@ class _BudgetFormPageState extends State<BudgetFormPage> {
             children: [
               Consumer<BudgetProvider>(
                 builder: (context, provider, child) {
+                  final hasSelectedCategory = _selectedCategoryId != null &&
+                      provider.expenseCategories.any((category) => category.id == _selectedCategoryId);
+
+                  if (!_didFixCategoryMismatch && _selectedCategoryId != null && !hasSelectedCategory) {
+                    _didFixCategoryMismatch = true;
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) {
+                        setState(() {
+                          _selectedCategoryId = null;
+                        });
+                      }
+                    });
+                  }
+
                   return DropdownButtonFormField<String>(
                     value: _selectedCategoryId,
                     decoration: InputDecoration(

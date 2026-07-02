@@ -76,24 +76,30 @@ class _ExpensesChartState extends State<ExpensesChart> {
                   children: [
                     Expanded(
                       flex: 2,
-                      child: PieChart(
-                        PieChartData(
-                          pieTouchData: PieTouchData(
-                            touchCallback: (FlTouchEvent event, pieTouchResponse) {
-                              setState(() {
-                                if (!event.isInterestedForInteractions ||
-                                    pieTouchResponse == null ||
-                                    pieTouchResponse.touchedSection == null) {
-                                  touchedIndex = -1;
-                                  return;
-                                }
-                                touchedIndex = pieTouchResponse.touchedSection!.touchedSectionIndex;
-                              });
-                            },
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 16, right: 4),
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: PieChart(
+                            PieChartData(
+                              pieTouchData: PieTouchData(
+                                touchCallback: (FlTouchEvent event, pieTouchResponse) {
+                                  setState(() {
+                                    if (!event.isInterestedForInteractions ||
+                                        pieTouchResponse == null ||
+                                        pieTouchResponse.touchedSection == null) {
+                                      touchedIndex = -1;
+                                      return;
+                                    }
+                                    touchedIndex = pieTouchResponse.touchedSection!.touchedSectionIndex;
+                                  });
+                                },
+                              ),
+                              sections: chartSections,
+                              centerSpaceRadius: 34,
+                              sectionsSpace: 2,
+                            ),
                           ),
-                          sections: chartSections,
-                          centerSpaceRadius: 40,
-                          sectionsSpace: 2,
                         ),
                       ),
                     ),
