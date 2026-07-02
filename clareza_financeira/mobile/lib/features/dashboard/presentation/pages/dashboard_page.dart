@@ -1,3 +1,4 @@
+import 'package:clareza_financeira/core/theme/app_colors.dart';
 import 'package:clareza_financeira/core/utils/currency_formatter.dart';
 import 'package:clareza_financeira/features/auth/presentation/providers/auth_provider.dart';
 import 'package:clareza_financeira/features/dashboard/domain/entities/dashboard_summary.dart';
@@ -88,25 +89,64 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authUser = Provider.of<AuthProvider>(context).user;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
+    final initials = authUser?.name.isNotEmpty == true ? authUser!.name.substring(0, 1).toUpperCase() : 'C';
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: AppColors.premiumGradient,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x331B0008),
+            blurRadius: 28,
+            offset: Offset(0, 12),
+          ),
+        ],
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Ola, ${authUser?.name ?? ''}!',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              Text(
-                'Bem-vindo de volta.',
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Olá, ${authUser?.name ?? ''}!',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Seu painel financeiro em destaque.',
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: Colors.white.withOpacity(0.88),
+                      ),
+                ),
+              ],
+            ),
           ),
-          CircleAvatar(child: Text(authUser?.name.substring(0, 1) ?? '')),
+          const SizedBox(width: 16),
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white.withOpacity(0.16),
+              border: Border.all(color: Colors.white.withOpacity(0.28)),
+            ),
+            child: Center(
+              child: Text(
+                initials,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -119,24 +159,24 @@ class _SummaryCardsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+      return Column(
       children: [
         Card(
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: Colors.grey[200]!),
+            borderRadius: BorderRadius.circular(22),
+            side: const BorderSide(color: Color(0xFFF4D7DC)),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.all(18.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Saldo do mes', style: Theme.of(context).textTheme.titleMedium),
+                Text('Saldo do mês', style: Theme.of(context).textTheme.titleMedium),
                 Text(
                   CurrencyFormatter.format(summary.monthBalance),
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: summary.monthBalance >= 0 ? Colors.green.shade700 : Colors.red.shade700,
+                        color: summary.monthBalance >= 0 ? const Color(0xFF2E7D32) : AppColors.primary,
                         fontWeight: FontWeight.bold,
                       ),
                 ),
@@ -151,14 +191,14 @@ class _SummaryCardsRow extends StatelessWidget {
               title: 'Receitas',
               value: CurrencyFormatter.format(summary.monthIncome),
               icon: Icons.arrow_upward_rounded,
-              color: Colors.green,
+              color: const Color(0xFF2E7D32),
             ),
             const SizedBox(width: 16),
             SummaryCard(
               title: 'Despesas',
               value: CurrencyFormatter.format(summary.monthExpenses),
               icon: Icons.arrow_downward_rounded,
-              color: Colors.red,
+              color: AppColors.primary,
             ),
           ],
         ),
