@@ -1,5 +1,16 @@
 # Cloud DataLake Sentinel
 
+> Parte do **[Software Projects Portfolio](../README.md)** — Projeto de **Cloud Security, DevSecOps & Engenharia de Dados**.
+
+<p>
+  <img alt="AWS / LocalStack" src="https://img.shields.io/badge/AWS-LocalStack-FF9900?style=flat-square&logo=amazonaws&logoColor=white">
+  <img alt="Terraform" src="https://img.shields.io/badge/Terraform-IaC-7B42BC?style=flat-square&logo=terraform&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-Hardened-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img alt="Trivy" src="https://img.shields.io/badge/Trivy-DevSecOps-1904DA?style=flat-square&logo=aquasecurity&logoColor=white">
+</p>
+
 Pipeline de Engenharia de Dados na nuvem (AWS via LocalStack + Terraform + Python + PostgreSQL) projetado com **Defesa em Profundidade**, **DevSecOps (Shift-Left)**, **Simulação de Ataques CloudTrail** e **Detection Engineering em SQL**.
 
 O objetivo do projeto é demonstrar como construir um Data Lake resiliente onde ingestão, governança de contratos de dados, blindagem de infraestrutura e detecção de invasões operam de forma integrada — reproduzível localmente com custo zero.
@@ -113,6 +124,12 @@ cloud-datalake-sentinel/
 ---
 
 ## Como Reproduzir
+
+### 0. Clonar e acessar o diretório do projeto
+```bash
+git clone https://github.com/CostaPaiiva/Software-Projects-Portfolio.git
+cd Software-Projects-Portfolio/cloud-datalake-sentinel
+```
 
 ### 1. Subir ambiente base (LocalStack + PostgreSQL)
 ```bash
